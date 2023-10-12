@@ -2,6 +2,7 @@ package upm;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
 public class Plan {
     private String nombre;
@@ -9,12 +10,9 @@ public class Plan {
     private LocalDateTime hora;
     private String lugar;
     private Integer participantesMax;
+    private List<Actividad> actividades;
+    private List<Usuario> participantes;
     private static final Integer PARTICIPANTES_MIN = 0;
-
-
-    public Plan() {
-        this(null, null, null, null, null);
-    }
 
     public Plan(String nombre, LocalDate fecha, LocalDateTime hora, String lugar) {
         this(nombre, fecha, hora, lugar, Integer.MAX_VALUE);
@@ -26,8 +24,6 @@ public class Plan {
         this.hora = hora;
         this.lugar = lugar;
         this.participantesMax = comprobarNumNegativo(participantesMax);
-
-
     }
 
     private Integer comprobarNumNegativo(Integer participantesMax) {

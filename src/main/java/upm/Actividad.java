@@ -13,13 +13,10 @@ public class Actividad {
     private static final int EDAD_MAX_UNO = 25;
     private static final int EDAD_MAX_DOS = 21;
     private static final int EDAD_MIN = 65;
-    private static final String TEATRO = "TEATRO";
-    private static final String CINE = "CINE";
-    private static final String GENERICA = "GENERICA";
+    private static final String TIPO_UNO = "TEATRO";
+    private static final String TIPO_DOS = "CINE";
+    private static final String TIPO_TRES = "GENERICA";
 
-    public Actividad() {
-        this(null, null, null, null, null, null);
-    }
 
     public Actividad(String tipo, String nombre, String descripcion, Integer duracion, Float coste) {
         this(tipo, nombre, descripcion, duracion, coste, Integer.MAX_VALUE);
@@ -32,7 +29,6 @@ public class Actividad {
         this.duracion = comprobarNumNegativo(duracion);
         this.coste = comprobarNumNegativo(coste);
         this.aforo = comprobarNumNegativo(aforo);
-
     }
 
     private Integer comprobarNumNegativo(Integer valor) {
@@ -50,7 +46,7 @@ public class Actividad {
     }
 
     private String comprobarTipo(String tipo) {
-        if (tipo.equalsIgnoreCase(TEATRO) || tipo.equalsIgnoreCase(CINE) || tipo.equalsIgnoreCase(GENERICA)) {
+        if (tipo.equalsIgnoreCase(TIPO_UNO) || tipo.equalsIgnoreCase(TIPO_DOS) || tipo.equalsIgnoreCase(TIPO_TRES)) {
             return tipo.toUpperCase();
         } else {
             return "ERROR_DE_NOMBRE";
