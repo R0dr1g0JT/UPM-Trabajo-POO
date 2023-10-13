@@ -33,6 +33,8 @@ public class Plan {
         return participantesMax;
     }
 
+
+
     public String getNombre() {
         return nombre;
     }

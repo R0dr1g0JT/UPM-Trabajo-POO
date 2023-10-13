@@ -7,7 +7,11 @@ public class App {
 
     public static void main(String[] args) {
         System.out.println("Run App..");
-        Actividad actividad = new Actividad("hola","caca","juan",60,50.8f);
+        RegistroUsuarios registro = new RegistroUsuarios();
+        registro.crearUsuario("Mario",3,545646,"567");
+        registro.crearUsuario("Luigi",3,545,"7");
+        System.out.println(registro.toString());
+
 
     }
 }

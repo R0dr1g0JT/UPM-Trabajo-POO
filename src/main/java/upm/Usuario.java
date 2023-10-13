@@ -7,7 +7,7 @@ import java.util.List;
 public class Usuario {
     private String nombre;
     private int edad;
-    private String movil;
+    private int movil;
     private String contrasena;
     private List<Actividad> actividades;
     private static final int EDAD_MIN = 14;
@@ -15,7 +15,7 @@ public class Usuario {
     private static final int CONTRASENA_MIN = 3;
 
 
-    public Usuario(String nombre, int edad, String movil, String contrasena) {
+    public Usuario(String nombre, int edad, int movil, String contrasena) {
         this.nombre = nombre;
         this.edad = comprobarEdad(edad);
         this.movil = movil;
@@ -46,7 +46,7 @@ public class Usuario {
         return edad;
     }
 
-    public String getMovil() {
+    public int getMovil() {
         return movil;
     }
 
@@ -66,7 +66,7 @@ public class Usuario {
         this.edad = comprobarEdad(edad);
     }
 
-    public void setMovil(String movil) {
+    public void setMovil(int movil) {
         this.movil = movil;
     }
 
