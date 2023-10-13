@@ -5,9 +5,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Usuario {
-    private String nombre;
+    private final String nombre;
     private int edad;
-    private int movil;
+    private final int movil;
     private String contrasena;
     private List<Actividad> actividades;
     private static final int EDAD_MIN = 14;
@@ -58,16 +58,8 @@ public class Usuario {
         return actividades;
     }
 
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
-    }
-
     public void setEdad(int edad) {
         this.edad = comprobarEdad(edad);
-    }
-
-    public void setMovil(int movil) {
-        this.movil = movil;
     }
 
     public void setContrasena(String contrasena) {

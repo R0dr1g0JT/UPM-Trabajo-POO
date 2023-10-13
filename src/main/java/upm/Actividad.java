@@ -4,8 +4,8 @@ public class Actividad {
     private final String tipo;
     private final String nombre;
     private final String descripcion;
-    private final Integer duracion;
-    private final Float coste;
+    private final int duracion;
+    private final float coste;
     private final Integer aforo;
     private static final Integer VAlOR_MIN = 0;
     private static final float DESCUENTO_UNO = 0.5f;
@@ -18,11 +18,11 @@ public class Actividad {
     private static final String TIPO_TRES = "GENERICA";
 
 
-    public Actividad(String tipo, String nombre, String descripcion, Integer duracion, Float coste) {
+    public Actividad(String tipo, String nombre, String descripcion, int duracion, Float coste) {
         this(tipo, nombre, descripcion, duracion, coste, Integer.MAX_VALUE);
     }
 
-    public Actividad(String tipo, String nombre, String descripcion, Integer duracion, Float coste, Integer aforo) {
+    public Actividad(String tipo, String nombre, String descripcion, int duracion, Float coste, Integer aforo) {
         this.tipo = comprobarTipo(tipo);
         this.nombre = nombre;
         this.descripcion = descripcion;
@@ -31,14 +31,14 @@ public class Actividad {
         this.aforo = comprobarNumNegativo(aforo);
     }
 
-    private Integer comprobarNumNegativo(Integer valor) {
+    private int comprobarNumNegativo(Integer valor) {
         if (valor < VAlOR_MIN) {
             valor = -valor;
         }
         return valor;
     }
 
-    private Float comprobarNumNegativo(Float valor) {
+    private float comprobarNumNegativo(Float valor) {
         if (valor < VAlOR_MIN) {
             valor = -valor;
         }
@@ -53,8 +53,22 @@ public class Actividad {
         }
     }
 
-    public Float realizarPrecioConDescuento() {
-        return 0f;
+    public Float realizarPrecioConDescuento(int edad) {
+        float precio = this.coste;
+        if (this.tipo.equals(TIPO_UNO)) {
+            if (edad <= EDAD_MAX_UNO) {
+                precio *= DESCUENTO_UNO;
+            } else {
+                if (edad >= EDAD_MIN) {
+                    precio *= DESCUENTO_DOS;
+                }
+            }
+        } else {
+            if (this.tipo.equals(TIPO_DOS) && edad <= EDAD_MAX_DOS) {
+                precio *= DESCUENTO_UNO;
+            }
+        }
+        return precio;
     }
 
     public String getTipo() {

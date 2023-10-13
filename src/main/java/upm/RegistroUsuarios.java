@@ -5,36 +5,37 @@ import java.util.List;
 
 public class RegistroUsuarios {
 
-    private List<Usuario> registro;
+    private List<Usuario> lista;
 
-    public RegistroUsuarios(){
-        this.registro = new ArrayList<>();
-    }
-    public RegistroUsuarios(List<Usuario> lista){
-        this.registro = lista;
+    public RegistroUsuarios() {
+        this(new ArrayList<>());
     }
 
-    public void crearUsuario(String nombre, int edad, int movil, String contrasena){
-        if(!repetirNombre(nombre) && !repetirMovil(movil)) {
+    public RegistroUsuarios(List<Usuario> lista) {
+        this.lista = lista;
+    }
+
+    public void crearUsuario(String nombre, int edad, int movil, String contrasena) {
+        if (!comprobarNombreRepetido(nombre) && !repetirMovil(movil)) {
             Usuario usuario = new Usuario(nombre, edad, movil, contrasena);
-            registro.add(usuario);
+            lista.add(usuario);
         }
     }
 
-    private boolean repetirNombre(String nombre){
+    private boolean comprobarNombreRepetido(String nombre) {
         boolean encontrado = false;
-        for(int i=0;i<registro.size() && !encontrado;i++){
-            if(registro.get(i).getNombre().equalsIgnoreCase(nombre)){
+        for (int i = 0; i < lista.size() && !encontrado; i++) {
+            if (lista.get(i).getNombre().equalsIgnoreCase(nombre)) {
                 encontrado = true;
             }
         }
         return encontrado;
     }
 
-    private boolean repetirMovil(int movil){
+    private boolean repetirMovil(int movil) {
         boolean encontrado = false;
-        for(int i=0;i<registro.size() && !encontrado;i++){
-            if(registro.get(i).getMovil() == movil){
+        for (int i = 0; i < lista.size() && !encontrado; i++) {
+            if (lista.get(i).getMovil() == movil) {
                 encontrado = true;
             }
         }
@@ -42,12 +43,12 @@ public class RegistroUsuarios {
     }
 
     public List<Usuario> getRegistro() {
-        return registro;
+        return lista;
     }
 
     public String toString() {
         return "RegistroUsuarios{" +
-                "registro=" + registro +
+                "lista=" + lista +
                 '}';
     }
 }
