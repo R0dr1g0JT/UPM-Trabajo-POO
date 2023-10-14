@@ -1,12 +1,6 @@
 package upm;
 
 public class Actividad {
-    private final String tipo;
-    private final String nombre;
-    private final String descripcion;
-    private final int duracion;
-    private final float coste;
-    private final Integer aforo;
     private static final Integer VAlOR_MIN = 0;
     private static final float DESCUENTO_UNO = 0.5f;
     private static final float DESCUENTO_DOS = 0.3f;
@@ -16,6 +10,12 @@ public class Actividad {
     private static final String TIPO_UNO = "TEATRO";
     private static final String TIPO_DOS = "CINE";
     private static final String TIPO_TRES = "GENERICA";
+    private final String tipo;
+    private final String nombre;
+    private final String descripcion;
+    private final int duracion;
+    private final float coste;
+    private final Integer aforo;
 
 
     public Actividad(String tipo, String nombre, String descripcion, int duracion, Float coste) {
@@ -26,9 +26,9 @@ public class Actividad {
         this.tipo = comprobarTipo(tipo);
         this.nombre = nombre;
         this.descripcion = descripcion;
-        this.duracion = comprobarNumNegativo(duracion);
-        this.coste = comprobarNumNegativo(coste);
-        this.aforo = comprobarNumNegativo(aforo);
+        this.duracion = this.comprobarNumNegativo(duracion);
+        this.coste = this.comprobarNumNegativo(coste);
+        this.aforo = this.comprobarNumNegativo(aforo);
     }
 
     private int comprobarNumNegativo(Integer valor) {
@@ -53,7 +53,7 @@ public class Actividad {
         }
     }
 
-    public Float realizarPrecioConDescuento(int edad) {
+    public Float comprobarPrecioConDescuento(int edad) {
         float precio = this.coste;
         if (this.tipo.equals(TIPO_UNO)) {
             if (edad <= EDAD_MAX_UNO) {
@@ -72,27 +72,23 @@ public class Actividad {
     }
 
     public String getTipo() {
-        return tipo;
+        return this.tipo;
     }
 
     public String getNombre() {
-        return nombre;
+        return this.nombre;
     }
 
     public String getDescripcion() {
-        return descripcion;
+        return this.descripcion;
     }
 
     public Integer getDuracion() {
-        return duracion;
-    }
-
-    public Float getCoste() {
-        return coste;
+        return this.duracion;
     }
 
     public Integer getAforo() {
-        return aforo;
+        return this.aforo;
     }
 
     public String toString() {

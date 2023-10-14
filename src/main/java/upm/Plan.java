@@ -2,19 +2,20 @@ package upm;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 public class Plan {
+    private static final int PARTICIPANTES_MIN = 0;
+    private static final int DESCANSO_POR_ACTIVIDAD = 20;
+    private final List<Actividad> actividades;
+    private final List<Usuario> participantes;
+    private final String nombreDueno;
     private String nombre;
     private LocalDate fecha;
     private LocalDateTime hora;
     private String lugar;
     private Integer aforo;
-    private List<Actividad> actividades;
-    private List<Usuario> participantes;
-    private Usuario dueno;
-    private static final int PARTICIPANTES_MIN = 0;
-    private static final int DESCANSO_POR_ACTIVIDAD = 20;
 
     public Plan(Usuario usuario, String nombre, LocalDate fecha, LocalDateTime hora, String lugar) {
         this(usuario, nombre, fecha, hora, lugar, Integer.MAX_VALUE);
@@ -25,8 +26,10 @@ public class Plan {
         this.fecha = fecha;
         this.hora = hora;
         this.lugar = lugar;
-        this.aforo = comprobarNumNegativo(aforo);
-        this.dueno = usuario;
+        this.aforo = this.comprobarNumNegativo(aforo);
+        this.nombreDueno = usuario.getNombre();
+        this.actividades = new ArrayList<>();
+        this.participantes = new ArrayList<>();
     }
 
     private Integer comprobarNumNegativo(Integer participantesMax) {
@@ -37,24 +40,23 @@ public class Plan {
     }
 
     public void anadirActividad(Actividad actividad, Usuario usuario) {
-        if (actividad.getAforo() < this.aforo && this.dueno.getNombre().equalsIgnoreCase(usuario.getNombre())) {
+        if (this.nombreDueno.equalsIgnoreCase(usuario.getNombre())) {
             this.actividades.add(actividad);
-            this.aforo = actividad.getAforo();
+            if (actividad.getAforo() < this.aforo) {
+                this.aforo = actividad.getAforo();
+            }
         }
     }
 
     public void unirseComoParticipante(Usuario participante) {
-        boolean repetido = false;
-        if (participantes.size() < this.aforo) {
-            for (int contador = 0; contador < participantes.size() && !repetido; contador++) {
-                if (participantes.get(contador).getNombre().equalsIgnoreCase(participante.getNombre())) {
-                    repetido = true;
-                }
-            }
-            if (!repetido) {
-                this.participantes.add(participante);
-                this.aforo++;
-            }
+        if (this.participantes.size() < this.aforo && !this.participantes.contains(participante)) {
+            this.participantes.add(participante);
+        }
+    }
+
+    public void abandonarComoParticipante(Usuario participante) {
+        if (this.participantes.contains(participante)) {
+            this.participantes.remove(participante);
         }
     }
 
@@ -69,58 +71,49 @@ public class Plan {
     public float calcularCosteTotal(Usuario usuario) {
         float total = 0;
         for (int contador = 0; contador < actividades.size(); contador++) {
-            total = actividades.get(contador).realizarPrecioConDescuento(usuario.getEdad());
+            total = actividades.get(contador).comprobarPrecioConDescuento(usuario.getEdad());
         }
         return total;
     }
 
     public String getNombre() {
-        return nombre;
+        return this.nombre;
     }
 
     public LocalDate getFecha() {
-        return fecha;
+        return this.fecha;
     }
 
     public LocalDateTime getHora() {
-        return hora;
+        return this.hora;
     }
 
     public String getLugar() {
-        return lugar;
+        return this.lugar;
     }
 
-    public Integer getParticipantesMax() {
-        return aforo;
+    public Integer getAforo() {
+        return this.aforo;
     }
 
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
+    public String getNombreDueno() {
+        return this.nombreDueno;
     }
 
-    public void setFecha(LocalDate fecha) {
-        this.fecha = fecha;
-    }
-
-    public void setHora(LocalDateTime hora) {
-        this.hora = hora;
-    }
-
-    public void setLugar(String lugar) {
-        this.lugar = lugar;
-    }
-
-    public void setParticipantesMax(Integer participantesMax) {
-        this.aforo = comprobarNumNegativo(participantesMax);
+    public List<Usuario> getParticipantes() {
+        return this.participantes;
     }
 
     public String toString() {
         return "Plan{" +
-                "nombre='" + nombre + '\'' +
+                "actividades=" + actividades +
+                ", participantes=" + participantes +
+                ", nombreDueno='" + nombreDueno + '\'' +
+                ", nombre='" + nombre + '\'' +
                 ", fecha=" + fecha +
                 ", hora=" + hora +
                 ", lugar='" + lugar + '\'' +
-                ", participantesMax=" + aforo +
+                ", aforo=" + aforo +
                 '}';
     }
 }

@@ -1,26 +1,21 @@
 package upm;
 
 
-import java.util.ArrayList;
-import java.util.List;
-
 public class Usuario {
-    private final String nombre;
-    private int edad;
-    private final int movil;
-    private String contrasena;
-    private List<Actividad> actividades;
     private static final int EDAD_MIN = 14;
     private static final int EDAD_MAX = 100;
     private static final int CONTRASENA_MIN = 3;
+    private final String nombre;
+    private final int movil;
+    private int edad;
+    private String contrasena;
 
 
     public Usuario(String nombre, int edad, int movil, String contrasena) {
         this.nombre = nombre;
-        this.edad = comprobarEdad(edad);
+        this.edad = this.comprobarEdad(edad);
         this.movil = movil;
-        this.contrasena = comprobarContrasena(contrasena);
-        this.actividades = new ArrayList<>();
+        this.contrasena = this.comprobarContrasena(contrasena);
     }
 
     private int comprobarEdad(int edad) {
@@ -28,7 +23,6 @@ public class Usuario {
             edad = EDAD_MIN;
         }
         return edad;
-
     }
 
     private String comprobarContrasena(String contrasena) {
@@ -39,31 +33,27 @@ public class Usuario {
     }
 
     public String getNombre() {
-        return nombre;
-    }
-
-    public int getEdad() {
-        return edad;
+        return this.nombre;
     }
 
     public int getMovil() {
-        return movil;
+        return this.movil;
+    }
+
+    public int getEdad() {
+        return this.edad;
     }
 
     public String getContrasena() {
-        return contrasena;
-    }
-
-    public List<Actividad> getActividades() {
-        return actividades;
+        return this.contrasena;
     }
 
     public void setEdad(int edad) {
-        this.edad = comprobarEdad(edad);
+        this.edad = this.comprobarEdad(edad);
     }
 
     public void setContrasena(String contrasena) {
-        this.contrasena = comprobarContrasena(contrasena);
+        this.contrasena = this.comprobarContrasena(contrasena);
     }
 
     public String toString() {
