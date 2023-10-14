@@ -49,7 +49,7 @@ public class Actividad {
         if (tipo.equalsIgnoreCase(TIPO_UNO) || tipo.equalsIgnoreCase(TIPO_DOS) || tipo.equalsIgnoreCase(TIPO_TRES)) {
             return tipo.toUpperCase();
         } else {
-            return "ERROR_DE_NOMBRE";
+            return "ERROR_DE_TIPO";
         }
     }
 
@@ -83,11 +83,15 @@ public class Actividad {
         return this.descripcion;
     }
 
-    public Integer getDuracion() {
+    public int getDuracion() {
         return this.duracion;
     }
 
-    public Integer getAforo() {
+    public float getCoste() {
+        return this.coste;
+    }
+
+    public int getAforo() {
         return this.aforo;
     }
 

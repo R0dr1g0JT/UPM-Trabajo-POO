@@ -9,6 +9,7 @@ public class Usuario {
     private final int movil;
     private int edad;
     private String contrasena;
+    private boolean login;
 
 
     public Usuario(String nombre, int edad, int movil, String contrasena) {
@@ -16,6 +17,7 @@ public class Usuario {
         this.edad = this.comprobarEdad(edad);
         this.movil = movil;
         this.contrasena = this.comprobarContrasena(contrasena);
+        this.login = false;
     }
 
     private int comprobarEdad(int edad) {
@@ -44,16 +46,24 @@ public class Usuario {
         return this.edad;
     }
 
-    public String getContrasena() {
-        return this.contrasena;
-    }
-
     public void setEdad(int edad) {
         this.edad = this.comprobarEdad(edad);
     }
 
+    public String getContrasena() {
+        return this.contrasena;
+    }
+
     public void setContrasena(String contrasena) {
         this.contrasena = this.comprobarContrasena(contrasena);
+    }
+
+    public boolean isLogin() {
+        return this.login;
+    }
+
+    public void setLogin(boolean login) {
+        this.login = login;
     }
 
     public String toString() {

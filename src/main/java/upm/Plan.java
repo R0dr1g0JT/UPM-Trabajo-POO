@@ -32,11 +32,11 @@ public class Plan {
         this.participantes = new ArrayList<>();
     }
 
-    private Integer comprobarNumNegativo(Integer participantesMax) {
-        if (participantesMax < PARTICIPANTES_MIN) {
-            aforo = -participantesMax;
+    private Integer comprobarNumNegativo(Integer aforo) {
+        if (aforo < PARTICIPANTES_MIN) {
+            aforo = -aforo;
         }
-        return participantesMax;
+        return aforo;
     }
 
     public void anadirActividad(Actividad actividad, Usuario usuario) {
@@ -49,29 +49,31 @@ public class Plan {
     }
 
     public void unirseComoParticipante(Usuario participante) {
-        if (this.participantes.size() < this.aforo && !this.participantes.contains(participante)) {
+        if (this.participantes.size() < this.aforo && !this.participantes.contains(participante) && participante.isLogin()) {
             this.participantes.add(participante);
         }
     }
 
     public void abandonarComoParticipante(Usuario participante) {
-        if (this.participantes.contains(participante)) {
+        if(participante.isLogin()) {
             this.participantes.remove(participante);
         }
     }
 
     public int calcularTiempoTotal() {
         int total = 0;
-        for (int contador = 0; contador < actividades.size(); contador++) {
-            total += actividades.get(contador).getDuracion() + DESCANSO_POR_ACTIVIDAD;
+        for (int contador = 0; contador < this.actividades.size(); contador++) {
+            total += this.actividades.get(contador).getDuracion() + DESCANSO_POR_ACTIVIDAD;
         }
         return total;
     }
 
     public float calcularCosteTotal(Usuario usuario) {
         float total = 0;
-        for (int contador = 0; contador < actividades.size(); contador++) {
-            total = actividades.get(contador).comprobarPrecioConDescuento(usuario.getEdad());
+        if (this.participantes.contains(usuario) && usuario.isLogin()) {
+            for (int contador = 0; contador < this.actividades.size(); contador++) {
+                total += this.actividades.get(contador).comprobarPrecioConDescuento(usuario.getEdad());
+            }
         }
         return total;
     }
@@ -102,6 +104,10 @@ public class Plan {
 
     public List<Usuario> getParticipantes() {
         return this.participantes;
+    }
+
+    public List<Actividad> getActividades() {
+        return this.actividades;
     }
 
     public String toString() {

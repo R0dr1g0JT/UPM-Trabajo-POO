@@ -7,6 +7,7 @@ public class RegistroUsuarios {
 
     private List<Usuario> registroUsuarios;
 
+
     public RegistroUsuarios() {
         this(new ArrayList<>());
     }
@@ -15,24 +16,38 @@ public class RegistroUsuarios {
         this.registroUsuarios = registroUsuarios;
     }
 
-    public void crearUsuario(String nombre, int edad, int movil, String contrasena) {
-        if (!this.comprobarNombreRepetido(nombre) && !this.comprobarMovilRepetido(movil)) {
-            Usuario usuario = new Usuario(nombre, edad, movil, contrasena);
+    public void anadirUsuarioAlRegistro(Usuario usuario) {
+        Usuario nuevo = this.buscarUsuarioPorNombre(usuario.getNombre());
+        if (nuevo == null && !this.isMovilRepetido(usuario.getMovil())) {
             this.registroUsuarios.add(usuario);
         }
     }
 
-    private boolean comprobarNombreRepetido(String nombre) {
+    public void login(String nombre, String contrasena) {
+        Usuario usuario = this.buscarUsuarioPorNombre(nombre);
+        if (usuario != null && usuario.getContrasena().equals(contrasena)) {
+            usuario.setLogin(true);
+
+        }
+    }
+
+    public void logout(Usuario usuario) {
+        usuario.setLogin(false);
+    }
+
+    private Usuario buscarUsuarioPorNombre(String nombre) {
+        Usuario buscado = null;
         boolean encontrado = false;
         for (int contador = 0; contador < this.registroUsuarios.size() && !encontrado; contador++) {
-            if (this.registroUsuarios.get(contador).getNombre().equalsIgnoreCase(nombre)) {
+            if (this.registroUsuarios.get(contador).getNombre().equals(nombre)) {
+                buscado = registroUsuarios.get(contador);
                 encontrado = true;
             }
         }
-        return encontrado;
+        return buscado;
     }
 
-    private boolean comprobarMovilRepetido(int movil) {
+    private boolean isMovilRepetido(int movil) {
         boolean encontrado = false;
         for (int contador = 0; contador < this.registroUsuarios.size() && !encontrado; contador++) {
             if (this.registroUsuarios.get(contador).getMovil() == movil) {

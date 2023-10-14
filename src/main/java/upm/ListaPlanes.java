@@ -15,8 +15,14 @@ public class ListaPlanes {
         this.lista = lista;
     }
 
+    public void anadirPlan(Plan plan, Usuario usuario) {
+        if (plan.getNombreDueno().equalsIgnoreCase(usuario.getNombre()) && usuario.isLogin() && !lista.contains(plan)) {
+            lista.add(plan);
+        }
+    }
+
     public void eliminarPlan(Plan plan, Usuario usuario) {
-        if (plan.getNombreDueno().equals(usuario.getNombre())) {
+        if (plan.getNombreDueno().equals(usuario.getNombre()) && usuario.isLogin()) {
             this.lista.remove(plan);
         }
     }
@@ -41,6 +47,10 @@ public class ListaPlanes {
         }
         return planesSubcritos.toString();
 
+    }
+
+    public List<Plan> getLista() {
+        return lista;
     }
 
     public String toString() {
