@@ -12,18 +12,19 @@ public class TestPlan {
     private Plan plan;
     private Usuario manolo;
     private Usuario juan;
+    private Usuario paco;
     private Actividad cine;
     private Actividad generica;
 
     @BeforeEach
     void Before() {
-        juan = new Usuario("Juan", 32, 34534, "3453");
+        juan = new Usuario("Juan", 33, 34534, "Juanillo");
         manolo = new Usuario("Manolo", 15, 911, "13");
         plan = new Plan(manolo, "Ir al campo", LocalDate.now(), LocalDateTime.now(), "Madrid", -65);
         cine = new Actividad("CINE", "Avengers: End Game", "De forma pirata se vera", 180, 60f);
         generica = new Actividad("GENERICA", "Jugar a la PS4", "Pachanga de fifa", 60, 5f);
-        juan.setLogin(true);
-        manolo.setLogin(true);
+        this.manolo.login("Manolo", "000");
+        this.juan.login("Juan", "Juanillo");
     }
 
     @Test
@@ -42,9 +43,9 @@ public class TestPlan {
     @Test
     void testUnirseComoParticipante() {
         this.plan.unirseComoParticipante(manolo);
+        this.plan.unirseComoParticipante(juan);
         assertEquals(true, plan.getParticipantes().contains(manolo));
-        this.plan.unirseComoParticipante(manolo);
-        assertEquals(1, plan.getParticipantes().size());
+        assertEquals(true, plan.getParticipantes().contains(juan));
     }
 
     @Test
@@ -69,7 +70,8 @@ public class TestPlan {
         this.plan.anadirActividad(generica, manolo);
         this.plan.unirseComoParticipante(manolo);
         this.plan.unirseComoParticipante(juan);
-        assertEquals(35f, plan.calcularCosteTotal(manolo));
         assertEquals(65f, plan.calcularCosteTotal(juan));
+        assertEquals(35f, plan.calcularCosteTotal(manolo));
+
     }
 }

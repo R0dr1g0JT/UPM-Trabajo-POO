@@ -37,6 +37,7 @@ public class TestActividad {
         assertEquals(4.5f, teatro.comprobarPrecioConDescuento(65));
         assertEquals(15f, teatro.comprobarPrecioConDescuento(40));
         assertEquals(15f, cine.comprobarPrecioConDescuento(21));
+        assertEquals(30f, cine.comprobarPrecioConDescuento(33));
         assertEquals(100f, generica.comprobarPrecioConDescuento(40));
     }
 }

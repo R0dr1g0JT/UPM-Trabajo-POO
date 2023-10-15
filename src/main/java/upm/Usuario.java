@@ -21,7 +21,7 @@ public class Usuario {
     }
 
     private int comprobarEdad(int edad) {
-        if ((edad < EDAD_MIN) || (EDAD_MAX > edad)) {
+        if ((edad < EDAD_MIN) || (edad > EDAD_MAX)) {
             edad = EDAD_MIN;
         }
         return edad;
@@ -32,6 +32,17 @@ public class Usuario {
             contrasena = "000";
         }
         return contrasena;
+    }
+
+    public void login(String nombre, String contrasena) {
+        if (this.nombre.equals(nombre) && this.contrasena.equals(contrasena)) {
+            this.login = true;
+        }
+
+    }
+
+    public void logout() {
+        this.login = false;
     }
 
     public String getNombre() {
@@ -62,16 +73,14 @@ public class Usuario {
         return this.login;
     }
 
-    public void setLogin(boolean login) {
-        this.login = login;
-    }
-
     public String toString() {
         return "Usuario{" +
                 "nombre='" + nombre + '\'' +
+                ", movil=" + movil +
                 ", edad=" + edad +
-                ", movil='" + movil + '\'' +
                 ", contrasena='" + contrasena + '\'' +
+                ", login=" + login +
                 '}';
     }
 }
+

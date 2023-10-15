@@ -23,16 +23,17 @@ public class RegistroUsuarios {
         }
     }
 
-    public void login(String nombre, String contrasena) {
+    public void iniciarSesion(String nombre, String contrasena) {
         Usuario usuario = this.buscarUsuarioPorNombre(nombre);
         if (usuario != null && usuario.getContrasena().equals(contrasena)) {
-            usuario.setLogin(true);
+            usuario.login(nombre, contrasena);
 
         }
     }
 
-    public void logout(Usuario usuario) {
-        usuario.setLogin(false);
+    public void abandonarSesion(Usuario usuario) {
+        if (registroUsuarios.contains(usuario))
+            usuario.logout();
     }
 
     private Usuario buscarUsuarioPorNombre(String nombre) {

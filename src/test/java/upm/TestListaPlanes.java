@@ -20,8 +20,8 @@ public class TestListaPlanes {
         manolo = new Usuario("Manolo", 15, 3453, "Mano");
         juan = new Usuario("Juan", 45, 3656, "Juanillo");
         plan = new Plan(manolo, "Buen plan", LocalDate.now(), LocalDateTime.now(), "Madrid", 100);
-        manolo.setLogin(true);
-        juan.setLogin(true);
+        this.manolo.login("Manolo", "Mano");
+        this.juan.login("Juan", "Juanillo");
     }
 
     @Test

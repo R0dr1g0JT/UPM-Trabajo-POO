@@ -25,21 +25,21 @@ public class TestRegistroUsuarios {
     }
 
     @Test
-    void testLogin() {
+    void testIniciarSesion() {
         this.registroUsuarios.anadirUsuarioAlRegistro(this.laura);
-        this.registroUsuarios.login("Laura", "Castor");
+        this.registroUsuarios.iniciarSesion("Laura", "Castor");
         assertEquals(false, laura.isLogin());
-        this.registroUsuarios.login("Lauro", "Patata");
+        this.registroUsuarios.iniciarSesion("Lauro", "Patata");
         assertEquals(false, laura.isLogin());
-        this.registroUsuarios.login("Laura", "Patata");
+        this.registroUsuarios.iniciarSesion("Laura", "Patata");
         assertEquals(true, laura.isLogin());
     }
 
     @Test
-    void testLogout() {
+    void testAbandonarSesion() {
         this.registroUsuarios.anadirUsuarioAlRegistro(this.laura);
-        this.registroUsuarios.login("Laura", "Castor");
-        this.registroUsuarios.logout(this.laura);
+        this.registroUsuarios.iniciarSesion("Laura", "Castor");
+        this.registroUsuarios.abandonarSesion(this.laura);
         assertEquals(false, laura.isLogin());
     }
 }

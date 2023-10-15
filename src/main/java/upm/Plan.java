@@ -55,7 +55,7 @@ public class Plan {
     }
 
     public void abandonarComoParticipante(Usuario participante) {
-        if(participante.isLogin()) {
+        if (participante.isLogin()) {
             this.participantes.remove(participante);
         }
     }
