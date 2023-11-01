@@ -1,18 +1,20 @@
-package upm;
+package upm.aplicacion.datos.repositorios;
+
+import upm.aplicacion.datos.modelos.Usuario;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class RegistroUsuarios {
+public class RepositorioUsuario {
 
     private List<Usuario> registroUsuarios;
 
 
-    public RegistroUsuarios() {
+    public RepositorioUsuario() {
         this(new ArrayList<>());
     }
 
-    public RegistroUsuarios(List<Usuario> registroUsuarios) {
+    public RepositorioUsuario(List<Usuario> registroUsuarios) {
         this.registroUsuarios = registroUsuarios;
     }
 

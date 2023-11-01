@@ -1,16 +1,19 @@
-package upm;
+package upm.aplicacion.datos.repositorios;
+
+import upm.aplicacion.datos.modelos.Plan;
+import upm.aplicacion.datos.modelos.Usuario;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class ListaPlanes {
+public class RepositorioPlan {
     private final List<Plan> lista;
 
-    public ListaPlanes() {
+    public RepositorioPlan() {
         this(new ArrayList<>());
     }
 
-    public ListaPlanes(List<Plan> lista) {
+    public RepositorioPlan(List<Plan> lista) {
         this.lista = lista;
     }
 

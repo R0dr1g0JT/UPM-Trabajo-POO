@@ -1,4 +1,4 @@
-package upm;
+package upm.aplicacion.datos.modelos;
 
 
 public class Usuario {
@@ -9,7 +9,6 @@ public class Usuario {
     private final int movil;
     private int edad;
     private String contrasena;
-    private boolean login;
 
 
     public Usuario(String nombre, int edad, int movil, String contrasena) {
@@ -17,33 +16,22 @@ public class Usuario {
         this.edad = this.comprobarEdad(edad);
         this.movil = movil;
         this.contrasena = this.comprobarContrasena(contrasena);
-        this.login = false;
     }
 
     private int comprobarEdad(int edad) {
         if ((edad < EDAD_MIN) || (edad > EDAD_MAX)) {
-            edad = EDAD_MIN;
+            throw new RuntimeException("La edad no esta en el rango [14,100]" + edad);
         }
         return edad;
     }
 
     private String comprobarContrasena(String contrasena) {
         if (contrasena.length() < CONTRASENA_MIN) {
-            contrasena = "000";
+            throw new RuntimeException("La longitud de la contraseña es inferior a 3" + contrasena);
         }
         return contrasena;
     }
 
-    public void login(String nombre, String contrasena) {
-        if (this.nombre.equals(nombre) && this.contrasena.equals(contrasena)) {
-            this.login = true;
-        }
-
-    }
-
-    public void logout() {
-        this.login = false;
-    }
 
     public String getNombre() {
         return this.nombre;
@@ -69,17 +57,12 @@ public class Usuario {
         this.contrasena = this.comprobarContrasena(contrasena);
     }
 
-    public boolean isLogin() {
-        return this.login;
-    }
-
     public String toString() {
         return "Usuario{" +
                 "nombre='" + nombre + '\'' +
                 ", movil=" + movil +
                 ", edad=" + edad +
                 ", contrasena='" + contrasena + '\'' +
-                ", login=" + login +
                 '}';
     }
 }

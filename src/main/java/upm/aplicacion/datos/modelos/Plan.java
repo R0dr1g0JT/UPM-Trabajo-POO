@@ -1,4 +1,7 @@
-package upm;
+package upm.aplicacion.datos.modelos;
+
+import upm.aplicacion.datos.modelos.Actividad;
+import upm.aplicacion.datos.modelos.Usuario;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -47,19 +50,6 @@ public class Plan {
             }
         }
     }
-
-    public void unirseComoParticipante(Usuario participante) {
-        if (this.participantes.size() < this.aforo && !this.participantes.contains(participante) && participante.isLogin()) {
-            this.participantes.add(participante);
-        }
-    }
-
-    public void abandonarComoParticipante(Usuario participante) {
-        if (participante.isLogin()) {
-            this.participantes.remove(participante);
-        }
-    }
-
     public int calcularTiempoTotal() {
         int total = 0;
         for (int contador = 0; contador < this.actividades.size(); contador++) {
@@ -70,7 +60,7 @@ public class Plan {
 
     public float calcularCosteTotal(Usuario usuario) {
         float total = 0;
-        if (this.participantes.contains(usuario) && usuario.isLogin()) {
+        if (this.participantes.contains(usuario) ) { //islogin
             for (int contador = 0; contador < this.actividades.size(); contador++) {
                 total += this.actividades.get(contador).comprobarPrecioConDescuento(usuario.getEdad());
             }
