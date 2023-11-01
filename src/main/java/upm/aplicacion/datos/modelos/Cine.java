@@ -5,10 +5,10 @@ public class Cine extends Actividad{
     private static final int EDAD_MAX_DESCUENTO = 21;
     private static final float DESCUENTO = 0.5f;
 
-    public Cine(String nombre, String descripcion, int duracion, Float coste){
+    public Cine(String nombre, String descripcion, int duracion, float coste){
         this(nombre,descripcion,duracion,coste,Integer.MAX_VALUE);
     }
-    public Cine(String nombre, String descripcion, int duracion, Float coste, int aforo){
+    public Cine(String nombre, String descripcion, int duracion, float coste, int aforo){
         super(nombre,descripcion,duracion,coste,aforo);
     }
 

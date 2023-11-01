@@ -1,8 +1,5 @@
 package upm.aplicacion.datos.modelos;
 
-import upm.aplicacion.datos.modelos.Actividad;
-import upm.aplicacion.datos.modelos.Usuario;
-
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -13,7 +10,7 @@ public class Plan {
     private static final int DESCANSO_POR_ACTIVIDAD = 20;
     private final List<Actividad> actividades;
     private final List<Usuario> participantes;
-    private final String nombreDueno;
+    private Usuario dueno;
     private String nombre;
     private LocalDate fecha;
     private LocalDateTime hora;
@@ -30,7 +27,7 @@ public class Plan {
         this.hora = hora;
         this.lugar = lugar;
         this.aforo = this.comprobarNumNegativo(aforo);
-        this.nombreDueno = usuario.getNombre();
+        this.dueno = usuario;
         this.actividades = new ArrayList<>();
         this.participantes = new ArrayList<>();
     }
@@ -43,7 +40,7 @@ public class Plan {
     }
 
     public void anadirActividad(Actividad actividad, Usuario usuario) {
-        if (this.nombreDueno.equalsIgnoreCase(usuario.getNombre())) {
+        if (this.dueno.getNombre().equalsIgnoreCase(usuario.getNombre())) {
             this.actividades.add(actividad);
             if (actividad.getAforo() < this.aforo) {
                 this.aforo = actividad.getAforo();
@@ -88,8 +85,8 @@ public class Plan {
         return this.aforo;
     }
 
-    public String getNombreDueno() {
-        return this.nombreDueno;
+    public Usuario getDueno() {
+        return this.dueno;
     }
 
     public List<Usuario> getParticipantes() {
@@ -104,7 +101,7 @@ public class Plan {
         return "Plan{" +
                 "actividades=" + actividades +
                 ", participantes=" + participantes +
-                ", nombreDueno='" + nombreDueno + '\'' +
+                ", nombreDueno='" + dueno + '\'' +
                 ", nombre='" + nombre + '\'' +
                 ", fecha=" + fecha +
                 ", hora=" + hora +

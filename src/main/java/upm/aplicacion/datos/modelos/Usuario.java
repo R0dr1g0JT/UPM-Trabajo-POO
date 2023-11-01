@@ -20,14 +20,14 @@ public class Usuario {
 
     private int comprobarEdad(int edad) {
         if ((edad < EDAD_MIN) || (edad > EDAD_MAX)) {
-            throw new RuntimeException("La edad no esta en el rango [14,100]" + edad);
+            throw new RuntimeException("La edad no esta en el rango [14,100] " + edad);
         }
         return edad;
     }
 
     private String comprobarContrasena(String contrasena) {
         if (contrasena.length() < CONTRASENA_MIN) {
-            throw new RuntimeException("La longitud de la contraseña es inferior a 3" + contrasena);
+            throw new RuntimeException("La longitud de la contraseña es inferior a 3 " + contrasena);
         }
         return contrasena;
     }

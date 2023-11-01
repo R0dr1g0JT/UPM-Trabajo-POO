@@ -7,10 +7,10 @@ public class Teatro extends Actividad{
     private static final float DESCUENTO_UNO = 0.5f;
     private static final float DESCUENTO_DOS= 0.3f;
 
-    public Teatro(String nombre, String descripcion, int duracion, Float coste){
+    public Teatro(String nombre, String descripcion, int duracion, float coste){
         this(nombre,descripcion,duracion,coste,Integer.MAX_VALUE);
     }
-    public Teatro(String nombre, String descripcion, int duracion, Float coste, int aforo){
+    public Teatro(String nombre, String descripcion, int duracion, float coste, int aforo){
         super(nombre,descripcion,duracion,coste,aforo);
     }
 
