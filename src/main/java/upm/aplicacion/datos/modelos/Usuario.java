@@ -45,16 +45,8 @@ public class Usuario {
         return this.edad;
     }
 
-    public void setEdad(int edad) {
-        this.edad = this.comprobarEdad(edad);
-    }
-
     public String getContrasena() {
         return this.contrasena;
-    }
-
-    public void setContrasena(String contrasena) {
-        this.contrasena = this.comprobarContrasena(contrasena);
     }
 
     public String toString() {
