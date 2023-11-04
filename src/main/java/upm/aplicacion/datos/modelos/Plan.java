@@ -39,14 +39,33 @@ public class Plan {
         return aforo;
     }
 
-    public void anadirActividad(Actividad actividad, Usuario usuario) {
-        if (this.dueno.getNombre().equalsIgnoreCase(usuario.getNombre())) {
-            this.actividades.add(actividad);
-            if (actividad.getAforo() < this.aforo) {
-                this.aforo = actividad.getAforo();
-            }
+    public void anadirActividad(Actividad actividad) {
+        if(this.participantes.size() > actividad.getAforo()){
+            throw new RuntimeException("El Nº de participantes actuales es mayor al aforo de la actividad" + actividad);
+        }
+        if(this.actividades.contains(actividad)){
+            throw new RuntimeException("La actividad ya se había añadido anteriormente" + actividad);
+        }
+        this.actividades.add(actividad);
+        if (actividad.getAforo() < this.aforo) {
+            this.aforo = actividad.getAforo();
         }
     }
+
+    public void unirseParticipante(Usuario usuario){
+        if(this.participantes.size() < this.aforo){
+            throw new RuntimeException("No te puedes unir, el aforo de participantes está completo" + usuario);
+        }
+        if(this.participantes.contains(usuario)){
+            throw new RuntimeException("El usuario ya se había unido anteriormente" + usuario);
+        }
+        this.participantes.add(usuario);
+    }
+
+    public void abandonarParticipante(Usuario usuario){
+        this.participantes.remove(usuario);
+    }
+
     public int calcularTiempoTotal() {
         int total = 0;
         for (int contador = 0; contador < this.actividades.size(); contador++) {
@@ -57,7 +76,7 @@ public class Plan {
 
     public float calcularCosteTotal(Usuario usuario) {
         float total = 0;
-        if (this.participantes.contains(usuario) ) { //islogin
+        if (this.participantes.contains(usuario) ){
             for (int contador = 0; contador < this.actividades.size(); contador++) {
                 total += this.actividades.get(contador).comprobarPrecioConDescuento(usuario.getEdad());
             }

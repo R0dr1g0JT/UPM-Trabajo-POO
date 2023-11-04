@@ -4,30 +4,47 @@ import upm.aplicacion.datos.repositorios.RepositorioGenerico;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
-public abstract class RepositorioGenericoLista<T> implements RepositorioGenerico<T>  {
+public abstract class RepositorioGenericoLista<T> implements RepositorioGenerico<T> {
     private List<T> lista;
 
-    public RepositorioGenericoLista(){
+    public RepositorioGenericoLista() {
         this.lista = new ArrayList<>();
     }
 
-    public abstract void crear(T entidad);
-    public abstract void borrar(T entidad);
+    @Override
+    public void crear(T entidad) {
+        this.lista.add(entidad);
+    }
 
     @Override
-    public List<T> verTodo(){
+    public void borrarPorId(Integer id) {
+        this.lista.remove(id);
+    }
+
+    @Override
+    public void actualizar(T entidad) {
+        if (!lista.contains(entidad)) {
+            throw new RuntimeException("La entidad no existe en la lista" + entidad);
+        }
+        this.lista.add(this.lista.indexOf(entidad), entidad);
+    }
+
+    @Override
+    public List<T> verTodo() {
         return this.lista;
     }
+
     @Override
-    public Integer getId(T entidad){
-        this.comprobarObjetoEnLista(entidad);
-        return lista.indexOf(entidad);
+    public Optional<T> buscarPorId(int id) {
+        return Optional.ofNullable(this.lista.get(id));
     }
 
-    private void comprobarObjetoEnLista(T entidad){
-        if(!lista.contains(entidad)){
-            throw new RuntimeException("El elemento seleccionado no existe en la lista" + entidad);
+    protected Integer getId(T entidad) {
+        if (!lista.contains(entidad)) {
+            throw new RuntimeException("La entidad no existe en la lista" + entidad);
         }
+        return this.lista.indexOf(entidad);
     }
 }
