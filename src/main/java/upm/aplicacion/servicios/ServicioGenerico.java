@@ -1,4 +1,4 @@
 package upm.aplicacion.servicios;
 
-public class ServicioGenerico {
+public class ServicioGenerico<T> {
 }

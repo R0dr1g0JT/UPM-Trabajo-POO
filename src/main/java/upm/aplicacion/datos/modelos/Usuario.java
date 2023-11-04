@@ -10,7 +10,6 @@ public class Usuario {
     private int edad;
     private String contrasena;
 
-
     public Usuario(String nombre, int edad, int movil, String contrasena) {
         this.nombre = nombre;
         this.edad = this.comprobarEdad(edad);
@@ -31,7 +30,6 @@ public class Usuario {
         }
         return contrasena;
     }
-
 
     public String getNombre() {
         return this.nombre;

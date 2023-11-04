@@ -12,8 +12,7 @@ public class Plan {
     private final List<Usuario> participantes;
     private Usuario dueno;
     private String nombre;
-    private LocalDate fecha;
-    private LocalDateTime hora;
+    private LocalDateTime fechaHora;
     private String lugar;
     private Integer aforo;
 
@@ -21,10 +20,9 @@ public class Plan {
         this(usuario, nombre, fecha, hora, lugar, Integer.MAX_VALUE);
     }
 
-    public Plan(Usuario usuario, String nombre, LocalDate fecha, LocalDateTime hora, String lugar, Integer aforo) {
+    public Plan(Usuario usuario, String nombre, LocalDate fecha, LocalDateTime fechaHora, String lugar, Integer aforo) {
         this.nombre = nombre;
-        this.fecha = fecha;
-        this.hora = hora;
+        this.fechaHora = fechaHora;
         this.lugar = lugar;
         this.aforo = this.comprobarNumNegativo(aforo);
         this.dueno = usuario;
@@ -40,10 +38,10 @@ public class Plan {
     }
 
     public void anadirActividad(Actividad actividad) {
-        if(this.participantes.size() > actividad.getAforo()){
+        if (this.participantes.size() > actividad.getAforo()) {
             throw new RuntimeException("El Nº de participantes actuales es mayor al aforo de la actividad" + actividad);
         }
-        if(this.actividades.contains(actividad)){
+        if (this.actividades.contains(actividad)) {
             throw new RuntimeException("La actividad ya se había añadido anteriormente" + actividad);
         }
         this.actividades.add(actividad);
@@ -52,17 +50,17 @@ public class Plan {
         }
     }
 
-    public void unirseParticipante(Usuario usuario){
-        if(this.participantes.size() < this.aforo){
+    public void unirseParticipante(Usuario usuario) {
+        if (this.participantes.size() < this.aforo) {
             throw new RuntimeException("No te puedes unir, el aforo de participantes está completo" + usuario);
         }
-        if(this.participantes.contains(usuario)){
+        if (this.participantes.contains(usuario)) {
             throw new RuntimeException("El usuario ya se había unido anteriormente" + usuario);
         }
         this.participantes.add(usuario);
     }
 
-    public void abandonarParticipante(Usuario usuario){
+    public void abandonarParticipante(Usuario usuario) {
         this.participantes.remove(usuario);
     }
 
@@ -76,7 +74,7 @@ public class Plan {
 
     public float calcularCosteTotal(Usuario usuario) {
         float total = 0;
-        if (this.participantes.contains(usuario) ){
+        if (this.participantes.contains(usuario)) {
             for (int contador = 0; contador < this.actividades.size(); contador++) {
                 total += this.actividades.get(contador).comprobarPrecioConDescuento(usuario.getEdad());
             }
@@ -88,12 +86,8 @@ public class Plan {
         return this.nombre;
     }
 
-    public LocalDate getFecha() {
-        return this.fecha;
-    }
-
-    public LocalDateTime getHora() {
-        return this.hora;
+    public LocalDateTime getFechaHora() {
+        return this.fechaHora;
     }
 
     public String getLugar() {
@@ -120,10 +114,9 @@ public class Plan {
         return "Plan{" +
                 "actividades=" + actividades +
                 ", participantes=" + participantes +
-                ", nombreDueno='" + dueno + '\'' +
+                ", dueno=" + dueno +
                 ", nombre='" + nombre + '\'' +
-                ", fecha=" + fecha +
-                ", hora=" + hora +
+                ", fechaHora=" + fechaHora +
                 ", lugar='" + lugar + '\'' +
                 ", aforo=" + aforo +
                 '}';

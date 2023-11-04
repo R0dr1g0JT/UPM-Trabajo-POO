@@ -5,7 +5,7 @@ import java.util.List;
 
 public abstract class Actividad {
     private static final int VAlOR_MIN = 0;
-    
+
     private List<Plan> listaPlanes;
     private final String nombre;
     private final String descripcion;
@@ -22,9 +22,9 @@ public abstract class Actividad {
         this.listaPlanes = new ArrayList<>();
         this.nombre = nombre;
         this.descripcion = descripcion;
-        this.duracion = (int)this.comprobarNumNegativo(duracion);
+        this.duracion = (int) this.comprobarNumNegativo(duracion);
         this.coste = this.comprobarNumNegativo(coste);
-        this.aforo = (int)this.comprobarNumNegativo(aforo);
+        this.aforo = (int) this.comprobarNumNegativo(aforo);
     }
 
     private float comprobarNumNegativo(float valor) {
@@ -34,8 +34,7 @@ public abstract class Actividad {
         return valor;
     }
 
-    public abstract float comprobarPrecioConDescuento(int edad);
-
+    protected abstract float comprobarPrecioConDescuento(int edad);
 
     public String getNombre() {
         return this.nombre;

@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Optional;
 
 public abstract class RepositorioGenericoLista<T> implements RepositorioGenerico<T> {
-    private List<T> lista;
+    private final List<T> lista;
 
     public RepositorioGenericoLista() {
         this.lista = new ArrayList<>();
@@ -25,9 +25,7 @@ public abstract class RepositorioGenericoLista<T> implements RepositorioGenerico
 
     @Override
     public void actualizar(T entidad) {
-        if (!lista.contains(entidad)) {
-            throw new RuntimeException("La entidad no existe en la lista" + entidad);
-        }
+        this.comprobarExisteEntidadEnLista(entidad);
         this.lista.add(this.lista.indexOf(entidad), entidad);
     }
 
@@ -41,10 +39,14 @@ public abstract class RepositorioGenericoLista<T> implements RepositorioGenerico
         return Optional.ofNullable(this.lista.get(id));
     }
 
-    protected Integer getId(T entidad) {
+    protected void comprobarExisteEntidadEnLista(T entidad) {
         if (!lista.contains(entidad)) {
             throw new RuntimeException("La entidad no existe en la lista" + entidad);
         }
+    }
+
+    protected Integer getId(T entidad) {
+        this.comprobarExisteEntidadEnLista(entidad);
         return this.lista.indexOf(entidad);
     }
 }
