@@ -64,7 +64,7 @@ public class Plan {
         this.participantes.remove(usuario);
     }
 
-    public int calcularTiempoTotal() {
+    public int calcularTiempoTotalEnMinutos() {
         int total = 0;
         for (int contador = 0; contador < this.actividades.size(); contador++) {
             total += this.actividades.get(contador).getDuracion() + DESCANSO_POR_ACTIVIDAD;

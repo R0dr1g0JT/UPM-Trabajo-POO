@@ -45,8 +45,8 @@ public abstract class RepositorioGenericoLista<T> implements RepositorioGenerico
         }
     }
 
-    protected Integer getId(T entidad) {
-        this.comprobarExisteEntidadEnLista(entidad);
+    @Override
+    public Integer getId(T entidad) {
         return this.lista.indexOf(entidad);
     }
 }

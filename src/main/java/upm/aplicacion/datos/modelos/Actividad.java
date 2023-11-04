@@ -1,12 +1,7 @@
 package upm.aplicacion.datos.modelos;
 
-import java.util.ArrayList;
-import java.util.List;
-
 public abstract class Actividad {
     private static final int VAlOR_MIN = 0;
-
-    private List<Plan> listaPlanes;
     private final String nombre;
     private final String descripcion;
     private final int duracion;
@@ -19,7 +14,6 @@ public abstract class Actividad {
     }
 
     public Actividad(String nombre, String descripcion, int duracion, float coste, int aforo) {
-        this.listaPlanes = new ArrayList<>();
         this.nombre = nombre;
         this.descripcion = descripcion;
         this.duracion = (int) this.comprobarNumNegativo(duracion);
@@ -54,10 +48,6 @@ public abstract class Actividad {
 
     public int getAforo() {
         return this.aforo;
-    }
-
-    public List<Plan> getListaPlanes() {
-        return listaPlanes;
     }
 
     public String toString() {
