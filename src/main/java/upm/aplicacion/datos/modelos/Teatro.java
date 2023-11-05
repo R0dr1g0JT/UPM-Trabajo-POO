@@ -2,7 +2,7 @@ package upm.aplicacion.datos.modelos;
 
 public class Teatro extends Actividad {
     private static final String TIPO = "TEATRO";
-    private static final int EDAD_MAX = 21;
+    private static final int EDAD_MAX = 25;
     private static final int EDAD_MIN = 65;
     private static final float DESCUENTO_UNO = 0.5f;
     private static final float DESCUENTO_DOS = 0.3f;

@@ -59,7 +59,7 @@ public class ServicioPlan {
         this.repositorioPlan.actualizar(plan);
     }
 
-    public void borrar(Integer idPlan, Usuario usuario) {
+    public void borrarPorId(Integer idPlan, Usuario usuario) {
         Plan plan = this.comprobarExistenciaEnPlanesDisponibles(idPlan);
         if (!this.repositorioPlan.verTodo().contains(plan)) {
             throw new RuntimeException("El plan no existe" + plan);

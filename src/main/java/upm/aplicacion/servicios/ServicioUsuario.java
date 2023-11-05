@@ -41,7 +41,7 @@ public class ServicioUsuario {
        this.repositorioUsuario.actualizar(usuario);
     }
 
-    public void borrar(Integer idUsuario, String contrasena){
+    public void borrarPorId(Integer idUsuario, String contrasena){
         Usuario usuario = this.repositorioUsuario.buscarPorId(idUsuario).orElseThrow(()
                 -> new IllegalArgumentException("La actividad con ese id no existe, por tanto no se puede borrar" + idUsuario));
         if(!usuario.getContrasena().equals(contrasena)){

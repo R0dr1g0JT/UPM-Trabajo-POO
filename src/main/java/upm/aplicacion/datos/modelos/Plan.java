@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Plan {
-    private static final int PARTICIPANTES_MIN = 0;
+    private static final int AFORO_MIN = 0;
     private static final int DESCANSO_POR_ACTIVIDAD = 20;
     private final List<Actividad> actividades;
     private final List<Usuario> participantes;
@@ -33,8 +33,8 @@ public class Plan {
     }
 
     private Integer comprobarNumNegativo(Integer aforo) {
-        if (aforo < PARTICIPANTES_MIN) {
-            aforo = -aforo;
+        if (aforo < AFORO_MIN) {
+            throw new RuntimeException("El aforo es no puede ser negativo" + aforo);
         }
         return aforo;
     }
@@ -68,18 +68,19 @@ public class Plan {
 
     public int calcularTiempoTotalEnMinutos() {
         int total = 0;
-        for (int contador = 0; contador < this.actividades.size(); contador++) {
-            total += this.actividades.get(contador).getDuracion() + DESCANSO_POR_ACTIVIDAD;
+        for (Actividad actividad : this.actividades) {
+            total += actividad.getDuracion() + DESCANSO_POR_ACTIVIDAD;
         }
         return total;
     }
 
     public float calcularCosteTotal(Usuario usuario) {
         float total = 0;
-        if (this.participantes.contains(usuario)) {
-            for (int contador = 0; contador < this.actividades.size(); contador++) {
-                total += this.actividades.get(contador).comprobarPrecioConDescuento(usuario.getEdad());
-            }
+        if (!this.participantes.contains(usuario)) {
+            throw new RuntimeException("No puedes ver el precio si no estas subscrito al plan");
+        }
+        for (Actividad actividad : this.actividades) {
+            total += actividad.comprobarPrecioConDescuento(usuario.getEdad());
         }
         return total;
     }

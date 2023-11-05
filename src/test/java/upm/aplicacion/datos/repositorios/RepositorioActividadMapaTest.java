@@ -1,11 +1,9 @@
 package upm.aplicacion.datos.repositorios;
 
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import upm.aplicacion.datos.modelos.Actividad;
 import upm.aplicacion.datos.modelos.Generica;
-import upm.aplicacion.datos.modelos.Usuario;
 
 
 import java.util.Optional;
