@@ -60,10 +60,10 @@ public class ServicioPlan {
         if (!plan.getDueno().equals(usuario)) {
             throw new RuntimeException("El usuario no es el dueño, no se puede borrar" + usuario);
         }
-        this.repositorioPlan.borrarPorId(this.repositorioPlan.getId(plan));
+        this.repositorioPlan.borrarPorId(plan.getId());
     }
 
-    public Optional<Plan> buscar(int id) {
+    public Optional<Plan> buscarPorId(int id) {
         return this.repositorioPlan.buscarPorId(id);
     }
 

@@ -8,6 +8,8 @@ public abstract class Actividad {
     private final float coste;
     private final int aforo;
 
+    private Integer id;
+
 
     public Actividad(String nombre, String descripcion, int duracion, Float coste) {
         this(nombre, descripcion, duracion, coste, Integer.MAX_VALUE);
@@ -19,6 +21,7 @@ public abstract class Actividad {
         this.duracion = (int) this.comprobarNumNegativo(duracion);
         this.coste = this.comprobarNumNegativo(coste);
         this.aforo = (int) this.comprobarNumNegativo(aforo);
+        this.id = null;
     }
 
     private float comprobarNumNegativo(float valor) {
@@ -50,6 +53,14 @@ public abstract class Actividad {
         return this.aforo;
     }
 
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
     public String toString() {
         return "Actividad{" +
                 "nombre='" + nombre + '\'' +
@@ -57,6 +68,7 @@ public abstract class Actividad {
                 ", duracion=" + duracion +
                 ", coste=" + coste +
                 ", aforo=" + aforo +
+                ", id=" + id +
                 '}';
     }
 }

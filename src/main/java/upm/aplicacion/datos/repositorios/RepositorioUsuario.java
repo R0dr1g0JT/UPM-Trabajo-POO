@@ -8,5 +8,4 @@ public interface RepositorioUsuario extends RepositorioGenerico<Usuario> {
     Optional<Usuario> buscarPorMovil(int movil);
 
     Optional<Usuario> buscarPorNombre(String nombre);
-
 }

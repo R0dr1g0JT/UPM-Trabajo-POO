@@ -9,12 +9,14 @@ public class Usuario {
     private final int movil;
     private int edad;
     private String contrasena;
+    private Integer id;
 
     public Usuario(String nombre, int edad, int movil, String contrasena) {
         this.nombre = nombre;
         this.edad = this.comprobarEdad(edad);
         this.movil = movil;
         this.contrasena = this.comprobarContrasena(contrasena);
+        this.id = null;
     }
 
     private int comprobarEdad(int edad) {
@@ -43,8 +45,24 @@ public class Usuario {
         return this.edad;
     }
 
+    public void setEdad(int edad) {
+        this.edad = edad;
+    }
+
     public String getContrasena() {
         return this.contrasena;
+    }
+
+    public void setContrasena(String contrasena) {
+        this.contrasena = contrasena;
+    }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
     }
 
     public String toString() {
@@ -53,6 +71,7 @@ public class Usuario {
                 ", movil=" + movil +
                 ", edad=" + edad +
                 ", contrasena='" + contrasena + '\'' +
+                ", id=" + id +
                 '}';
     }
 }

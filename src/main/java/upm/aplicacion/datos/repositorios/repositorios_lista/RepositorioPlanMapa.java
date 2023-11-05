@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-public class RepositorioPlanLista extends RepositorioGenericoLista<Plan> implements RepositorioPlan {
+public class RepositorioPlanMapa extends RepositorioGenericoMapa<Plan> implements RepositorioPlan {
 
     @Override
     public List<Plan> verPlanesSubscritos(Usuario usuario) {
@@ -32,5 +32,15 @@ public class RepositorioPlanLista extends RepositorioGenericoLista<Plan> impleme
         }
         return planesDisponibles;
 
+    }
+
+    @Override
+    protected Integer getId(Plan plan) {
+        return plan.getId();
+    }
+
+    @Override
+    protected void setId(Plan plan, Integer id) {
+        plan.setId(id);
     }
 }

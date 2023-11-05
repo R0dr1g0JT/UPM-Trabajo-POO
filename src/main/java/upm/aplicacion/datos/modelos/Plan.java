@@ -1,6 +1,5 @@
 package upm.aplicacion.datos.modelos;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -16,11 +15,13 @@ public class Plan {
     private String lugar;
     private Integer aforo;
 
-    public Plan(Usuario usuario, String nombre, LocalDate fecha, LocalDateTime hora, String lugar) {
-        this(usuario, nombre, fecha, hora, lugar, Integer.MAX_VALUE);
+    private Integer id;
+
+    public Plan(Usuario usuario, String nombre, LocalDateTime fechaHora, String lugar) {
+        this(usuario, nombre, fechaHora, lugar, Integer.MAX_VALUE);
     }
 
-    public Plan(Usuario usuario, String nombre, LocalDate fecha, LocalDateTime fechaHora, String lugar, Integer aforo) {
+    public Plan(Usuario usuario, String nombre, LocalDateTime fechaHora, String lugar, Integer aforo) {
         this.nombre = nombre;
         this.fechaHora = fechaHora;
         this.lugar = lugar;
@@ -28,6 +29,7 @@ public class Plan {
         this.dueno = usuario;
         this.actividades = new ArrayList<>();
         this.participantes = new ArrayList<>();
+        this.id = null;
     }
 
     private Integer comprobarNumNegativo(Integer aforo) {
@@ -86,20 +88,40 @@ public class Plan {
         return this.nombre;
     }
 
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
     public LocalDateTime getFechaHora() {
         return this.fechaHora;
+    }
+
+    public void setFechaHora(LocalDateTime fechaHora) {
+        this.fechaHora = fechaHora;
     }
 
     public String getLugar() {
         return this.lugar;
     }
 
+    public void setLugar(String lugar) {
+        this.lugar = lugar;
+    }
+
     public Integer getAforo() {
         return this.aforo;
     }
 
+    public void setAforo(Integer aforo) {
+        this.aforo = aforo;
+    }
+
     public Usuario getDueno() {
         return this.dueno;
+    }
+
+    public void setDueno(Usuario dueno) {
+        this.dueno = dueno;
     }
 
     public List<Usuario> getParticipantes() {
@@ -108,6 +130,14 @@ public class Plan {
 
     public List<Actividad> getActividades() {
         return this.actividades;
+    }
+
+    public Integer getId() {
+        return this.id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
     }
 
     public String toString() {
@@ -119,6 +149,7 @@ public class Plan {
                 ", fechaHora=" + fechaHora +
                 ", lugar='" + lugar + '\'' +
                 ", aforo=" + aforo +
+                ", id=" + id +
                 '}';
     }
 }

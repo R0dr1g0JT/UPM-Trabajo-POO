@@ -13,6 +13,4 @@ public interface RepositorioGenerico<T> {
     List<T> verTodo();
 
     Optional<T> buscarPorId(int id);
-
-    Integer getId(T entidad);
 }

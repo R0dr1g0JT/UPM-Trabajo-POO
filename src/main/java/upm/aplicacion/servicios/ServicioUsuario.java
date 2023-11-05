@@ -3,8 +3,6 @@ package upm.aplicacion.servicios;
 import upm.aplicacion.datos.modelos.Usuario;
 import upm.aplicacion.datos.repositorios.RepositorioUsuario;
 
-import java.util.Optional;
-
 public class ServicioUsuario {
     private final RepositorioUsuario repositorioUsuario;
 

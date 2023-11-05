@@ -5,19 +5,7 @@ import upm.aplicacion.datos.repositorios.RepositorioUsuario;
 
 import java.util.Optional;
 
-public class RepositorioUsuarioLista extends RepositorioGenericoLista<Usuario> implements RepositorioUsuario {
-    @Override
-    public void crear(Usuario usuario) {
-        int i = 0;
-        while (i < this.verTodo().size() && (!usuario.getNombre().equals(this.verTodo().get(i).getNombre()))
-                && (usuario.getMovil() != this.verTodo().get(i).getMovil())) {
-            i++;
-        }
-        if (i < this.verTodo().size()) {
-            throw new RuntimeException("El nombre o móvil ya se encuentra usado por otro usuario" + usuario);
-        }
-        super.crear(usuario);
-    }
+public class RepositorioUsuarioMapa extends RepositorioGenericoMapa<Usuario> implements RepositorioUsuario {
 
     @Override
     public Optional<Usuario> buscarPorMovil(int movil) {
@@ -44,5 +32,15 @@ public class RepositorioUsuarioLista extends RepositorioGenericoLista<Usuario> i
         } else {
             return Optional.empty();
         }
+    }
+
+    @Override
+    protected Integer getId(Usuario usuario) {
+        return usuario.getMovil();
+    }
+
+    @Override
+    protected void setId(Usuario usuario, Integer id) {
+        usuario.setId(id);
     }
 }
