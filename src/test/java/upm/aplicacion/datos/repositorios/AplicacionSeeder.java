@@ -43,9 +43,9 @@ public class AplicacionSeeder {
 
         Plan[] planes = {
                 new Plan(usuarios[0],"Todo Cine", LocalDateTime.now().plusDays(2),"Nassica (Getafe)",50),
-                new Plan(usuarios[0],"Todo Teatro",LocalDateTime.now(),"Madrid",3),
+                new Plan(usuarios[0],"Todo Teatro",LocalDateTime.now(),"Madrid",4),
                 new Plan(usuarios[0],"Cine y Teatro",LocalDateTime.now().minusMinutes(30),"XMadrid"),
-                new Plan(usuarios[0],"Cine y Generica",LocalDateTime.now().plusMinutes(30),"Parla",5),
+                new Plan(usuarios[0],"Cine y Generica",LocalDateTime.now().plusMinutes(300),"Parla",5),
                 new Plan(usuarios[0],"Teatro y Generica",LocalDateTime.now().plusMinutes(15),"Vallecas")
         };
         planes[0].anadirActividad(actividades[0]);
@@ -66,6 +66,9 @@ public class AplicacionSeeder {
         planes[4].anadirActividad(actividades[2]);
         planes[4].anadirActividad(actividades[3]);
         planes[4].anadirActividad(actividades[4]);
+
+        planes[1].unirseParticipante(usuarios[0]);
+        planes[3].unirseParticipante(usuarios[0]);
 
         for(Plan plan : planes){
             this.repositorioPlan.crear(plan);
