@@ -18,10 +18,12 @@ public class ServicioPlan {
         this.repositorioUsuario = repositorioUsuario;
     }
 
-    private void comprobarExistenciaEnPlanesDisponibles(Plan plan) {
+    private Plan comprobarExistenciaEnPlanesDisponibles(Integer id) {
+        Plan plan = this.repositorioPlan.buscarPorId(id).orElseThrow(() -> new IllegalArgumentException("El plan con ese id no existe" + id));
         if (!this.verPlanesDisponibles().contains(plan)) {
-            throw new RuntimeException("El plan no existe" + plan);
+            throw new RuntimeException("El plan no está disponible" + plan);
         }
+        return plan;
     }
 
     private void comprobarExistenciaDeUsuario(Usuario usuario) {
@@ -32,10 +34,14 @@ public class ServicioPlan {
 
     private void comprobarSolapamiento(Plan plan, Usuario usuario) {
         LocalDateTime inicio = plan.getFechaHora();
-        LocalDateTime fin = plan.getFechaHora().plusMinutes(this.consultarTiempoTotalEnMinutos(plan));
+        LocalDateTime fin = plan.getFechaHora().plusMinutes(this.consultarTiempoTotalEnMinutos(plan.getId()));
         for (Plan subscrito : this.verPlanesSubscritos(usuario)) {
-            if (fin.isAfter(subscrito.getFechaHora())
-                    || inicio.isBefore(subscrito.getFechaHora().plusMinutes(this.consultarTiempoTotalEnMinutos(plan)))) {
+            LocalDateTime inicioSubscrito = subscrito.getFechaHora();
+            LocalDateTime finSubscrito = subscrito.getFechaHora().plusMinutes(this.consultarTiempoTotalEnMinutos(plan.getId()));
+            if ((inicio.isAfter(inicioSubscrito) && fin.isBefore(finSubscrito))
+                    || (inicio.isBefore(inicioSubscrito) && fin.isBefore(finSubscrito))
+                    || (inicio.isAfter(inicioSubscrito) && fin.isAfter(finSubscrito))
+                    || (inicio.isBefore(inicioSubscrito) && fin.isAfter(finSubscrito))) {
                 throw new RuntimeException("Hay solapamiento entre planes" + plan);
             }
         }
@@ -45,15 +51,16 @@ public class ServicioPlan {
         this.repositorioPlan.crear(plan);
     }
 
-    public void actualizar(Plan plan, Usuario usuario) {
-        this.comprobarExistenciaEnPlanesDisponibles(plan);
+    public void actualizar(Integer idPlan, Usuario usuario) {
+        Plan plan = this.comprobarExistenciaEnPlanesDisponibles(idPlan);
         if (!plan.getDueno().equals(usuario)) {
             throw new RuntimeException("El usuario no es el dueño, no se puede actualizar" + usuario);
         }
         this.repositorioPlan.actualizar(plan);
     }
 
-    public void borrar(Plan plan, Usuario usuario) {
+    public void borrar(Integer idPlan, Usuario usuario) {
+        Plan plan = this.comprobarExistenciaEnPlanesDisponibles(idPlan);
         if (!this.repositorioPlan.verTodo().contains(plan)) {
             throw new RuntimeException("El plan no existe" + plan);
         }
@@ -75,21 +82,22 @@ public class ServicioPlan {
         return this.repositorioPlan.verPlanesSubscritos(usuario);
     }
 
-    public void unirsePlan(Plan plan, Usuario usuario) {
+    public void unirsePlan(Integer idPlan, Usuario usuario) {
+        Plan plan = this.comprobarExistenciaEnPlanesDisponibles(idPlan);
         this.comprobarExistenciaDeUsuario(usuario);
-        this.comprobarExistenciaEnPlanesDisponibles(plan);
         this.comprobarSolapamiento(plan, usuario);
         plan.unirseParticipante(usuario);
         this.repositorioPlan.actualizar(plan);
     }
 
-    public void abandonarPlan(Plan plan, Usuario usuario) {
-        this.comprobarExistenciaEnPlanesDisponibles(plan);
+    public void abandonarPlan(Integer idPlan, Usuario usuario) {
+        Plan plan = this.comprobarExistenciaEnPlanesDisponibles(idPlan);
         plan.abandonarParticipante(usuario);
         this.repositorioPlan.actualizar(plan);
     }
 
-    public float consultarCoste(Plan plan, Usuario usuario) {
+    public float consultarCoste(Integer idPlan, Usuario usuario) {
+        Plan plan = this.repositorioPlan.buscarPorId(idPlan).orElseThrow(() -> new IllegalArgumentException("El plan con ese id no existe" + idPlan));
         this.comprobarExistenciaDeUsuario(usuario);
         if (!this.verPlanesSubscritos(usuario).contains(plan)) {
             throw new RuntimeException("Solo puedes ver el coste a un plan subscrito" + plan);
@@ -97,7 +105,8 @@ public class ServicioPlan {
         return plan.calcularCosteTotal(usuario);
     }
 
-    public int consultarTiempoTotalEnMinutos(Plan plan) {
+    public int consultarTiempoTotalEnMinutos(Integer idPlan) {
+        Plan plan = this.comprobarExistenciaEnPlanesDisponibles(idPlan);
         return plan.calcularTiempoTotalEnMinutos();
     }
 }
