@@ -28,6 +28,7 @@ public class Teatro extends Actividad {
         return precio;
     }
 
+    @Override
     public String getTIPO() {
         return TIPO;
     }

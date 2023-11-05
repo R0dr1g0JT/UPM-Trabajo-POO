@@ -1,4 +1,4 @@
-package upm.aplicacion.datos.repositorios.repositorios_lista;
+package upm.aplicacion.datos.repositorios.repositorios_mapa;
 
 import upm.aplicacion.datos.modelos.Actividad;
 import upm.aplicacion.datos.repositorios.RepositorioActividad;

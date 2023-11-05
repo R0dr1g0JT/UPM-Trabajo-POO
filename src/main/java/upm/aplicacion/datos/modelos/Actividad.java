@@ -4,10 +4,9 @@ public abstract class Actividad {
     private static final int VAlOR_MIN = 0;
     private final String nombre;
     private final String descripcion;
+    private final int aforo;
     private final int duracion;
     private final float coste;
-    private final int aforo;
-
     private Integer id;
 
 
@@ -60,6 +59,8 @@ public abstract class Actividad {
     public void setId(Integer id) {
         this.id = id;
     }
+
+    public abstract String getTIPO();
 
     public String toString() {
         return "Actividad{" +

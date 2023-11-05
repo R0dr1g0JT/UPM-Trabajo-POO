@@ -16,6 +16,7 @@ public class Generica extends Actividad {
         return super.getCoste();
     }
 
+    @Override
     public String getTIPO() {
         return TIPO;
     }

@@ -22,6 +22,7 @@ public class Cine extends Actividad {
         return precio;
     }
 
+    @Override
     public String getTIPO() {
         return TIPO;
     }
