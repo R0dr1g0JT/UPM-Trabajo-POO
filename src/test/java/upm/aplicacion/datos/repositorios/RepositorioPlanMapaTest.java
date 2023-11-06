@@ -13,46 +13,46 @@ public class RepositorioPlanMapaTest {
     private RepositorioPlan repositorioPlan;
 
     @BeforeEach
-    public void before(){
+    public void before() {
         AplicacionSeeder aplicacionSeeder = new AplicacionSeeder();
         aplicacionSeeder.seed();
         this.repositorioPlan = aplicacionSeeder.getRepositorioPlan();
     }
 
     @Test
-    public void testCrearYBuscarPorId(){
+    public void testCrearYBuscarPorId() {
         Optional<Plan> plan = this.repositorioPlan.buscarPorId(1);
         assertTrue(plan.isPresent());
-        assertEquals("Todo Cine",this.repositorioPlan.buscarPorId(1).get().getNombre());
+        assertEquals("Todo Cine", this.repositorioPlan.buscarPorId(1).get().getNombre());
     }
 
     @Test
-    public void testActualizar(){
+    public void testActualizar() {
         Plan plan = this.repositorioPlan.buscarPorId(1).get();
         plan.anadirActividad(this.repositorioPlan.buscarPorId(2).get().getActividades().get(0));
         this.repositorioPlan.actualizar(plan);
 
         Optional<Plan> planActualizado = this.repositorioPlan.buscarPorId(1);
         assertTrue(planActualizado.isPresent());
-        assertEquals(3,plan.getActividades().size());
+        assertEquals(3, plan.getActividades().size());
     }
 
     @Test
-    public void testBorrarPorId(){
-        Plan plan = new Plan(this.repositorioPlan.buscarPorId(1).get().getDueno(),"Caca", LocalDateTime.now(),"Vicálvaro");
+    public void testBorrarPorId() {
+        Plan plan = new Plan(this.repositorioPlan.buscarPorId(1).get().getDueno(), "Caca", LocalDateTime.now(), "Vicálvaro");
         this.repositorioPlan.crear(plan);
         this.repositorioPlan.borrarPorId(plan.getId());
         assertFalse(this.repositorioPlan.buscarPorId(plan.getId()).isPresent());
     }
 
     @Test
-    public void testVerPlanesSubscritos(){
-        assertEquals(2,this.repositorioPlan.verPlanesSubscritos(this.repositorioPlan.buscarPorId(1).get().getDueno()).size());
+    public void testVerPlanesSubscritos() {
+        assertEquals(2, this.repositorioPlan.verPlanesSubscritos(this.repositorioPlan.buscarPorId(1).get().getDueno()).size());
     }
 
     @Test
-    public void testVerPlanesDisponibles(){
-        assertEquals(3,this.repositorioPlan.verPlanesDisponibles().size());
+    public void testVerPlanesDisponibles() {
+        assertEquals(3, this.repositorioPlan.verPlanesDisponibles().size());
     }
 
 }

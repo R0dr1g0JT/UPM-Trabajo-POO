@@ -36,7 +36,7 @@ public class RepositorioUsuarioMapa extends RepositorioGenericoMapa<Usuario> imp
 
     @Override
     protected Integer getId(Usuario usuario) {
-        return usuario.getMovil();
+        return usuario.getId();
     }
 
     @Override

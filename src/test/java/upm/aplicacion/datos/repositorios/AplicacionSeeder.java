@@ -1,9 +1,9 @@
 package upm.aplicacion.datos.repositorios;
 
 import upm.aplicacion.datos.modelos.*;
-import upm.aplicacion.datos.repositorios.repositorios_mapa.RepositorioUsuarioMapa;
 import upm.aplicacion.datos.repositorios.repositorios_mapa.RepositorioActividadMapa;
 import upm.aplicacion.datos.repositorios.repositorios_mapa.RepositorioPlanMapa;
+import upm.aplicacion.datos.repositorios.repositorios_mapa.RepositorioUsuarioMapa;
 
 import java.time.LocalDateTime;
 
@@ -18,35 +18,35 @@ public class AplicacionSeeder {
         this.repositorioActividad = new RepositorioActividadMapa();
     }
 
-    public void seed(){
+    public void seed() {
         Usuario[] usuarios = {
-                new Usuario("Manolo",15,111111111,"manolo"),
-                new Usuario("Juan",80,222222222,"juan"),
-                new Usuario("María",24,333333333,"maría"),
-                new Usuario("Sofía",30,444444444,"sofia"),
-                new Usuario("Pepe",67,555555555,"pepe")
+                new Usuario("Manolo", 15, 111111111, "manolo"),
+                new Usuario("Juan", 80, 222222222, "juan"),
+                new Usuario("María", 24, 333333333, "maría"),
+                new Usuario("Sofía", 30, 444444444, "sofia"),
+                new Usuario("Pepe", 67, 555555555, "pepe")
         };
-        for(Usuario usuario : usuarios){
+        for (Usuario usuario : usuarios) {
             this.repositorioUsuario.crear(usuario);
         }
 
         Actividad[] actividades = {
-                new Cine("Avengers","La peli End Game",180,12.5f),
-                new Cine("FNAF the film", "Oh, it's the Freddy Fazbear film", 120, 15f,5),
-                new Teatro("El Rey Leon","Hakuna matata", 60,30 ),
+                new Cine("Avengers", "La peli End Game", 180, 12.5f),
+                new Cine("FNAF the film", "Oh, it's the Freddy Fazbear film", 120, 15f, 5),
+                new Teatro("El Rey Leon", "Hakuna matata", 60, 30),
                 new Teatro("Blancanieves", "Es blanca como la nieve", 30, 40.25f, 3),
-                new Generica("Ir en canoa","Alquilar unas canoas",10,5.5f)
+                new Generica("Ir en canoa", "Alquilar unas canoas", 10, 5.5f)
         };
-        for(Actividad actividad : actividades){
+        for (Actividad actividad : actividades) {
             this.repositorioActividad.crear(actividad);
         }
 
         Plan[] planes = {
-                new Plan(usuarios[0],"Todo Cine", LocalDateTime.now().plusDays(2),"Nassica (Getafe)",50),
-                new Plan(usuarios[0],"Todo Teatro",LocalDateTime.now(),"Madrid",4),
-                new Plan(usuarios[0],"Cine y Teatro",LocalDateTime.now().minusMinutes(30),"XMadrid"),
-                new Plan(usuarios[0],"Cine y Generica",LocalDateTime.now().plusMinutes(300),"Parla",5),
-                new Plan(usuarios[0],"Teatro y Generica",LocalDateTime.now().plusMinutes(15),"Vallecas")
+                new Plan(usuarios[0], "Todo Cine", LocalDateTime.now().plusDays(2), "Nassica (Getafe)", 50),
+                new Plan(usuarios[0], "Todo Teatro", LocalDateTime.now(), "Madrid", 4),
+                new Plan(usuarios[0], "Cine y Teatro", LocalDateTime.now().minusMinutes(30), "XMadrid"),
+                new Plan(usuarios[0], "Cine y Generica", LocalDateTime.now().plusMinutes(300), "Parla", 5),
+                new Plan(usuarios[0], "Teatro y Generica", LocalDateTime.now().plusMinutes(15), "Vallecas")
         };
         planes[0].anadirActividad(actividades[0]);
         planes[0].anadirActividad(actividades[1]);
@@ -70,7 +70,7 @@ public class AplicacionSeeder {
         planes[1].unirseParticipante(usuarios[0]);
         planes[3].unirseParticipante(usuarios[0]);
 
-        for(Plan plan : planes){
+        for (Plan plan : planes) {
             this.repositorioPlan.crear(plan);
         }
 

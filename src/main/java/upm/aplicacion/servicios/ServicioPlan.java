@@ -51,12 +51,12 @@ public class ServicioPlan {
         this.repositorioPlan.crear(plan);
     }
 
-    public void actualizar(Integer idPlan, Usuario usuario) {
-        Plan plan = this.comprobarExistenciaEnPlanesDisponibles(idPlan);
+    public void actualizar(Plan plan, Usuario usuario) {
+        Plan planActualizado = this.comprobarExistenciaEnPlanesDisponibles(plan.getId());
         if (!plan.getDueno().equals(usuario)) {
             throw new RuntimeException("El usuario no es el dueño, no se puede actualizar" + usuario);
         }
-        this.repositorioPlan.actualizar(plan);
+        this.repositorioPlan.actualizar(planActualizado);
     }
 
     public void borrarPorId(Integer idPlan, Usuario usuario) {

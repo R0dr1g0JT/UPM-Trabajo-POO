@@ -16,7 +16,7 @@ public class ServicioActividad {
         this.repositorioActividad.crear(actividad);
     }
 
-    public Optional<Actividad> buscarPorId(Integer idActividad){
+    public Optional<Actividad> buscarPorId(Integer idActividad) {
         return this.repositorioActividad.buscarPorId(idActividad);
     }
 }

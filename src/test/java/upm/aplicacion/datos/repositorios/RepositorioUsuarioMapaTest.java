@@ -12,21 +12,21 @@ public class RepositorioUsuarioMapaTest {
     private RepositorioUsuario repositorioUsuario;
 
     @BeforeEach
-    public void before(){
+    public void before() {
         AplicacionSeeder aplicacionSeeder = new AplicacionSeeder();
         aplicacionSeeder.seed();
         this.repositorioUsuario = aplicacionSeeder.getRepositorioUsuario();
     }
 
     @Test
-    public void testCrearYBuscarPorId(){
+    public void testCrearYBuscarPorId() {
         Optional<Usuario> usuario = this.repositorioUsuario.buscarPorId(1);
         assertTrue(usuario.isPresent());
-        assertEquals("Manolo",usuario.get().getNombre());
+        assertEquals("Manolo", usuario.get().getNombre());
     }
 
     @Test
-    public void testBuscarPorMovilYBuscarPorNombre(){
+    public void testBuscarPorMovilYBuscarPorNombre() {
         assertTrue(this.repositorioUsuario.buscarPorMovil(111111111).isPresent());
         assertFalse(this.repositorioUsuario.buscarPorMovil(234242422).isPresent());
         assertTrue(this.repositorioUsuario.buscarPorNombre("Manolo").isPresent());
@@ -34,19 +34,19 @@ public class RepositorioUsuarioMapaTest {
     }
 
     @Test
-    public void testActualizar(){
+    public void testActualizar() {
         Usuario usuario = this.repositorioUsuario.buscarPorId(2).get();
         usuario.setContrasena("verde");
         this.repositorioUsuario.actualizar(usuario);
 
         Optional<Usuario> usuarioActualizado = this.repositorioUsuario.buscarPorId(2);
         assertTrue(usuarioActualizado.isPresent());
-        assertEquals("verde",usuarioActualizado.get().getContrasena());
+        assertEquals("verde", usuarioActualizado.get().getContrasena());
     }
 
     @Test
-    public void testBorrarPorId(){
-        Usuario usuario = new Usuario("Manolo",45,234242,"pacofiesta");
+    public void testBorrarPorId() {
+        Usuario usuario = new Usuario("Manolo", 45, 234242, "pacofiesta");
         this.repositorioUsuario.crear(usuario);
         this.repositorioUsuario.borrarPorId(usuario.getId());
         assertFalse(this.repositorioUsuario.buscarPorId(usuario.getId()).isPresent());
