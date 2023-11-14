@@ -46,7 +46,7 @@ public class Usuario {
     }
 
     public void setEdad(int edad) {
-        this.edad = edad;
+        this.edad = this.comprobarEdad(edad);
     }
 
     public String getContrasena() {
