@@ -28,6 +28,6 @@ public class PlanTest {
 
     @Test
     public void testCalcularCosteTotal() {
-        assertEquals(26.75f, this.plan.calcularCosteTotal(this.usuario));
+        assertEquals(26.75f, this.plan.calcularCosteTotal(this.usuario.getEdad()));
     }
 }

@@ -74,13 +74,10 @@ public class Plan {
         return total;
     }
 
-    public float calcularCosteTotal(Usuario usuario) {
+    public float calcularCosteTotal(int edad) {
         float total = 0;
-        if (!this.participantes.contains(usuario)) {
-            throw new RuntimeException("No puedes ver el precio si no estas subscrito al plan");
-        }
         for (Actividad actividad : this.actividades) {
-            total += actividad.comprobarPrecioConDescuento(usuario.getEdad());
+            total += actividad.comprobarPrecioConDescuento(edad);
         }
         return total;
     }

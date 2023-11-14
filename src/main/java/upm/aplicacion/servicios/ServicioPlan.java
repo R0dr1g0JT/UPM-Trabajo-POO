@@ -102,7 +102,7 @@ public class ServicioPlan {
         if (!this.verPlanesSubscritos(usuario).contains(plan)) {
             throw new RuntimeException("Solo puedes ver el coste a un plan subscrito" + plan);
         }
-        return plan.calcularCosteTotal(usuario);
+        return plan.calcularCosteTotal(usuario.getEdad());
     }
 
     public int consultarTiempoTotalEnMinutos(Integer idPlan) {
