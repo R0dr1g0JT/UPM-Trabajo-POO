@@ -54,7 +54,7 @@ public class Usuario {
     }
 
     public void setContrasena(String contrasena) {
-        this.contrasena = contrasena;
+        this.contrasena = this.comprobarContrasena(contrasena);
     }
 
     public Integer getId() {
