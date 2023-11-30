@@ -5,16 +5,16 @@ public abstract class Actividad {
     private final String nombre;
     private final String descripcion;
     private final Integer aforo;
-    private final Integer duracion;
-    private final Float coste;
+    private final int duracion;
+    private final float coste;
     private Integer id;
 
 
-    public Actividad(String nombre, String descripcion, Integer duracion, Float coste) {
+    public Actividad(String nombre, String descripcion, int duracion, float coste) {
         this(nombre, descripcion, duracion, coste, null);
     }
 
-    public Actividad(String nombre, String descripcion, Integer duracion, Float coste, Integer aforo) {
+    public Actividad(String nombre, String descripcion, int duracion, float coste, Integer aforo) {
         this.nombre = nombre;
         this.descripcion = descripcion;
         this.duracion = this.comprobarNumNegativo(duracion);
