@@ -33,7 +33,7 @@ public class AplicacionSeeder {
         Actividad[] actividades = {
                 new Cine("Avengers", "La peli End Game", 180, 12.5f),
                 new Cine("FNAF the film", "Oh, it's the Freddy Fazbear film", 120, 15f, 5),
-                new Teatro("El Rey Leon", "Hakuna matata", 60, 30),
+                new Teatro("El Rey Leon", "Hakuna matata", 60, 30f),
                 new Teatro("Blancanieves", "Es blanca como la nieve", 30, 40.25f, 3),
                 new Generica("Ir en canoa", "Alquilar unas canoas", 10, 5.5f)
         };

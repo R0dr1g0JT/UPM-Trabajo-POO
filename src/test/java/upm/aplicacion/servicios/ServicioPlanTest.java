@@ -27,7 +27,7 @@ public class ServicioPlanTest {
         Plan plan = new Plan(usuario, "prueba", LocalDateTime.now(), "España");
         this.servicioPlan.crear(plan);
         assertTrue(this.servicioPlan.leer(6).isPresent());
-        assertEquals(Integer.MAX_VALUE, this.servicioPlan.leer(6).get().getAforo());
+        assertEquals(null, this.servicioPlan.leer(6).get().getAforo());
     }
 
     @Test

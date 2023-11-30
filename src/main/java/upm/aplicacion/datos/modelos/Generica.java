@@ -3,11 +3,11 @@ package upm.aplicacion.datos.modelos;
 public class Generica extends Actividad {
     private static final String TIPO = "GENERICA";
 
-    public Generica(String nombre, String descripcion, int duracion, float coste) {
-        this(nombre, descripcion, duracion, coste, Integer.MAX_VALUE);
+    public Generica(String nombre, String descripcion, Integer duracion, Float coste) {
+        this(nombre, descripcion, duracion, coste, null);
     }
 
-    public Generica(String nombre, String descripcion, int duracion, float coste, int aforo) {
+    public Generica(String nombre, String descripcion, Integer duracion, Float coste, Integer aforo) {
         super(nombre, descripcion, duracion, coste, aforo);
     }
 

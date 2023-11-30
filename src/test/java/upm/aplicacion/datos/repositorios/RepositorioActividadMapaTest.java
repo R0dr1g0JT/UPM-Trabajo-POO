@@ -25,7 +25,7 @@ public class RepositorioActividadMapaTest {
         Optional<Actividad> actividad = this.repositorioActividad.leer(1);
         assertTrue(actividad.isPresent());
         assertEquals("Avengers", actividad.get().getNombre());
-        assertEquals(Integer.MAX_VALUE, actividad.get().getAforo());
+        assertEquals(null, actividad.get().getAforo());
         assertEquals("CINE", actividad.get().getTIPO());
     }
 

@@ -4,28 +4,35 @@ public abstract class Actividad {
     private static final int VAlOR_MIN = 0;
     private final String nombre;
     private final String descripcion;
-    private final int aforo;
-    private final int duracion;
-    private final float coste;
+    private final Integer aforo;
+    private final Integer duracion;
+    private final Float coste;
     private Integer id;
 
 
-    public Actividad(String nombre, String descripcion, int duracion, Float coste) {
-        this(nombre, descripcion, duracion, coste, Integer.MAX_VALUE);
+    public Actividad(String nombre, String descripcion, Integer duracion, Float coste) {
+        this(nombre, descripcion, duracion, coste, null);
     }
 
-    public Actividad(String nombre, String descripcion, int duracion, float coste, int aforo) {
+    public Actividad(String nombre, String descripcion, Integer duracion, Float coste, Integer aforo) {
         this.nombre = nombre;
         this.descripcion = descripcion;
-        this.duracion = (int) this.comprobarNumNegativo(duracion);
+        this.duracion = this.comprobarNumNegativo(duracion);
         this.coste = this.comprobarNumNegativo(coste);
-        this.aforo = (int) this.comprobarNumNegativo(aforo);
+        this.aforo = this.comprobarNumNegativo(aforo);
         this.id = null;
     }
 
-    private float comprobarNumNegativo(float valor) {
-        if (valor < VAlOR_MIN) {
-            throw new RuntimeException("El valor introducido no puede ser negativo" + valor);
+    private Float comprobarNumNegativo(Float valor) {
+        if (valor!= null && valor < VAlOR_MIN) {
+            throw new RuntimeException("El valor decimal introducido no puede ser negativo" + valor);
+        }
+        return valor;
+    }
+
+    private Integer comprobarNumNegativo(Integer valor) {
+        if (valor!= null && valor < VAlOR_MIN) {
+            throw new RuntimeException("El valor entero introducido no puede ser negativo" + valor);
         }
         return valor;
     }
@@ -40,15 +47,15 @@ public abstract class Actividad {
         return this.descripcion;
     }
 
-    public int getDuracion() {
+    public Integer getDuracion() {
         return this.duracion;
     }
 
-    public float getCoste() {
+    public Float getCoste() {
         return this.coste;
     }
 
-    public int getAforo() {
+    public Integer getAforo() {
         return this.aforo;
     }
 
