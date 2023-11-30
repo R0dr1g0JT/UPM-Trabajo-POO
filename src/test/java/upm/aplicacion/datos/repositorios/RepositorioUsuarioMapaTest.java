@@ -19,8 +19,8 @@ public class RepositorioUsuarioMapaTest {
     }
 
     @Test
-    public void testCrearYBuscarPorId() {
-        Optional<Usuario> usuario = this.repositorioUsuario.buscarPorId(1);
+    public void testCrearYLeer() {
+        Optional<Usuario> usuario = this.repositorioUsuario.leer(1);
         assertTrue(usuario.isPresent());
         assertEquals("Manolo", usuario.get().getNombre());
     }
@@ -35,11 +35,11 @@ public class RepositorioUsuarioMapaTest {
 
     @Test
     public void testActualizar() {
-        Usuario usuario = this.repositorioUsuario.buscarPorId(2).get();
+        Usuario usuario = this.repositorioUsuario.leer(2).get();
         usuario.setContrasena("verde");
         this.repositorioUsuario.actualizar(usuario);
 
-        Optional<Usuario> usuarioActualizado = this.repositorioUsuario.buscarPorId(2);
+        Optional<Usuario> usuarioActualizado = this.repositorioUsuario.leer(2);
         assertTrue(usuarioActualizado.isPresent());
         assertEquals("verde", usuarioActualizado.get().getContrasena());
     }
@@ -49,6 +49,6 @@ public class RepositorioUsuarioMapaTest {
         Usuario usuario = new Usuario("Manolo", 45, 234242, "pacofiesta");
         this.repositorioUsuario.crear(usuario);
         this.repositorioUsuario.borrarPorId(usuario.getId());
-        assertFalse(this.repositorioUsuario.buscarPorId(usuario.getId()).isPresent());
+        assertFalse(this.repositorioUsuario.leer(usuario.getId()).isPresent());
     }
 }

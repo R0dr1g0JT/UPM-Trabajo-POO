@@ -22,40 +22,40 @@ public class ServicioPlanTest {
     }
 
     @Test
-    public void testCrearYBuscarPorId() {
+    public void testCrearYLeer() {
         Usuario usuario = new Usuario("Pedro", 45, 12341, "pedro");
         Plan plan = new Plan(usuario, "prueba", LocalDateTime.now(), "España");
         this.servicioPlan.crear(plan);
-        assertTrue(this.servicioPlan.buscarPorId(6).isPresent());
-        assertEquals(Integer.MAX_VALUE, this.servicioPlan.buscarPorId(6).get().getAforo());
+        assertTrue(this.servicioPlan.leer(6).isPresent());
+        assertEquals(Integer.MAX_VALUE, this.servicioPlan.leer(6).get().getAforo());
     }
 
     @Test
     public void testActualizar() {
-        Plan plan = this.servicioPlan.buscarPorId(1).get();
+        Plan plan = this.servicioPlan.leer(1).get();
         plan.setLugar("Luna");
-        this.servicioPlan.actualizar(plan, this.servicioPlan.buscarPorId(1).get().getDueno());
-        assertEquals("Luna", this.servicioPlan.buscarPorId(1).get().getLugar());
+        this.servicioPlan.actualizar(plan, this.servicioPlan.leer(1).get().getDueno());
+        assertEquals("Luna", this.servicioPlan.leer(1).get().getLugar());
     }
 
     @Test
     public void testBorrarPorId() {
-        this.servicioPlan.borrarPorId(1, this.servicioPlan.buscarPorId(1).get().getDueno());
-        assertFalse(this.servicioPlan.buscarPorId(1).isPresent());
+        this.servicioPlan.borrarPorId(1, this.servicioPlan.leer(1).get().getDueno());
+        assertFalse(this.servicioPlan.leer(1).isPresent());
     }
 
     @Test
     public void testUnirsePlanYAbandonarPlan() {
         this.servicioPlan.unirsePlan(1, this.aplicacionSeeder.getRepositorioUsuario().buscarPorNombre("Juan").get());
-        assertEquals(1, this.servicioPlan.buscarPorId(1).get().getParticipantes().size());
+        assertEquals(1, this.servicioPlan.leer(1).get().getParticipantes().size());
 
         this.servicioPlan.abandonarPlan(1, this.aplicacionSeeder.getRepositorioUsuario().buscarPorNombre("Juan").get());
-        assertEquals(0, this.servicioPlan.buscarPorId(1).get().getParticipantes().size());
+        assertEquals(0, this.servicioPlan.leer(1).get().getParticipantes().size());
     }
 
     @Test
     public void testConsultarCoste() {
-        assertEquals(35.125f, this.servicioPlan.consultarCoste(2, aplicacionSeeder.getRepositorioUsuario().buscarPorId(1).get()));
+        assertEquals(35.125f, this.servicioPlan.consultarCoste(2, aplicacionSeeder.getRepositorioUsuario().leer(1).get()));
     }
 
     @Test

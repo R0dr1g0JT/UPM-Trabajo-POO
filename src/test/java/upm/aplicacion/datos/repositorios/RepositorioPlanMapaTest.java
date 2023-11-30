@@ -20,34 +20,34 @@ public class RepositorioPlanMapaTest {
     }
 
     @Test
-    public void testCrearYBuscarPorId() {
-        Optional<Plan> plan = this.repositorioPlan.buscarPorId(1);
+    public void testCrearYLeer() {
+        Optional<Plan> plan = this.repositorioPlan.leer(1);
         assertTrue(plan.isPresent());
-        assertEquals("Todo Cine", this.repositorioPlan.buscarPorId(1).get().getNombre());
+        assertEquals("Todo Cine", this.repositorioPlan.leer(1).get().getNombre());
     }
 
     @Test
     public void testActualizar() {
-        Plan plan = this.repositorioPlan.buscarPorId(1).get();
-        plan.anadirActividad(this.repositorioPlan.buscarPorId(2).get().getActividades().get(0));
+        Plan plan = this.repositorioPlan.leer(1).get();
+        plan.anadirActividad(this.repositorioPlan.leer(2).get().getActividades().get(0));
         this.repositorioPlan.actualizar(plan);
 
-        Optional<Plan> planActualizado = this.repositorioPlan.buscarPorId(1);
+        Optional<Plan> planActualizado = this.repositorioPlan.leer(1);
         assertTrue(planActualizado.isPresent());
         assertEquals(3, plan.getActividades().size());
     }
 
     @Test
     public void testBorrarPorId() {
-        Plan plan = new Plan(this.repositorioPlan.buscarPorId(1).get().getDueno(), "Caca", LocalDateTime.now(), "Vicálvaro");
+        Plan plan = new Plan(this.repositorioPlan.leer(1).get().getDueno(), "Caca", LocalDateTime.now(), "Vicálvaro");
         this.repositorioPlan.crear(plan);
         this.repositorioPlan.borrarPorId(plan.getId());
-        assertFalse(this.repositorioPlan.buscarPorId(plan.getId()).isPresent());
+        assertFalse(this.repositorioPlan.leer(plan.getId()).isPresent());
     }
 
     @Test
     public void testVerPlanesSubscritos() {
-        assertEquals(2, this.repositorioPlan.verPlanesSubscritos(this.repositorioPlan.buscarPorId(1).get().getDueno()).size());
+        assertEquals(2, this.repositorioPlan.verPlanesSubscritos(this.repositorioPlan.leer(1).get().getDueno()).size());
     }
 
     @Test

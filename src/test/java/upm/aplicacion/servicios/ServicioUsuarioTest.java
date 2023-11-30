@@ -18,10 +18,10 @@ public class ServicioUsuarioTest {
     }
 
     @Test
-    public void testCrearYBuscarPorId() {
+    public void testCrearYLeer() {
         servicioUsuario.crear(new Usuario("Josefa", 45, 24237645, "asfasfd"));
-        assertTrue(this.servicioUsuario.buscarPorId(6).isPresent());
-        assertEquals("Josefa", this.servicioUsuario.buscarPorId(6).get().getNombre());
+        assertTrue(this.servicioUsuario.leer(6).isPresent());
+        assertEquals("Josefa", this.servicioUsuario.leer(6).get().getNombre());
     }
 
     @Test

@@ -39,7 +39,7 @@ public abstract class RepositorioGenericoMapa<T> implements RepositorioGenerico<
     }
 
     @Override
-    public Optional<T> buscarPorId(int id) {
+    public Optional<T> leer(int id) {
         return Optional.ofNullable(this.mapa.get(id));
     }
 

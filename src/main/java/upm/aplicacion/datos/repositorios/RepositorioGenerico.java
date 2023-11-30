@@ -12,5 +12,5 @@ public interface RepositorioGenerico<T> {
 
     List<T> verTodo();
 
-    Optional<T> buscarPorId(int id);
+    Optional<T> leer(int id);
 }

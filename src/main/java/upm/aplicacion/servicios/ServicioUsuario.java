@@ -19,8 +19,8 @@ public class ServicioUsuario {
         this.repositorioUsuario.crear(usuario);
     }
 
-    public Optional<Usuario> buscarPorId(Integer idUsuario) {
-        return this.repositorioUsuario.buscarPorId(idUsuario);
+    public Optional<Usuario> leer(Integer idUsuario) {
+        return this.repositorioUsuario.leer(idUsuario);
     }
 
     public Optional<Usuario> buscarPorNombre(String nombre) {
@@ -32,13 +32,13 @@ public class ServicioUsuario {
     }
 
     public void actualizar(Usuario usuario) {
-        Usuario usuarioActualizado = this.repositorioUsuario.buscarPorId(usuario.getId()).orElseThrow(()
+        Usuario usuarioActualizado = this.repositorioUsuario.leer(usuario.getId()).orElseThrow(()
                 -> new IllegalArgumentException("El usuario con ese id no existe, por tanto no se puede actualizar" + usuario));
         this.repositorioUsuario.actualizar(usuarioActualizado);
     }
 
     public void borrarPorId(Integer idUsuario, String contrasena) {
-        Usuario usuario = this.repositorioUsuario.buscarPorId(idUsuario).orElseThrow(()
+        Usuario usuario = this.repositorioUsuario.leer(idUsuario).orElseThrow(()
                 -> new IllegalArgumentException("La actividad con ese id no existe, por tanto no se puede borrar" + idUsuario));
         if (!usuario.getContrasena().equals(contrasena)) {
             throw new RuntimeException("La contrasena para borrar no coincide");

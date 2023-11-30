@@ -19,7 +19,7 @@ public class ServicioPlan {
     }
 
     private Plan comprobarExistenciaEnPlanesDisponibles(Integer id) {
-        Plan plan = this.repositorioPlan.buscarPorId(id).orElseThrow(() -> new IllegalArgumentException("El plan con ese id no existe" + id));
+        Plan plan = this.repositorioPlan.leer(id).orElseThrow(() -> new IllegalArgumentException("El plan con ese id no existe" + id));
         if (!this.verPlanesDisponibles().contains(plan)) {
             throw new RuntimeException("El plan no está disponible" + plan);
         }
@@ -70,8 +70,8 @@ public class ServicioPlan {
         this.repositorioPlan.borrarPorId(plan.getId());
     }
 
-    public Optional<Plan> buscarPorId(int id) {
-        return this.repositorioPlan.buscarPorId(id);
+    public Optional<Plan> leer(int id) {
+        return this.repositorioPlan.leer(id);
     }
 
     public List<Plan> verPlanesDisponibles() {
@@ -97,7 +97,7 @@ public class ServicioPlan {
     }
 
     public float consultarCoste(Integer idPlan, Usuario usuario) {
-        Plan plan = this.repositorioPlan.buscarPorId(idPlan).orElseThrow(() -> new IllegalArgumentException("El plan con ese id no existe" + idPlan));
+        Plan plan = this.repositorioPlan.leer(idPlan).orElseThrow(() -> new IllegalArgumentException("El plan con ese id no existe" + idPlan));
         this.comprobarExistenciaDeUsuario(usuario);
         if (!this.verPlanesSubscritos(usuario).contains(plan)) {
             throw new RuntimeException("Solo puedes ver el coste a un plan subscrito" + plan);

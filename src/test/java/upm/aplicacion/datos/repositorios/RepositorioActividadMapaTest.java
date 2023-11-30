@@ -21,8 +21,8 @@ public class RepositorioActividadMapaTest {
     }
 
     @Test
-    public void testCrearYBuscarPorId() {
-        Optional<Actividad> actividad = this.repositorioActividad.buscarPorId(1);
+    public void testCrearYLeer() {
+        Optional<Actividad> actividad = this.repositorioActividad.leer(1);
         assertTrue(actividad.isPresent());
         assertEquals("Avengers", actividad.get().getNombre());
         assertEquals(Integer.MAX_VALUE, actividad.get().getAforo());
@@ -34,6 +34,6 @@ public class RepositorioActividadMapaTest {
         Actividad actividad = new Generica("Caca", "De la vaca", 30, 4.5f);
         this.repositorioActividad.crear(actividad);
         this.repositorioActividad.borrarPorId(actividad.getId());
-        assertFalse(this.repositorioActividad.buscarPorId(actividad.getId()).isPresent());
+        assertFalse(this.repositorioActividad.leer(actividad.getId()).isPresent());
     }
 }
