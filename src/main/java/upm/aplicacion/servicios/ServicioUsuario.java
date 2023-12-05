@@ -23,12 +23,16 @@ public class ServicioUsuario {
         return this.repositorioUsuario.leer(idUsuario);
     }
 
-    public Optional<Usuario> buscarPorNombre(String nombre) {
-        return this.repositorioUsuario.buscarPorNombre(nombre);
+    public Usuario buscarPorNombre(String nombre) {
+        if(this.repositorioUsuario.buscarPorNombre(nombre).isEmpty())
+            throw new RuntimeException("No existe un usuario con ese nombre");
+        return this.repositorioUsuario.buscarPorNombre(nombre).get();
     }
 
-    public Optional<Usuario> buscarPorMovil(Integer movil) {
-        return this.repositorioUsuario.buscarPorMovil(movil);
+    public Usuario buscarPorMovil(Integer movil) {
+        if(this.repositorioUsuario.buscarPorMovil(movil).isEmpty())
+            throw new RuntimeException("No existe un usuario con ese móvil");
+        return this.repositorioUsuario.buscarPorMovil(movil).get();
     }
 
     public void actualizar(Usuario usuario) {

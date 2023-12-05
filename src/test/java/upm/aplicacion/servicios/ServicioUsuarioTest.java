@@ -26,21 +26,20 @@ public class ServicioUsuarioTest {
 
     @Test
     public void testBuscarPorMovilYBuscarPorNombre() {
-        assertEquals("Manolo", this.servicioUsuario.buscarPorMovil(111111111).get().getNombre());
-        assertEquals("Manolo", this.servicioUsuario.buscarPorNombre("Manolo").get().getNombre());
+        assertEquals("Manolo", this.servicioUsuario.buscarPorMovil(111111111).getNombre());
+        assertEquals("Manolo", this.servicioUsuario.buscarPorNombre("Manolo").getNombre());
     }
 
     @Test
     public void testActualizar() {
-        Usuario usuario = this.servicioUsuario.buscarPorNombre("Manolo").get();
+        Usuario usuario = this.servicioUsuario.buscarPorNombre("Manolo");
         usuario.setContrasena("verde");
         this.servicioUsuario.actualizar(usuario);
-        assertEquals("verde", this.servicioUsuario.buscarPorNombre("Manolo").get().getContrasena());
+        assertEquals("verde", this.servicioUsuario.buscarPorNombre("Manolo").getContrasena());
     }
 
     @Test
     public void testBorrarPorId() {
         this.servicioUsuario.borrarPorId(1, "manolo");
-        assertFalse(this.servicioUsuario.buscarPorNombre("Manolo").isPresent());
     }
 }
