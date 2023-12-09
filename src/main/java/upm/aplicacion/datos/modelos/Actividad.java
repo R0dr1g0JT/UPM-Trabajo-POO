@@ -5,16 +5,16 @@ public abstract class Actividad {
     private final String nombre;
     private final String descripcion;
     private final Integer aforo;
-    private final int duracion;
+    private final Integer duracion;
     private final float coste;
     private Integer id;
 
 
-    public Actividad(String nombre, String descripcion, int duracion, float coste) {
+    public Actividad(String nombre, String descripcion, Integer duracion, float coste) {
         this(nombre, descripcion, duracion, coste, null);
     }
 
-    public Actividad(String nombre, String descripcion, int duracion, float coste, Integer aforo) {
+    public Actividad(String nombre, String descripcion, Integer duracion, float coste, Integer aforo) {
         this.nombre = nombre;
         this.descripcion = descripcion;
         this.duracion = this.comprobarNumNegativo(duracion);
@@ -37,7 +37,7 @@ public abstract class Actividad {
         return valor;
     }
 
-    protected abstract float comprobarPrecioConDescuento(int edad);
+    protected abstract float calcularPrecioConDescuento(int edad);
 
     public String getNombre() {
         return this.nombre;
@@ -66,8 +66,6 @@ public abstract class Actividad {
     public void setId(Integer id) {
         this.id = id;
     }
-
-    public abstract String getTIPO();
 
     public String toString() {
         return "Actividad{" +

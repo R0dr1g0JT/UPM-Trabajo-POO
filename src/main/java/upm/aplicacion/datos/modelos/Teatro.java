@@ -1,7 +1,6 @@
 package upm.aplicacion.datos.modelos;
 
 public class Teatro extends Actividad {
-    private static final String TIPO = "TEATRO";
     private static final int EDAD_MAX = 25;
     private static final int EDAD_MIN = 65;
     private static final float DESCUENTO_UNO = 0.5f;
@@ -16,7 +15,7 @@ public class Teatro extends Actividad {
     }
 
     @Override
-    protected float comprobarPrecioConDescuento(int edad) {
+    protected float calcularPrecioConDescuento(int edad) {
         float precio = super.getCoste();
         if (edad <= EDAD_MAX) {
             precio *= DESCUENTO_UNO;
@@ -26,15 +25,5 @@ public class Teatro extends Actividad {
             }
         }
         return precio;
-    }
-
-    @Override
-    public String getTIPO() {
-        return TIPO;
-    }
-
-    @Override
-    public String toString() {
-        return super.toString() + "Teatro{tipo=" + TIPO + "}";
     }
 }

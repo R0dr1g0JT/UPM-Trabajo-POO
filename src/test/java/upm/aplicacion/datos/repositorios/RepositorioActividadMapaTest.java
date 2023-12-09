@@ -26,7 +26,6 @@ public class RepositorioActividadMapaTest {
         assertTrue(actividad.isPresent());
         assertEquals("Avengers", actividad.get().getNombre());
         assertEquals(null, actividad.get().getAforo());
-        assertEquals("CINE", actividad.get().getTIPO());
     }
 
     @Test

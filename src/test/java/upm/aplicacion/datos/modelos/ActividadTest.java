@@ -19,15 +19,15 @@ public class ActividadTest {
 
     @Test
     public void testComprobarPrecioConDescueto() {
-        assertEquals(6.25f, this.cine.comprobarPrecioConDescuento(21));
-        assertEquals(12.5f, this.cine.comprobarPrecioConDescuento(50));
+        assertEquals(6.25f, this.cine.calcularPrecioConDescuento(21));
+        assertEquals(12.5f, this.cine.calcularPrecioConDescuento(50));
 
-        assertEquals(20.125f, this.teatro.comprobarPrecioConDescuento(25));
-        assertEquals(40.25f, this.teatro.comprobarPrecioConDescuento(50));
-        assertEquals(12.075f, this.teatro.comprobarPrecioConDescuento(65), 0.0001);
+        assertEquals(20.125f, this.teatro.calcularPrecioConDescuento(25));
+        assertEquals(40.25f, this.teatro.calcularPrecioConDescuento(50));
+        assertEquals(12.075f, this.teatro.calcularPrecioConDescuento(65), 0.0001);
 
-        assertEquals(5.5f, this.generica.comprobarPrecioConDescuento(20));
-        assertEquals(5.5f, this.generica.comprobarPrecioConDescuento(65));
+        assertEquals(5.5f, this.generica.calcularPrecioConDescuento(20));
+        assertEquals(5.5f, this.generica.calcularPrecioConDescuento(65));
 
     }
 }

@@ -81,7 +81,7 @@ public class Plan {
     public float calcularCosteTotal(int edad) {
         float total = 0;
         for (Actividad actividad : this.actividades) {
-            total += actividad.comprobarPrecioConDescuento(edad);
+            total += actividad.calcularPrecioConDescuento(edad);
         }
         return total;
     }
