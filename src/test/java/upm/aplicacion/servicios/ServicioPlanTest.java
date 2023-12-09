@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import upm.aplicacion.datos.modelos.Plan;
 import upm.aplicacion.datos.modelos.Usuario;
 import upm.aplicacion.datos.repositorios.AplicacionSeeder;
+import upm.aplicacion.datos.repositorios.RepositorioUsuario;
 
 import java.time.LocalDateTime;
 
@@ -12,13 +13,15 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class ServicioPlanTest {
     private ServicioPlan servicioPlan;
-    private AplicacionSeeder aplicacionSeeder;
+    private RepositorioUsuario repositorioUsuario;
+
 
     @BeforeEach
     public void before() {
-        this.aplicacionSeeder = new AplicacionSeeder();
-        this.aplicacionSeeder.seed();
-        this.servicioPlan = new ServicioPlan(aplicacionSeeder.getRepositorioPlan(), aplicacionSeeder.getRepositorioUsuario());
+        AplicacionSeeder aplicacionSeeder = new AplicacionSeeder();
+        aplicacionSeeder.seed();
+        this.repositorioUsuario = aplicacionSeeder.getRepositorioUsuario();
+        this.servicioPlan = new ServicioPlan(aplicacionSeeder.getRepositorioPlan(), this.repositorioUsuario);
     }
 
     @Test
@@ -46,16 +49,16 @@ public class ServicioPlanTest {
 
     @Test
     public void testUnirsePlanYAbandonarPlan() {
-        this.servicioPlan.unirsePlan(1, this.aplicacionSeeder.getRepositorioUsuario().buscarPorNombre("Juan").get());
+        this.servicioPlan.unirsePlan(1, this.repositorioUsuario.buscarPorNombre("Juan").get());
         assertEquals(1, this.servicioPlan.leer(1).get().getParticipantes().size());
 
-        this.servicioPlan.abandonarPlan(1, this.aplicacionSeeder.getRepositorioUsuario().buscarPorNombre("Juan").get());
+        this.servicioPlan.abandonarPlan(1, this.repositorioUsuario.buscarPorNombre("Juan").get());
         assertEquals(0, this.servicioPlan.leer(1).get().getParticipantes().size());
     }
 
     @Test
     public void testConsultarCoste() {
-        assertEquals(35.125f, this.servicioPlan.consultarCoste(2, aplicacionSeeder.getRepositorioUsuario().leer(1).get()));
+        assertEquals(35.125f, this.servicioPlan.consultarCoste(2, this.repositorioUsuario.leer(1).get()));
     }
 
     @Test

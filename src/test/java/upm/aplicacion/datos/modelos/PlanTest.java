@@ -2,6 +2,7 @@ package upm.aplicacion.datos.modelos;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import upm.aplicacion.datos.repositorios.AplicacionSeeder;
 
 import java.time.LocalDateTime;
 
@@ -13,21 +14,20 @@ public class PlanTest {
 
     @BeforeEach
     public void before() {
-        this.usuario = new Usuario("Juan", 15, 131313, "juanito");
-        this.plan = new Plan(this.usuario, "Plan", LocalDateTime.now(), "madrid", 456);
-        this.plan.anadirActividad(new Cine("Avengers", "La peli End Game", 180, 12.5f));
-        this.plan.anadirActividad(new Teatro("El Rey Leon", "Hakuna matata", 60, 30f));
-        this.plan.anadirActividad(new Generica("Ir en canoa", "Alquilar unas canoas", 10, 5.5f));
-        this.plan.unirseParticipante(this.usuario);
+        AplicacionSeeder aplicacionSeeder = new AplicacionSeeder();
+        aplicacionSeeder.seed();
+
+        this.usuario = aplicacionSeeder.getRepositorioUsuario().leer(1).get();
+        this.plan = aplicacionSeeder.getRepositorioPlan().leer(1).get();
     }
 
     @Test
     public void testCalcularTiempoTotalEnMinutos() {
-        assertEquals(310, this.plan.calcularTiempoTotalEnMinutos());
+        assertEquals(340, this.plan.calcularTiempoTotalEnMinutos());
     }
 
     @Test
     public void testCalcularCosteTotal() {
-        assertEquals(26.75f, this.plan.calcularCosteTotal(this.usuario.getEdad()));
+        assertEquals(13.75f, this.plan.calcularCosteTotal(this.usuario.getEdad()));
     }
 }

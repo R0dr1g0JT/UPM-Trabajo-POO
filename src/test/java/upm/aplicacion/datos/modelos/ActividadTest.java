@@ -2,6 +2,7 @@ package upm.aplicacion.datos.modelos;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import upm.aplicacion.datos.repositorios.AplicacionSeeder;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -12,9 +13,11 @@ public class ActividadTest {
 
     @BeforeEach
     public void before() {
-        this.cine = new Cine("Avengers", "La peli End Game", 180, 12.5f);
-        this.teatro = new Teatro("Blancanieves", "Es blanca como la nieve", 30, 40.25f, 3);
-        this.generica = new Generica("Ir en canoa", "Alquilar unas canoas", 10, 5.5f);
+        AplicacionSeeder aplicacionSeeder = new AplicacionSeeder();
+        aplicacionSeeder.seed();
+        this.cine = aplicacionSeeder.getRepositorioActividad().leer(1).get();
+        this.teatro = aplicacionSeeder.getRepositorioActividad().leer(4).get();
+        this.generica = aplicacionSeeder.getRepositorioActividad().leer(5).get();
     }
 
     @Test
