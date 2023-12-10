@@ -12,8 +12,8 @@ public class ServicioActividad {
         this.repositorioActividad = repositorioActividad;
     }
 
-    public void crear(Actividad actividad) {
-        this.repositorioActividad.crear(actividad);
+    public Actividad crear(Actividad actividad) {
+        return this.repositorioActividad.crear(actividad);
     }
 
     public Optional<Actividad> leer(Integer idActividad) {

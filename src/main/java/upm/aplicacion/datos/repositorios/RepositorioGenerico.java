@@ -4,11 +4,11 @@ import java.util.List;
 import java.util.Optional;
 
 public interface RepositorioGenerico<T> {
-    void crear(T entidad);
+    T crear(T entidad);
 
     void borrarPorId(Integer id);
 
-    void actualizar(T entidad);
+    T actualizar(T entidad);
 
     List<T> verTodo();
 

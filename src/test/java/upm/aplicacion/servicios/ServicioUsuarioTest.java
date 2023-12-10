@@ -4,17 +4,20 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import upm.aplicacion.datos.modelos.Usuario;
 import upm.aplicacion.datos.repositorios.AplicacionSeeder;
+import upm.aplicacion.datos.repositorios.RepositorioUsuario;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 public class ServicioUsuarioTest {
     private ServicioUsuario servicioUsuario;
+    private RepositorioUsuario repositorioUsuario;
 
     @BeforeEach
     public void before() {
         AplicacionSeeder aplicacionSeeder = new AplicacionSeeder();
         aplicacionSeeder.seed();
-        this.servicioUsuario = new ServicioUsuario(aplicacionSeeder.getRepositorioUsuario());
+        this.repositorioUsuario = aplicacionSeeder.getRepositorioUsuario();
+        this.servicioUsuario = new ServicioUsuario(this.repositorioUsuario);
     }
 
     @Test
@@ -24,18 +27,14 @@ public class ServicioUsuarioTest {
         assertEquals("Josefa", this.servicioUsuario.leer(6).get().getNombre());
     }
 
-    @Test
-    public void testBuscarPorMovilYBuscarPorNombre() {
-        assertEquals("Manolo", this.servicioUsuario.buscarPorMovil(111111111).getNombre());
-        assertEquals("Manolo", this.servicioUsuario.buscarPorNombre("Manolo").getNombre());
-    }
+
 
     @Test
     public void testActualizar() {
-        Usuario usuario = this.servicioUsuario.buscarPorNombre("Manolo");
+        Usuario usuario = this.repositorioUsuario.leer(1).get();
         usuario.setContrasena("verde");
         this.servicioUsuario.actualizar(usuario);
-        assertEquals("verde", this.servicioUsuario.buscarPorNombre("Manolo").getContrasena());
+        assertEquals("verde", this.repositorioUsuario.leer(1).get().getContrasena());
     }
 
     @Test

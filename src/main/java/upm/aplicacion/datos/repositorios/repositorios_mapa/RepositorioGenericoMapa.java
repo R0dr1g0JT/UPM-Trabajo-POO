@@ -14,10 +14,11 @@ public abstract class RepositorioGenericoMapa<T> implements RepositorioGenerico<
     }
 
     @Override
-    public void crear(T entidad) {
+    public T crear(T entidad) {
         this.setId(entidad, this.id);
         this.mapa.put(this.id, entidad);
         this.id++;
+        return entidad;
     }
 
     @Override
@@ -26,11 +27,12 @@ public abstract class RepositorioGenericoMapa<T> implements RepositorioGenerico<
     }
 
     @Override
-    public void actualizar(T entidad) {
+    public T actualizar(T entidad) {
         if (this.getId(entidad) == null) {
             throw new RuntimeException("La entidad no existe en la lista" + entidad);
         }
         this.mapa.put(this.getId(entidad), entidad);
+        return entidad;
     }
 
     @Override

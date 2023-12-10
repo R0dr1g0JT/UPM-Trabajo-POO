@@ -47,16 +47,16 @@ public class ServicioPlan {
         }
     }
 
-    public void crear(Plan plan) {
-        this.repositorioPlan.crear(plan);
+    public Plan crear(Plan plan) {
+        return this.repositorioPlan.crear(plan);
     }
 
-    public void actualizar(Plan plan, Usuario usuario) {
+    public Plan actualizar(Plan plan, Usuario usuario) {
         Plan planActualizado = this.comprobarExistenciaEnPlanesDisponibles(plan.getId());
         if (!plan.getDueno().equals(usuario)) {
             throw new RuntimeException("El usuario no es el dueño, no se puede actualizar" + usuario);
         }
-        this.repositorioPlan.actualizar(planActualizado);
+        return this.repositorioPlan.actualizar(planActualizado);
     }
 
     public void borrarPorId(Integer idPlan, Usuario usuario) {
