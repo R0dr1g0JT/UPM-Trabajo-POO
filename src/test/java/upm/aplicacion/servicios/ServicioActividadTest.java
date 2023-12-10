@@ -26,4 +26,9 @@ public class ServicioActividadTest {
         assertTrue(this.servicioActividad.leer(6).isPresent());
         assertEquals(10, this.servicioActividad.leer(6).get().getDuracion());
     }
+
+    @Test
+    public void testBuscarActividadesMayoresQueAforoYCoste(){
+        assertEquals(2,this.servicioActividad.buscarActividadesMayoresQueAforoYCoste(4,13f).size());
+    }
 }

@@ -15,6 +15,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class ServicioPlanTest {
     private ServicioPlan servicioPlan;
     private RepositorioUsuario repositorioUsuario;
+    private RepositorioPlan repositorioPlan;
 
 
     @BeforeEach
@@ -22,7 +23,8 @@ public class ServicioPlanTest {
         AplicacionSeeder aplicacionSeeder = new AplicacionSeeder();
         aplicacionSeeder.seed();
         this.repositorioUsuario = aplicacionSeeder.getRepositorioUsuario();
-        this.servicioPlan = new ServicioPlan(aplicacionSeeder.getRepositorioPlan(), this.repositorioUsuario, aplicacionSeeder.getRepositorioActividad());
+        this.repositorioPlan = aplicacionSeeder.getRepositorioPlan();
+        this.servicioPlan = new ServicioPlan(this.repositorioPlan, this.repositorioUsuario, aplicacionSeeder.getRepositorioActividad());
     }
 
     @Test
@@ -52,6 +54,13 @@ public class ServicioPlanTest {
 
         this.servicioPlan.abandonarPlan(1, this.repositorioUsuario.buscarPorNombre("Juan").get().getId());
         assertEquals(0, this.servicioPlan.leer(1).get().getParticipantes().size());
+    }
+
+    @Test
+    public void testAnadirActividad(){
+        assertEquals(2, this.repositorioPlan.leer(1).get().getActividades().size());
+        this.servicioPlan.anadirActividad(1,3,1);
+        assertEquals(3,this.repositorioPlan.leer(1).get().getActividades().size());
     }
 
     @Test

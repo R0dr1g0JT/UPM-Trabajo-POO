@@ -13,10 +13,9 @@ import java.util.List;
 import java.util.Optional;
 
 public class ServicioPlan {
-    private RepositorioPlan repositorioPlan;
-    private RepositorioUsuario repositorioUsuario;
-
-    private RepositorioActividad repositorioActividad;
+    private final RepositorioPlan repositorioPlan;
+    private final RepositorioUsuario repositorioUsuario;
+    private final RepositorioActividad repositorioActividad;
 
     public ServicioPlan(RepositorioPlan repositorioPlan, RepositorioUsuario repositorioUsuario, RepositorioActividad repositorioActividad) {
         this.repositorioPlan = repositorioPlan;
@@ -85,7 +84,9 @@ public class ServicioPlan {
     }
 
     public List<Plan> verPlanesSubscritos(Integer idUsuario) {
-        return this.repositorioPlan.verPlanesSubscritos(idUsuario);
+        Usuario usuario = this.repositorioUsuario.leer(idUsuario).orElseThrow(()
+                -> new RuntimeException("El usuario con ese id no existe" + idUsuario));
+        return this.repositorioPlan.verPlanesSubscritos(usuario.getId());
     }
 
     public void anadirActividad(Integer idPlan, Integer idActividad, Integer idUsuario){
@@ -93,7 +94,7 @@ public class ServicioPlan {
                 -> new RuntimeException("El plan con ese id no existe" + idPlan));
         Usuario usuario = this.repositorioUsuario.leer(idUsuario).orElseThrow(()
                 -> new RuntimeException("El usuario con ese id no existe" + idUsuario));
-        Actividad actividad = this.repositorioActividad.leer(idUsuario).orElseThrow(()
+        Actividad actividad = this.repositorioActividad.leer(idActividad).orElseThrow(()
                 -> new RuntimeException("La actividad con ese id no existe" + idUsuario));
 
         if(!usuario.equals(plan.getDueno())){

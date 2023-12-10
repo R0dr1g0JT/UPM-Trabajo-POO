@@ -12,7 +12,6 @@ import java.util.Optional;
 
 public class ServicioUsuario {
     private final RepositorioUsuario repositorioUsuario;
-
     private final RepositorioPlan repositorioPlan;
 
     public ServicioUsuario(RepositorioUsuario repositorioUsuario, RepositorioPlan repositorioPlan) {
@@ -42,7 +41,7 @@ public class ServicioUsuario {
         this.repositorioUsuario.borrarPorId(idUsuario);
     }
 
-    public List<Usuario> buscarUsuariosEnPlanesMayoresADuracionYNumActividades (int duracionMin, int numActividadesMin){
+    public List<Usuario> buscarUsuariosEnPlanesMayoresADuracionYNumActividades(int duracionMin, int numActividadesMin){
         List<Usuario> usuarios = new ArrayList<>();
         for (Plan plan : this.repositorioPlan.verTodo())
             if((plan.calcularTiempoTotalEnMinutos() > duracionMin) && (plan.getActividades().size() > numActividadesMin))

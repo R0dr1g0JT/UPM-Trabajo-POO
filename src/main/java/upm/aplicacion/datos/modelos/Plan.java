@@ -40,7 +40,11 @@ public class Plan {
 
     public void anadirActividad(Actividad actividad) {
         if(this.aforo == null){
+            if (this.actividades.contains(actividad)) {
+                throw new RuntimeException("La actividad ya se había añadido anteriormente" + actividad);
+            }
             this.aforo = actividad.getAforo();
+            this.actividades.add(actividad);
         }
         else {
             if (actividad.getAforo()!= null && this.participantes.size() > actividad.getAforo()) {

@@ -25,7 +25,7 @@ public class ServicioActividad {
     public List<Actividad> buscarActividadesMayoresQueAforoYCoste(Integer aforoMin, Float costeMin){
         List<Actividad> actividades = new ArrayList<>();
         for (Actividad actividad : this.repositorioActividad.verTodo())
-            if((actividad.getAforo() > aforoMin || actividad.getAforo() == null) && (actividad.getCoste() > costeMin))
+            if((actividad.getAforo() == null || actividad.getAforo() > aforoMin) && (actividad.getCoste() > costeMin))
                 actividades.add(actividad);
         return actividades;
     }

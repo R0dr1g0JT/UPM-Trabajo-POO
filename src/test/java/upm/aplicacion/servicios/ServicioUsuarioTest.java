@@ -42,4 +42,10 @@ public class ServicioUsuarioTest {
     public void testBorrarPorId() {
         this.servicioUsuario.borrarPorId(1, "manolo");
     }
+
+    @Test
+    public void testBuscarUsuariosEnPlanesMayoresADuracionYNumActividades(){
+        assertEquals(1,this.servicioUsuario.buscarUsuariosEnPlanesMayoresADuracionYNumActividades(330,1).size());
+    }
 }
+
