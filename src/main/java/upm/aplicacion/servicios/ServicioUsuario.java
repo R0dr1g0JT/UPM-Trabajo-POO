@@ -1,15 +1,23 @@
 package upm.aplicacion.servicios;
 
+import upm.aplicacion.datos.modelos.Plan;
 import upm.aplicacion.datos.modelos.Usuario;
+import upm.aplicacion.datos.repositorios.RepositorioPlan;
 import upm.aplicacion.datos.repositorios.RepositorioUsuario;
 
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 public class ServicioUsuario {
     private final RepositorioUsuario repositorioUsuario;
 
-    public ServicioUsuario(RepositorioUsuario repositorioUsuario) {
+    private final RepositorioPlan repositorioPlan;
+
+    public ServicioUsuario(RepositorioUsuario repositorioUsuario, RepositorioPlan repositorioPlan) {
         this.repositorioUsuario = repositorioUsuario;
+        this.repositorioPlan = repositorioPlan;
     }
 
     public Usuario crear(Usuario usuario) {
@@ -17,10 +25,6 @@ public class ServicioUsuario {
             throw new RuntimeException("El nombre o móvil ya existen, son únicos" + usuario.getNombre() + usuario.getMovil());
         }
         return this.repositorioUsuario.crear(usuario);
-    }
-
-    public Optional<Usuario> leer(Integer idUsuario) {
-        return this.repositorioUsuario.leer(idUsuario);
     }
 
     public void actualizar(Usuario usuario) {
@@ -36,5 +40,15 @@ public class ServicioUsuario {
             throw new RuntimeException("La contrasena para borrar el usuario no coincide");
         }
         this.repositorioUsuario.borrarPorId(idUsuario);
+    }
+
+    public List<Usuario> buscarUsuariosEnPlanesMayoresADuracionYNumActividades (int duracionMin, int numActividadesMin){
+        List<Usuario> usuarios = new ArrayList<>();
+        for (Plan plan : this.repositorioPlan.verTodo())
+            if((plan.calcularTiempoTotalEnMinutos() > duracionMin) && (plan.getActividades().size() > numActividadesMin))
+                for(Usuario usuario : plan.getParticipantes())
+                    if(!usuarios.contains(usuario))
+                        usuarios.add(usuario);
+        return usuarios;
     }
 }

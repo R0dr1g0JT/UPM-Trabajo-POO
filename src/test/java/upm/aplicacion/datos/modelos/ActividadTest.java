@@ -21,7 +21,7 @@ public class ActividadTest {
     }
 
     @Test
-    public void testComprobarPrecioConDescueto() {
+    public void testCalcularPrecioConDescueto() {
         assertEquals(6.25f, this.cine.calcularPrecioConDescuento(21));
         assertEquals(12.5f, this.cine.calcularPrecioConDescuento(50));
 

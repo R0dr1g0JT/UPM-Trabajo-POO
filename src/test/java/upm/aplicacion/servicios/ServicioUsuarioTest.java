@@ -4,6 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import upm.aplicacion.datos.modelos.Usuario;
 import upm.aplicacion.datos.repositorios.AplicacionSeeder;
+import upm.aplicacion.datos.repositorios.RepositorioPlan;
 import upm.aplicacion.datos.repositorios.RepositorioUsuario;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -11,23 +12,23 @@ import static org.junit.jupiter.api.Assertions.*;
 public class ServicioUsuarioTest {
     private ServicioUsuario servicioUsuario;
     private RepositorioUsuario repositorioUsuario;
+    private RepositorioPlan repositorioPlan;
 
     @BeforeEach
     public void before() {
         AplicacionSeeder aplicacionSeeder = new AplicacionSeeder();
         aplicacionSeeder.seed();
+        this.repositorioPlan = aplicacionSeeder.getRepositorioPlan();
         this.repositorioUsuario = aplicacionSeeder.getRepositorioUsuario();
-        this.servicioUsuario = new ServicioUsuario(this.repositorioUsuario);
+        this.servicioUsuario = new ServicioUsuario(this.repositorioUsuario,this.repositorioPlan);
     }
 
     @Test
-    public void testCrearYLeer() {
+    public void testCrear() {
         servicioUsuario.crear(new Usuario("Josefa", 45, 24237645, "asfasfd"));
-        assertTrue(this.servicioUsuario.leer(6).isPresent());
-        assertEquals("Josefa", this.servicioUsuario.leer(6).get().getNombre());
+        assertTrue(this.repositorioUsuario.leer(6).isPresent());
+        assertEquals("Josefa", this.repositorioUsuario.leer(6).get().getNombre());
     }
-
-
 
     @Test
     public void testActualizar() {
