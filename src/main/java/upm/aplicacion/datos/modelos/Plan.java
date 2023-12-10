@@ -9,10 +9,10 @@ public class Plan {
     private static final int DESCANSO_POR_ACTIVIDAD = 20;
     private final List<Actividad> actividades;
     private final List<Usuario> participantes;
-    private Usuario dueno;
-    private String nombre;
-    private LocalDateTime fechaHora;
-    private String lugar;
+    private final Usuario dueno;
+    private final String nombre;
+    private final LocalDateTime fechaHora;
+    private final String lugar;
     private Integer aforo;
     private Integer id;
 
@@ -90,43 +90,22 @@ public class Plan {
         return this.nombre;
     }
 
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
-    }
-
     public LocalDateTime getFechaHora() {
         return this.fechaHora;
-    }
-
-    public void setFechaHora(LocalDateTime fechaHora) {
-        if(fechaHora.isBefore(LocalDateTime.now())){
-            throw new RuntimeException("No se puede poner una fecha anterior al momento actual");
-        }
-        this.fechaHora = fechaHora;
     }
 
     public String getLugar() {
         return this.lugar;
     }
 
-    public void setLugar(String lugar) {
-        this.lugar = lugar;
-    }
 
     public Integer getAforo() {
         return this.aforo;
     }
 
-    public void setAforo(Integer aforo) {
-        this.aforo = aforo;
-    }
 
     public Usuario getDueno() {
         return this.dueno;
-    }
-
-    public void setDueno(Usuario dueno) {
-        this.dueno = dueno;
     }
 
     public List<Usuario> getParticipantes() {

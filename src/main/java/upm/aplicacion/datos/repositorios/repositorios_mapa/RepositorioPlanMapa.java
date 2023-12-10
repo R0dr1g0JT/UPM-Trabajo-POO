@@ -11,11 +11,12 @@ import java.util.List;
 public class RepositorioPlanMapa extends RepositorioGenericoMapa<Plan> implements RepositorioPlan {
 
     @Override
-    public List<Plan> verPlanesSubscritos(Usuario usuario) {
+    public List<Plan> verPlanesSubscritos(Integer idUsuario) {
         List<Plan> planesSubscritos = new ArrayList<>();
-        for (int i = 0; i < this.verTodo().size(); i++) {
-            if (this.verTodo().get(i).getParticipantes().contains(usuario)) {
-                planesSubscritos.add(this.verTodo().get(i));
+        for (Plan plan : this.verTodo()) {
+            for(Usuario usuario : plan.getParticipantes())
+                if (usuario.getId().equals(idUsuario)) {
+                    planesSubscritos.add(plan);
             }
         }
         return planesSubscritos;
@@ -25,9 +26,9 @@ public class RepositorioPlanMapa extends RepositorioGenericoMapa<Plan> implement
     public List<Plan> verPlanesDisponibles() {
         List<Plan> planesDisponibles = new ArrayList<>();
         LocalDateTime fechaActual = LocalDateTime.now();
-        for (int i = 0; i < this.verTodo().size(); i++) {
-            if (this.verTodo().get(i).getFechaHora().isAfter(fechaActual)) {
-                planesDisponibles.add(this.verTodo().get(i));
+        for (Plan plan : this.verTodo()) {
+            if (plan.getFechaHora().isAfter(fechaActual)) {
+                planesDisponibles.add(plan);
             }
         }
         return planesDisponibles;

@@ -47,7 +47,7 @@ public class RepositorioPlanMapaTest {
 
     @Test
     public void testVerPlanesSubscritos() {
-        assertEquals(2, this.repositorioPlan.verPlanesSubscritos(this.repositorioPlan.leer(1).get().getDueno()).size());
+        assertEquals(2, this.repositorioPlan.verPlanesSubscritos(this.repositorioPlan.leer(1).get().getDueno().getId()).size());
     }
 
     @Test

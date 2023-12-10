@@ -6,7 +6,7 @@ import upm.aplicacion.datos.modelos.Usuario;
 import java.util.List;
 
 public interface RepositorioPlan extends RepositorioGenerico<Plan> {
-    List<Plan> verPlanesSubscritos(Usuario usuario);
+    List<Plan> verPlanesSubscritos(Integer idUsuario);
 
     List<Plan> verPlanesDisponibles();
 }

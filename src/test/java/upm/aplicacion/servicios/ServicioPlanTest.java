@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import upm.aplicacion.datos.modelos.Plan;
 import upm.aplicacion.datos.modelos.Usuario;
 import upm.aplicacion.datos.repositorios.AplicacionSeeder;
+import upm.aplicacion.datos.repositorios.RepositorioPlan;
 import upm.aplicacion.datos.repositorios.RepositorioUsuario;
 
 import java.time.LocalDateTime;
@@ -21,7 +22,7 @@ public class ServicioPlanTest {
         AplicacionSeeder aplicacionSeeder = new AplicacionSeeder();
         aplicacionSeeder.seed();
         this.repositorioUsuario = aplicacionSeeder.getRepositorioUsuario();
-        this.servicioPlan = new ServicioPlan(aplicacionSeeder.getRepositorioPlan(), this.repositorioUsuario);
+        this.servicioPlan = new ServicioPlan(aplicacionSeeder.getRepositorioPlan(), this.repositorioUsuario, aplicacionSeeder.getRepositorioActividad());
     }
 
     @Test
@@ -34,31 +35,28 @@ public class ServicioPlanTest {
     }
 
     @Test
-    public void testActualizar() {
-        Plan plan = this.servicioPlan.leer(1).get();
-        plan.setLugar("Luna");
-        this.servicioPlan.actualizar(plan, this.servicioPlan.leer(1).get().getDueno());
-        assertEquals("Luna", this.servicioPlan.leer(1).get().getLugar());
-    }
-
-    @Test
     public void testBorrarPorId() {
-        this.servicioPlan.borrarPorId(1, this.servicioPlan.leer(1).get().getDueno());
+        this.servicioPlan.borrarPorId(1, this.servicioPlan.leer(1).get().getDueno().getId());
         assertFalse(this.servicioPlan.leer(1).isPresent());
     }
 
     @Test
+    public void testVerPlanesDisponibles(){
+        assertEquals(3,this.servicioPlan.verPlanesDisponibles().size());
+    }
+
+    @Test
     public void testUnirsePlanYAbandonarPlan() {
-        this.servicioPlan.unirsePlan(1, this.repositorioUsuario.buscarPorNombre("Juan").get());
+        this.servicioPlan.unirsePlan(1, this.repositorioUsuario.buscarPorNombre("Juan").get().getId());
         assertEquals(1, this.servicioPlan.leer(1).get().getParticipantes().size());
 
-        this.servicioPlan.abandonarPlan(1, this.repositorioUsuario.buscarPorNombre("Juan").get());
+        this.servicioPlan.abandonarPlan(1, this.repositorioUsuario.buscarPorNombre("Juan").get().getId());
         assertEquals(0, this.servicioPlan.leer(1).get().getParticipantes().size());
     }
 
     @Test
     public void testConsultarCoste() {
-        assertEquals(35.125f, this.servicioPlan.consultarCoste(2, this.repositorioUsuario.leer(1).get()));
+        assertEquals(35.125f, this.servicioPlan.consultarCoste(2, this.repositorioUsuario.leer(1).get().getId()));
     }
 
     @Test
