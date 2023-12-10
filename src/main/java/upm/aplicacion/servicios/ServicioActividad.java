@@ -31,9 +31,9 @@ public class ServicioActividad {
     }
 
     public float calcularCosteMedioTodasActividades(){
-        float costeMedio = 0;
+        float total = 0;
         for (Actividad actividad : this.repositorioActividad.verTodo())
-            costeMedio += actividad.getCoste();
-        return costeMedio;
+            total += actividad.getCoste();
+        return total/this.repositorioActividad.verTodo().size();
     }
 }

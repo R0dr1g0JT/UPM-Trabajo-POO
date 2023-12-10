@@ -26,10 +26,10 @@ public class ServicioUsuario {
         return this.repositorioUsuario.crear(usuario);
     }
 
-    public void actualizar(Usuario usuario) {
+    public Usuario actualizar(Usuario usuario) {
         Usuario usuarioActualizado = this.repositorioUsuario.leer(usuario.getId()).orElseThrow(()
                 -> new IllegalArgumentException("El usuario con ese id no existe, por tanto no se puede actualizar" + usuario));
-        this.repositorioUsuario.actualizar(usuarioActualizado);
+        return this.repositorioUsuario.actualizar(usuarioActualizado);
     }
 
     public void borrarPorId(Integer idUsuario, String contrasena) {
