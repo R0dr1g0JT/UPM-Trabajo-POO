@@ -32,13 +32,9 @@ public class ServicioUsuario {
         return this.repositorioUsuario.actualizar(usuarioActualizado);
     }
 
-    public void borrarPorId(Integer idUsuario, String contrasena) {
-        Usuario usuario = this.repositorioUsuario.leer(idUsuario).orElseThrow(()
-                -> new IllegalArgumentException("La actividad con ese id no existe, por tanto no se puede borrar" + idUsuario));
-        if (!usuario.getContrasena().equals(contrasena)) {
-            throw new RuntimeException("La contrasena para borrar el usuario no coincide");
-        }
-        this.repositorioUsuario.borrarPorId(idUsuario);
+    public Usuario buscarPorNombre(String nombre){
+        return this.repositorioUsuario.buscarPorNombre(nombre).orElseThrow(()
+                -> new IllegalArgumentException("El usuario con ese nombre no existe" + nombre));
     }
 
     public List<Usuario> buscarUsuariosEnPlanesMayoresADuracionYNumActividades(int duracionMin, int numActividadesMin){

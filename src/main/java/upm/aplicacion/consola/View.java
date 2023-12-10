@@ -38,4 +38,8 @@ public class View {
         System.out.print(COMMAND);
     }
 
+    public void showCommandLogin(String nombre) {
+        System.out.print("gps-" + nombre + ">");
+    }
+
 }

@@ -1,5 +1,7 @@
 package upm.aplicacion.consola;
 
+import upm.aplicacion.datos.modelos.Usuario;
+
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Scanner;
@@ -24,11 +26,11 @@ public class CommandLineInterface {
 
     public boolean runCommands() {
         Scanner scanner = new Scanner(System.in).useDelimiter(DELIMITER_COLON_OR_RETURN);
-        boolean login = false;
+        Usuario usuario = null;
         boolean exit;
         do {
-            if(login)
-                exit = runCommandLogin(scanner, login);
+            if(usuario != null)
+                exit = runCommandLogin(scanner, usuario);
             else
                 exit = runCommand(scanner);
         } while (!exit);
@@ -39,12 +41,13 @@ public class CommandLineInterface {
         this.view.showCommand();
         String commandName = scanner.next();
         boolean exit = false;
+        return exit;
     }
 
 
 
-    private boolean runCommandLogin(Scanner scanner, boolean login) {
-        this.view.showCommandLogin();
+    private boolean runCommandLogin(Scanner scanner, Usuario usuario) {
+        this.view.showCommandLogin(usuario.getNombre());
         String commandName = scanner.next();
         boolean exit = false;
         if (HELP_NAME.equals(commandName)) {
@@ -53,7 +56,13 @@ public class CommandLineInterface {
             exit = true;
         } else {
             if (this.commands.containsKey(commandName)) {
+                String[] scan = scanner.next().split(";");
+                String[] scanLogin = new String[scan.length+1];
+                for(int i=0; i<scan.length; i++)
+                    scanLogin[i] = scan[0];
+                scanLogin[scan.length] = usuario.getNombre();
                 this.commands.get(commandName).execute(scanner.next().split(";"));
+
             } else {
                 throw new RuntimeException("Comando '" + commandName + "' no existe.");
             }
