@@ -1,4 +1,4 @@
-package upm.aplicacion.consola.commands;
+package upm.aplicacion.consola.commands.plan;
 
 import upm.aplicacion.consola.Command;
 import upm.aplicacion.consola.View;
@@ -7,23 +7,23 @@ import upm.aplicacion.servicios.ServicioPlan;
 
 import java.util.List;
 
-public class VerPlanesDisponibles implements Command {
-    private static final String NAME = "ver-planes-disponibles";
-    private static final String HELP = ": Devuelve todos los planes disponible que hay desde la hora actual hacia el futuro";
+public class VerPlanesSubscritos implements Command {
+    private static final String NAME = "ver-planes-subscritos";
+    private static final String HELP = ": Devuelve todos los planes que el usuario está subscrito";
     private final ServicioPlan servicioPlan;
     private final View view;
 
-    public VerPlanesDisponibles (ServicioPlan servicioPlan, View view) {
+    public VerPlanesSubscritos (ServicioPlan servicioPlan, View view) {
         this.servicioPlan = servicioPlan;
         this.view = view;
     }
 
     @Override
     public void execute(String[] values) {
-        if (values.length != 0) {
-            throw new RuntimeException("El numero o tipo parámetros es incorrecto" + this.help());
+        if (values.length != 1) {
+            throw new RuntimeException("El numero o tipo de parámetros es incorrecto" + this.help());
         }
-        List<Plan> planes = this.servicioPlan.verPlanesDisponibles();
+        List<Plan> planes = this.servicioPlan.verPlanesSubscritos(Integer.valueOf(values[0]));
         this.view.show(planes.toString());
     }
 

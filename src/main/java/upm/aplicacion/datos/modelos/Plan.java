@@ -7,18 +7,14 @@ import java.util.List;
 public class Plan {
     private static final int AFORO_MIN = 0;
     private static final int DESCANSO_POR_ACTIVIDAD = 20;
-    private final List<Actividad> actividades;
-    private final List<Usuario> participantes;
+    private List<Actividad> actividades;
+    private List<Usuario> participantes;
     private final Usuario dueno;
     private final String nombre;
     private final LocalDateTime fechaHora;
     private final String lugar;
     private Integer aforo;
     private Integer id;
-
-    public Plan(Usuario usuario, String nombre, LocalDateTime fechaHora, String lugar) {
-        this(usuario, nombre, fechaHora, lugar, null);
-    }
 
     public Plan(Usuario usuario, String nombre, LocalDateTime fechaHora, String lugar, Integer aforo) {
         this.nombre = nombre;
@@ -90,6 +86,18 @@ public class Plan {
         return total;
     }
 
+    public void setActividades(List<Actividad> actividades) {
+        this.actividades = actividades;
+    }
+
+    public void setParticipantes(List<Usuario> participantes) {
+        if(participantes.size() > this.aforo){
+            throw new RuntimeException("El numero de participantes es mas grande que el aforo. " +
+                    "Aforo = " + this.aforo + " " + "Participantes = " + participantes.size());
+        }
+        this.participantes = participantes;
+    }
+
     public String getNombre() {
         return this.nombre;
     }
@@ -132,7 +140,7 @@ public class Plan {
         return "Plan{" +
                 "actividades=" + actividades +
                 ", participantes=" + participantes +
-                ", dueno=" + dueno +
+                ", dueno=" + dueno.toStringSinContrasena() +
                 ", nombre='" + nombre + '\'' +
                 ", fechaHora=" + fechaHora +
                 ", lugar='" + lugar + '\'' +

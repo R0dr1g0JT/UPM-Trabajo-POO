@@ -1,4 +1,4 @@
-package upm.aplicacion.consola.commands;
+package upm.aplicacion.consola.commands.actividad;
 
 import upm.aplicacion.consola.Command;
 import upm.aplicacion.consola.View;
@@ -27,7 +27,7 @@ public class CrearActividad implements Command {
     @Override
     public void execute(String[] values) {
         if (values.length != 5 && values.length !=6) {
-            throw new RuntimeException("El numero o tipo parámetros es incorrecto" + this.help());
+            throw new RuntimeException("El numero o tipo de parámetros es incorrecto" + this.help());
         }
         Actividad actividad;
         Integer aforo = null;

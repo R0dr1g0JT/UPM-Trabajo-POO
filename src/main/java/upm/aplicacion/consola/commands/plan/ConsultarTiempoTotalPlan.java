@@ -1,4 +1,4 @@
-package upm.aplicacion.consola.commands;
+package upm.aplicacion.consola.commands.plan;
 
 import upm.aplicacion.consola.Command;
 import upm.aplicacion.consola.View;
@@ -18,7 +18,7 @@ public class ConsultarTiempoTotalPlan implements Command {
     @Override
     public void execute(String[] values) {
         if (values.length != 1) {
-            throw new RuntimeException("El numero o tipo parámetros es incorrecto" + this.help());
+            throw new RuntimeException("El numero o tipo de parámetros es incorrecto" + this.help());
         }
         int minutos = this.servicioPlan.consultarTiempoTotalEnMinutos(Integer.valueOf(values[0]));
         this.view.show(String.valueOf(minutos) + " minutos");

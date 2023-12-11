@@ -3,8 +3,14 @@ package upm.aplicacion;
 import upm.aplicacion.consola.CommandLineInterface;
 import upm.aplicacion.consola.ErrorHandler;
 import upm.aplicacion.consola.View;
-import upm.aplicacion.consola.commands.ActualizarUsuario;
-import upm.aplicacion.consola.commands.CrearUsuario;
+import upm.aplicacion.consola.commands.actividad.BuscarActividadesMayoresQueAforoYCoste;
+import upm.aplicacion.consola.commands.actividad.CalcularCosteMedioTodasActividades;
+import upm.aplicacion.consola.commands.actividad.CrearActividad;
+import upm.aplicacion.consola.commands.actividad.VerTodaActividad;
+import upm.aplicacion.consola.commands.plan.*;
+import upm.aplicacion.consola.commands.usuario.ActualizarUsuario;
+import upm.aplicacion.consola.commands.usuario.BuscarUsuariosEnPlanesMayoresADuracionYNumActividades;
+import upm.aplicacion.consola.commands.usuario.CrearUsuario;
 import upm.aplicacion.datos.repositorios.AplicacionSeeder;
 import upm.aplicacion.datos.repositorios.RepositorioActividad;
 import upm.aplicacion.datos.repositorios.RepositorioPlan;
@@ -40,17 +46,34 @@ public class DependencyInjector {
         this.servicioActividad = new ServicioActividad(this.repositorioActividad);
         this.servicioPlan = new ServicioPlan(this.repositorioPlan,this.repositorioUsuario,this.repositorioActividad);
 
-        CommandLineInterface commandLineInterface = new CommandLineInterface(this.view);
+        CommandLineInterface commandLineInterface = new CommandLineInterface(this.repositorioUsuario, this.view);
         commandLineInterface.add(new CrearUsuario(this.servicioUsuario, this.view));
-        commandLineInterface.add(new ActualizarUsuario(this.servicioUsuario, this.view));
+        commandLineInterface.add(new ActualizarUsuario(this.servicioUsuario, this.repositorioUsuario, this.view));
+        commandLineInterface.add(new BuscarUsuariosEnPlanesMayoresADuracionYNumActividades(this.servicioUsuario, this.view));
+
+        commandLineInterface.add(new CrearActividad(this.servicioActividad, this.view));
+        commandLineInterface.add(new VerTodaActividad(this.servicioActividad, this.view));
+        commandLineInterface.add(new CalcularCosteMedioTodasActividades(this.servicioActividad, this.view));
+        commandLineInterface.add(new BuscarActividadesMayoresQueAforoYCoste(this.servicioActividad, this.view));
+
+        commandLineInterface.add(new CrearPlan(this.servicioPlan, this.repositorioUsuario, this.view));
+        commandLineInterface.add(new UnirsePlan(this.servicioPlan, this.view));
+        commandLineInterface.add(new AbandonarPlan(this.servicioPlan, this.view));
+        commandLineInterface.add(new ActualizarPlan(this.servicioPlan, this.repositorioUsuario, this.view));
+        commandLineInterface.add(new AnadirActividad(this.servicioPlan, this.view));
+        commandLineInterface.add(new BorrarPorIdPlan(this.servicioPlan,this.view));
+        commandLineInterface.add(new ConsultarCostePlan(this.servicioPlan, this.view));
+        commandLineInterface.add(new ConsultarTiempoTotalPlan(this.servicioPlan, this.view));
+        commandLineInterface.add(new VerPlanesDisponibles(this.servicioPlan, this.view));
+        commandLineInterface.add(new VerPlanesSubscritos(this.servicioPlan, this.view));
 
 
 
         this.errorHandler = new ErrorHandler(commandLineInterface, this.view);
 
-        this.aplicacionSeeder = new AplicacionSeeder();
+        this.aplicacionSeeder = new AplicacionSeeder(this.repositorioUsuario, this.repositorioActividad, this.repositorioPlan);
 
-        this.aplicacionSeeder.seed(); //TODO only develop
+        this.aplicacionSeeder.seed();
     }
 
     public static DependencyInjector getDependencyInjector() {

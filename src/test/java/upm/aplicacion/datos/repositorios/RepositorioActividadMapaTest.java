@@ -1,7 +1,7 @@
 package upm.aplicacion.datos.repositorios;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import upm.aplicacion.DependencyInjector;
 import upm.aplicacion.datos.modelos.Actividad;
 import upm.aplicacion.datos.modelos.Generica;
 
@@ -11,17 +11,10 @@ import static org.junit.jupiter.api.Assertions.*;
 
 
 public class RepositorioActividadMapaTest {
-    private RepositorioActividad repositorioActividad;
-
-    @BeforeEach
-    public void before() {
-        AplicacionSeeder aplicacionSeeder = new AplicacionSeeder();
-        aplicacionSeeder.seed();
-        this.repositorioActividad = aplicacionSeeder.getRepositorioActividad();
-    }
+    private final RepositorioActividad repositorioActividad = DependencyInjector.getDependencyInjector().getRepositorioActividad();
 
     @Test
-    public void testCrearYLeer() {
+    void testCrearYLeer() {
         Optional<Actividad> actividad = this.repositorioActividad.leer(1);
         assertTrue(actividad.isPresent());
         assertEquals("Avengers", actividad.get().getNombre());
@@ -29,7 +22,7 @@ public class RepositorioActividadMapaTest {
     }
 
     @Test
-    public void borrarPorId() {
+    void borrarPorId() {
         Actividad actividad = new Generica("Caca", "De la vaca", 30, 4.5f);
         this.repositorioActividad.crear(actividad);
         this.repositorioActividad.borrarPorId(actividad.getId());

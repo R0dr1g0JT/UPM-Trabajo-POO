@@ -1,7 +1,7 @@
 package upm.aplicacion.datos.repositorios;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import upm.aplicacion.DependencyInjector;
 import upm.aplicacion.datos.modelos.Usuario;
 
 import java.util.Optional;
@@ -9,24 +9,17 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class RepositorioUsuarioMapaTest {
-    private RepositorioUsuario repositorioUsuario;
-
-    @BeforeEach
-    public void before() {
-        AplicacionSeeder aplicacionSeeder = new AplicacionSeeder();
-        aplicacionSeeder.seed();
-        this.repositorioUsuario = aplicacionSeeder.getRepositorioUsuario();
-    }
+    private final RepositorioUsuario repositorioUsuario = DependencyInjector.getDependencyInjector().getRepositorioUsuario();
 
     @Test
-    public void testCrearYLeer() {
+    void testCrearYLeer() {
         Optional<Usuario> usuario = this.repositorioUsuario.leer(1);
         assertTrue(usuario.isPresent());
         assertEquals("Manolo", usuario.get().getNombre());
     }
 
     @Test
-    public void testBuscarPorMovilYBuscarPorNombre() {
+    void testBuscarPorMovilYBuscarPorNombre() {
         assertTrue(this.repositorioUsuario.buscarPorMovil(111111111).isPresent());
         assertFalse(this.repositorioUsuario.buscarPorMovil(234242422).isPresent());
         assertTrue(this.repositorioUsuario.buscarPorNombre("Manolo").isPresent());
@@ -34,18 +27,20 @@ public class RepositorioUsuarioMapaTest {
     }
 
     @Test
-    public void testActualizar() {
+    void testActualizar() {
         Usuario usuario = this.repositorioUsuario.leer(2).get();
-        usuario.setContrasena("verde");
-        this.repositorioUsuario.actualizar(usuario);
+        assertEquals("juan", usuario.getContrasena());
 
-        Optional<Usuario> usuarioActualizado = this.repositorioUsuario.leer(2);
-        assertTrue(usuarioActualizado.isPresent());
-        assertEquals("verde", usuarioActualizado.get().getContrasena());
+        Usuario usuarioActualizado = new Usuario(usuario.getNombre(),usuario.getEdad(),usuario.getMovil(),"verde");
+        usuarioActualizado.setId(usuario.getId());
+
+        this.repositorioUsuario.actualizar(usuarioActualizado);
+        assertEquals("verde", this.repositorioUsuario.leer(2).get().getContrasena());
+        this.repositorioUsuario.actualizar(usuario);
     }
 
     @Test
-    public void testBorrarPorId() {
+    void testBorrarPorId() {
         Usuario usuario = new Usuario("Manolo", 45, 234242, "pacofiesta");
         this.repositorioUsuario.crear(usuario);
         this.repositorioUsuario.borrarPorId(usuario.getId());

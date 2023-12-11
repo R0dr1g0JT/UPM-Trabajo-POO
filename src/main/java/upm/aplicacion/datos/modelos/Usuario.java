@@ -7,8 +7,8 @@ public class Usuario {
     private static final int CONTRASENA_MIN = 3;
     private final String nombre;
     private final int movil;
-    private int edad;
-    private String contrasena;
+    private final int edad;
+    private final String contrasena;
     private Integer id;
 
     public Usuario(String nombre, int edad, int movil, String contrasena) {
@@ -45,16 +45,8 @@ public class Usuario {
         return this.edad;
     }
 
-    public void setEdad(int edad) {
-        this.edad = this.comprobarEdad(edad);
-    }
-
     public String getContrasena() {
         return this.contrasena;
-    }
-
-    public void setContrasena(String contrasena) {
-        this.contrasena = this.comprobarContrasena(contrasena);
     }
 
     public Integer getId() {
@@ -74,5 +66,14 @@ public class Usuario {
                 ", id=" + id +
                 '}';
     }
+    public String toStringSinContrasena() {
+        return "Usuario{" +
+                "nombre='" + nombre + '\'' +
+                ", movil=" + movil +
+                ", edad=" + edad +
+                ", id=" + id +
+                '}';
+    }
+
 }
 

@@ -1,16 +1,16 @@
-package upm.aplicacion.consola.commands;
+package upm.aplicacion.consola.commands.plan;
 
 import upm.aplicacion.consola.Command;
 import upm.aplicacion.consola.View;
 import upm.aplicacion.servicios.ServicioPlan;
 
-public class ConsultarCoste implements Command {
-    private static final String NAME = "consultar-coste";
+public class ConsultarCostePlan implements Command {
+    private static final String NAME = "consultar-coste-plan";
     private static final String HELP = ":<id-plan> Te permite consultar el coste de un plan subscrito";
     private final ServicioPlan servicioPlan;
     private final View view;
 
-    public ConsultarCoste (ServicioPlan servicioPlan, View view) {
+    public ConsultarCostePlan(ServicioPlan servicioPlan, View view) {
         this.servicioPlan = servicioPlan;
         this.view = view;
     }
@@ -18,7 +18,7 @@ public class ConsultarCoste implements Command {
     @Override
     public void execute(String[] values) {
         if (values.length != 2) {
-            throw new RuntimeException("El numero o tipo parámetros es incorrecto" + this.help());
+            throw new RuntimeException("El numero o tipo de parámetros es incorrecto" + this.help());
         }
         float coste = this.servicioPlan.consultarCoste(Integer.valueOf(values[1]), Integer.valueOf(values[0]));
         this.view.show(String.valueOf(coste)+ "€");

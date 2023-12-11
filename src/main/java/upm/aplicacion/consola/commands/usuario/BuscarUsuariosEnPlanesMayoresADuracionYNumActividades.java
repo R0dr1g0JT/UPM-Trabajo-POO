@@ -1,4 +1,4 @@
-package upm.aplicacion.consola.commands;
+package upm.aplicacion.consola.commands.usuario;
 
 import upm.aplicacion.consola.Command;
 import upm.aplicacion.consola.View;
@@ -21,7 +21,7 @@ public class BuscarUsuariosEnPlanesMayoresADuracionYNumActividades implements Co
     @Override
     public void execute(String[] values) {
         if (values.length != 2) {
-            throw new RuntimeException("El numero o tipo parámetros es incorrecto" + this.help());
+            throw new RuntimeException("El numero o tipo de parámetros es incorrecto" + this.help());
         }
         List<Usuario> usuarios = this.servicioUsuario.buscarUsuariosEnPlanesMayoresADuracionYNumActividades(Integer.valueOf(values[0]),Integer.valueOf(values[1]));
         this.view.show(usuarios.toString());

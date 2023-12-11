@@ -18,9 +18,8 @@ public class ServicioActividad {
         return this.repositorioActividad.crear(actividad);
     }
 
-    public Actividad leer(Integer idActividad) {
-        return this.repositorioActividad.leer(idActividad).orElseThrow(()
-                -> new RuntimeException("La actividad con ese id no existe" + idActividad));
+    public List<Actividad> verTodo(){
+        return this.repositorioActividad.verTodo();
     }
 
     public List<Actividad> buscarActividadesMayoresQueAforoYCoste(Integer aforoMin, Float costeMin){

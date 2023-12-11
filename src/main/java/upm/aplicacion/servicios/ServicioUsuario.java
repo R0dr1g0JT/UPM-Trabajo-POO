@@ -21,26 +21,18 @@ public class ServicioUsuario {
 
     public Usuario crear(Usuario usuario) {
         if (this.repositorioUsuario.buscarPorMovil(usuario.getMovil()).isPresent() || this.repositorioUsuario.buscarPorNombre(usuario.getNombre()).isPresent()) {
-            throw new RuntimeException("El nombre o móvil ya existen, son únicos" + usuario.getNombre() + usuario.getMovil());
+            throw new RuntimeException("El nombre o móvil ya existen, son únicos :" + usuario.getNombre() + " " + usuario.getMovil());
         }
         return this.repositorioUsuario.crear(usuario);
     }
 
-    public Usuario leer (Integer idUsuario){
-        return this.repositorioUsuario.leer(idUsuario).orElseThrow(()
-                -> new IllegalArgumentException("El usuario con ese id no existe, por tanto no se puede actualizar" + idUsuario));
-    }
-
-    public Usuario actualizar(Usuario usuario) {
-        Usuario usuarioActualizado = this.repositorioUsuario.leer(usuario.getId()).orElseThrow(()
-                -> new IllegalArgumentException("El usuario con ese id no existe, por tanto no se puede actualizar" + usuario));
+    public Usuario actualizar(Usuario usuarioActualizado) {
+        Usuario usuario = this.repositorioUsuario.buscarPorNombre(usuarioActualizado.getNombre()).orElseThrow(()
+                -> new IllegalArgumentException("El usuario con ese id no existe, por tanto no se puede actualizar :" + usuarioActualizado.getId()));
+        usuarioActualizado.setId(usuario.getId());
         return this.repositorioUsuario.actualizar(usuarioActualizado);
     }
 
-    public Usuario buscarPorNombre(String nombre){
-        return this.repositorioUsuario.buscarPorNombre(nombre).orElseThrow(()
-                -> new IllegalArgumentException("El usuario con ese nombre no existe" + nombre));
-    }
 
     public List<Usuario> buscarUsuariosEnPlanesMayoresADuracionYNumActividades(int duracionMin, int numActividadesMin){
         List<Usuario> usuarios = new ArrayList<>();

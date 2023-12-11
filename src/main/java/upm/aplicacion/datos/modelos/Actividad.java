@@ -10,10 +10,6 @@ public abstract class Actividad {
     private Integer id;
 
 
-    public Actividad(String nombre, String descripcion, Integer duracion, float coste) {
-        this(nombre, descripcion, duracion, coste, null);
-    }
-
     public Actividad(String nombre, String descripcion, Integer duracion, float coste, Integer aforo) {
         this.nombre = nombre;
         this.descripcion = descripcion;

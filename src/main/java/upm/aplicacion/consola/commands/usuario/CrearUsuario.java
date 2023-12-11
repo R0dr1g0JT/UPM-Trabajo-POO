@@ -1,4 +1,4 @@
-package upm.aplicacion.consola.commands;
+package upm.aplicacion.consola.commands.usuario;
 
 import upm.aplicacion.consola.Command;
 import upm.aplicacion.consola.View;
@@ -19,7 +19,7 @@ public class CrearUsuario implements Command {
     @Override
     public void execute(String[] values) {
         if (values.length != 4) {
-            throw new RuntimeException("El numero o tipo parámetros es incorrecto" + this.help());
+            throw new RuntimeException("El numero o tipo de parámetros es incorrecto" + this.help());
         }
         Usuario usuario = this.servicioUsuario.crear(new Usuario(values[0], Integer.valueOf(values[1]),Integer.valueOf(values[2]),values[3]));
         this.view.show(usuario.toString());
