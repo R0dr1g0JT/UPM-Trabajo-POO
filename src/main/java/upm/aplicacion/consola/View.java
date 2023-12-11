@@ -8,7 +8,6 @@ public class View {
     public static final String CYAN = "\u001B[36m";
     public static final String BACKGROUND_RED = "\u001B[41m";
     public static final String COPY_RIGHT = "\u00A9";
-    public static final String RETURN = "\r";
 
     public void show(String message) {
         System.out.println(View.CYAN + "   - " + message + View.RESET);

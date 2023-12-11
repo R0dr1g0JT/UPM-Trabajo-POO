@@ -5,10 +5,8 @@ import upm.aplicacion.datos.modelos.Usuario;
 import upm.aplicacion.datos.repositorios.RepositorioPlan;
 import upm.aplicacion.datos.repositorios.RepositorioUsuario;
 
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 public class ServicioUsuario {
     private final RepositorioUsuario repositorioUsuario;
@@ -34,12 +32,12 @@ public class ServicioUsuario {
     }
 
 
-    public List<Usuario> buscarUsuariosEnPlanesMayoresADuracionYNumActividades(int duracionMin, int numActividadesMin){
+    public List<Usuario> buscarUsuariosEnPlanesMayoresADuracionYNumActividades(int duracionMin, int numActividadesMin) {
         List<Usuario> usuarios = new ArrayList<>();
         for (Plan plan : this.repositorioPlan.verTodo())
-            if((plan.calcularTiempoTotalEnMinutos() > duracionMin) && (plan.getActividades().size() > numActividadesMin))
-                for(Usuario usuario : plan.getParticipantes())
-                    if(!usuarios.contains(usuario))
+            if ((plan.calcularTiempoTotalEnMinutos() > duracionMin) && (plan.getActividades().size() > numActividadesMin))
+                for (Usuario usuario : plan.getParticipantes())
+                    if (!usuarios.contains(usuario))
                         usuarios.add(usuario);
         return usuarios;
     }

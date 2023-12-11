@@ -26,7 +26,7 @@ public class CrearActividad implements Command {
 
     @Override
     public void execute(String[] values) {
-        if (values.length != 5 && values.length !=6) {
+        if (values.length != 5 && values.length != 6) {
             throw new RuntimeException("El numero o tipo de parámetros es incorrecto" + this.help());
         }
         Actividad actividad;
@@ -36,14 +36,14 @@ public class CrearActividad implements Command {
         }
         switch (values[0]) {
             case TIPO_UNO:
-                    actividad = this.servicioActividad.crear(new Teatro(values[1], values[2], Integer.valueOf(values[3]), Float.valueOf(values[4]), aforo));
-                    this.view.show(actividad.toString());
+                actividad = this.servicioActividad.crear(new Teatro(values[1], values[2], Integer.valueOf(values[3]), Float.valueOf(values[4]), aforo));
+                this.view.show(actividad.toString());
             case TIPO_DOS:
-                    actividad = this.servicioActividad.crear(new Cine(values[1], values[2], Integer.valueOf(values[3]), Float.valueOf(values[4]), aforo));
-                    this.view.show(actividad.toString());
+                actividad = this.servicioActividad.crear(new Cine(values[1], values[2], Integer.valueOf(values[3]), Float.valueOf(values[4]), aforo));
+                this.view.show(actividad.toString());
             case TIPO_TRES:
-                    actividad = this.servicioActividad.crear(new Generica(values[1], values[2], Integer.valueOf(values[3]), Float.valueOf(values[4]), aforo));
-                    this.view.show(actividad.toString());
+                actividad = this.servicioActividad.crear(new Generica(values[1], values[2], Integer.valueOf(values[3]), Float.valueOf(values[4]), aforo));
+                this.view.show(actividad.toString());
             default:
                 throw new RuntimeException("El tipo de actividad es incorrecto");
         }

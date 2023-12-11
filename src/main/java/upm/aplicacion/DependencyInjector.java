@@ -42,9 +42,9 @@ public class DependencyInjector {
         this.repositorioActividad = new RepositorioActividadMapa();
         this.repositorioPlan = new RepositorioPlanMapa();
 
-        this.servicioUsuario = new ServicioUsuario(this.repositorioUsuario,this.repositorioPlan);
+        this.servicioUsuario = new ServicioUsuario(this.repositorioUsuario, this.repositorioPlan);
         this.servicioActividad = new ServicioActividad(this.repositorioActividad);
-        this.servicioPlan = new ServicioPlan(this.repositorioPlan,this.repositorioUsuario,this.repositorioActividad);
+        this.servicioPlan = new ServicioPlan(this.repositorioPlan, this.repositorioUsuario, this.repositorioActividad);
 
         CommandLineInterface commandLineInterface = new CommandLineInterface(this.repositorioUsuario, this.view);
         commandLineInterface.add(new CrearUsuario(this.servicioUsuario, this.view));
@@ -61,12 +61,11 @@ public class DependencyInjector {
         commandLineInterface.add(new AbandonarPlan(this.servicioPlan, this.view));
         commandLineInterface.add(new ActualizarPlan(this.servicioPlan, this.repositorioUsuario, this.view));
         commandLineInterface.add(new AnadirActividad(this.servicioPlan, this.view));
-        commandLineInterface.add(new BorrarPorIdPlan(this.servicioPlan,this.view));
+        commandLineInterface.add(new BorrarPorIdPlan(this.servicioPlan, this.view));
         commandLineInterface.add(new ConsultarCostePlan(this.servicioPlan, this.view));
         commandLineInterface.add(new ConsultarTiempoTotalPlan(this.servicioPlan, this.view));
         commandLineInterface.add(new VerPlanesDisponibles(this.servicioPlan, this.view));
         commandLineInterface.add(new VerPlanesSubscritos(this.servicioPlan, this.view));
-
 
 
         this.errorHandler = new ErrorHandler(commandLineInterface, this.view);

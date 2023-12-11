@@ -2,7 +2,6 @@ package upm.aplicacion.consola;
 
 import upm.aplicacion.datos.modelos.Usuario;
 import upm.aplicacion.datos.repositorios.RepositorioUsuario;
-import upm.aplicacion.servicios.ServicioUsuario;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -42,7 +41,7 @@ public class CommandLineInterface {
         Scanner scanner = new Scanner(System.in).useDelimiter(DELIMITER_COLON_OR_RETURN);
         boolean exit;
         do {
-            if(this.usuario == null)
+            if (this.usuario == null)
                 exit = runCommandNotLogin(scanner);
             else
                 exit = runCommandLogin(scanner);
@@ -50,12 +49,12 @@ public class CommandLineInterface {
         return true;
     }
 
-    private boolean runCommandNotLogin(Scanner scanner){
+    private boolean runCommandNotLogin(Scanner scanner) {
         this.view.showCommand();
         String commandName = scanner.next();
         String[] values;
         boolean exit = false;
-        switch (commandName){
+        switch (commandName) {
             case CREAR_USUARIO:
                 this.commands.get(CREAR_USUARIO).execute(scanner.next().split(";"));
                 break;
@@ -65,7 +64,7 @@ public class CommandLineInterface {
                     throw new RuntimeException("El numero o tipo parámetros es incorrecto");
                 }
                 Optional<Usuario> login = this.repositorioUsuario.buscarPorNombre(values[0]);
-                if(login.isEmpty() || !login.get().getContrasena().equals(values[1])){
+                if (login.isEmpty() || !login.get().getContrasena().equals(values[1])) {
                     throw new RuntimeException("Uno de los datos es incorrecto");
                 }
                 this.usuario = login.get();
@@ -93,15 +92,15 @@ public class CommandLineInterface {
             this.help();
         } else if (EXIT_NAME.equals(commandName)) {
             exit = true;
-        } else if (LOGOUT.equals(commandName)){
+        } else if (LOGOUT.equals(commandName)) {
             this.usuario = null;
         } else {
             if (this.commands.containsKey(commandName)) {
                 String[] values = scanner.next().split(";");
-                String[] scanLogin = new String[values.length+1];
+                String[] scanLogin = new String[values.length + 1];
                 scanLogin[0] = String.valueOf(this.usuario.getId());
-                for(int i=0; i<values.length; i++)
-                    scanLogin[i+1] = values[i];
+                for (int i = 0; i < values.length; i++)
+                    scanLogin[i + 1] = values[i];
 
                 this.commands.get(commandName).execute(scanLogin);
 

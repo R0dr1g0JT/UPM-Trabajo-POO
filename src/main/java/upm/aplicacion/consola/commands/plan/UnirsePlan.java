@@ -2,9 +2,7 @@ package upm.aplicacion.consola.commands.plan;
 
 import upm.aplicacion.consola.Command;
 import upm.aplicacion.consola.View;
-import upm.aplicacion.datos.modelos.Usuario;
 import upm.aplicacion.servicios.ServicioPlan;
-
 
 
 public class UnirsePlan implements Command {
@@ -13,7 +11,7 @@ public class UnirsePlan implements Command {
     private final ServicioPlan servicioPlan;
     private final View view;
 
-    public UnirsePlan (ServicioPlan servicioPlan, View view) {
+    public UnirsePlan(ServicioPlan servicioPlan, View view) {
         this.servicioPlan = servicioPlan;
         this.view = view;
     }

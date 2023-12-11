@@ -10,7 +10,7 @@ public class ConsultarTiempoTotalPlan implements Command {
     private final ServicioPlan servicioPlan;
     private final View view;
 
-    public ConsultarTiempoTotalPlan (ServicioPlan servicioPlan, View view) {
+    public ConsultarTiempoTotalPlan(ServicioPlan servicioPlan, View view) {
         this.servicioPlan = servicioPlan;
         this.view = view;
     }

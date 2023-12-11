@@ -66,6 +66,7 @@ public class Usuario {
                 ", id=" + id +
                 '}';
     }
+
     public String toStringSinContrasena() {
         return "Usuario{" +
                 "nombre='" + nombre + '\'' +

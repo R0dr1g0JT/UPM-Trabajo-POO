@@ -7,12 +7,12 @@ import java.util.List;
 public class Plan {
     private static final int AFORO_MIN = 0;
     private static final int DESCANSO_POR_ACTIVIDAD = 20;
-    private List<Actividad> actividades;
-    private List<Usuario> participantes;
     private final Usuario dueno;
     private final String nombre;
     private final LocalDateTime fechaHora;
     private final String lugar;
+    private List<Actividad> actividades;
+    private List<Usuario> participantes;
     private Integer aforo;
     private Integer id;
 
@@ -35,22 +35,21 @@ public class Plan {
     }
 
     public void anadirActividad(Actividad actividad) {
-        if(this.aforo == null){
+        if (this.aforo == null) {
             if (this.actividades.contains(actividad)) {
                 throw new RuntimeException("La actividad ya se había añadido anteriormente" + actividad);
             }
             this.aforo = actividad.getAforo();
             this.actividades.add(actividad);
-        }
-        else {
-            if (actividad.getAforo()!= null && this.participantes.size() > actividad.getAforo()) {
+        } else {
+            if (actividad.getAforo() != null && this.participantes.size() > actividad.getAforo()) {
                 throw new RuntimeException("El Nº de participantes actuales es mayor al aforo de la actividad" + actividad);
             }
             if (this.actividades.contains(actividad)) {
                 throw new RuntimeException("La actividad ya se había añadido anteriormente" + actividad);
             }
             this.actividades.add(actividad);
-            if (actividad.getAforo()!= null && actividad.getAforo() < this.aforo) {
+            if (actividad.getAforo() != null && actividad.getAforo() < this.aforo) {
                 this.aforo = actividad.getAforo();
             }
         }
@@ -86,18 +85,6 @@ public class Plan {
         return total;
     }
 
-    public void setActividades(List<Actividad> actividades) {
-        this.actividades = actividades;
-    }
-
-    public void setParticipantes(List<Usuario> participantes) {
-        if(participantes.size() > this.aforo){
-            throw new RuntimeException("El numero de participantes es mas grande que el aforo. " +
-                    "Aforo = " + this.aforo + " " + "Participantes = " + participantes.size());
-        }
-        this.participantes = participantes;
-    }
-
     public String getNombre() {
         return this.nombre;
     }
@@ -110,11 +97,9 @@ public class Plan {
         return this.lugar;
     }
 
-
     public Integer getAforo() {
         return this.aforo;
     }
-
 
     public Usuario getDueno() {
         return this.dueno;
@@ -124,8 +109,20 @@ public class Plan {
         return this.participantes;
     }
 
+    public void setParticipantes(List<Usuario> participantes) {
+        if (participantes.size() > this.aforo) {
+            throw new RuntimeException("El numero de participantes es mas grande que el aforo. " +
+                    "Aforo = " + this.aforo + " " + "Participantes = " + participantes.size());
+        }
+        this.participantes = participantes;
+    }
+
     public List<Actividad> getActividades() {
         return this.actividades;
+    }
+
+    public void setActividades(List<Actividad> actividades) {
+        this.actividades = actividades;
     }
 
     public Integer getId() {

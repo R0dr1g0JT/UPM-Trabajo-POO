@@ -34,7 +34,7 @@ public class RepositorioPlanMapaTest {
 
     @Test
     void testBorrarPorId() {
-        Plan plan = new Plan(this.repositorioPlan.leer(1).get().getDueno(), "Caca", LocalDateTime.now(), "Vicálvaro",null);
+        Plan plan = new Plan(this.repositorioPlan.leer(1).get().getDueno(), "Caca", LocalDateTime.now(), "Vicálvaro", null);
         this.repositorioPlan.crear(plan);
         this.repositorioPlan.borrarPorId(plan.getId());
         assertFalse(this.repositorioPlan.leer(plan.getId()).isPresent());

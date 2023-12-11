@@ -9,7 +9,7 @@ import upm.aplicacion.datos.repositorios.RepositorioUsuario;
 
 import java.time.LocalDateTime;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class ServicioPlanTest {
     private final ServicioPlan servicioPlan = DependencyInjector.getDependencyInjector().getServicioPlan();
@@ -19,19 +19,18 @@ public class ServicioPlanTest {
     @Test
     void testCrearYLeerYBorrar() {
         Usuario usuario = this.repositorioUsuario.leer(1).get();
-        Plan plan = new Plan(usuario, "prueba", LocalDateTime.now().plusDays(5), "España",null);
+        Plan plan = new Plan(usuario, "prueba", LocalDateTime.now().plusDays(5), "España", null);
         plan = this.servicioPlan.crear(plan);
         assertEquals(6, plan.getId());
 
-        this.servicioPlan.borrarPorId(6,1);
+        this.servicioPlan.borrarPorId(6, 1);
         assertEquals(5, this.repositorioPlan.verTodo().size());
 
     }
 
-
     @Test
-    void testVerPlanesDisponibles(){
-        assertEquals(3,this.servicioPlan.verPlanesDisponibles().size());
+    void testVerPlanesDisponibles() {
+        assertEquals(3, this.servicioPlan.verPlanesDisponibles().size());
     }
 
     @Test
@@ -44,9 +43,9 @@ public class ServicioPlanTest {
     }
 
     @Test
-    void testAnadirActividad(){
+    void testAnadirActividad() {
         assertEquals(2, this.repositorioPlan.leer(1).get().getActividades().size());
-        Plan plan = this.servicioPlan.anadirActividad(1,3,1);
+        Plan plan = this.servicioPlan.anadirActividad(1, 3, 1);
         assertEquals(3, plan.getActividades().size());
     }
 

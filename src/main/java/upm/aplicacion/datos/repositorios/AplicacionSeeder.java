@@ -13,13 +13,15 @@ public class AplicacionSeeder {
     private final RepositorioActividad repositorioActividad;
 
     public AplicacionSeeder() {
-        this( new RepositorioUsuarioMapa(), new RepositorioActividadMapa(), new RepositorioPlanMapa());
+        this(new RepositorioUsuarioMapa(), new RepositorioActividadMapa(), new RepositorioPlanMapa());
     }
-    public AplicacionSeeder(RepositorioUsuario repositorioUsuario, RepositorioActividad repositorioActividad, RepositorioPlan repositorioPlan){
+
+    public AplicacionSeeder(RepositorioUsuario repositorioUsuario, RepositorioActividad repositorioActividad, RepositorioPlan repositorioPlan) {
         this.repositorioUsuario = repositorioUsuario;
         this.repositorioPlan = repositorioPlan;
         this.repositorioActividad = repositorioActividad;
     }
+
     public void seed() {
         Usuario[] usuarios = {
                 new Usuario("Manolo", 15, 111111111, "manolo"),
@@ -46,7 +48,7 @@ public class AplicacionSeeder {
         Plan[] planes = {
                 new Plan(usuarios[0], "Todo Cine", LocalDateTime.now().plusDays(2), "Nassica (Getafe)", 50),
                 new Plan(usuarios[0], "Todo Teatro", LocalDateTime.now(), "Madrid", 4),
-                new Plan(usuarios[0], "Cine y Teatro", LocalDateTime.now().minusMinutes(30), "XMadrid",null),
+                new Plan(usuarios[0], "Cine y Teatro", LocalDateTime.now().minusMinutes(30), "XMadrid", null),
                 new Plan(usuarios[0], "Cine y Generica", LocalDateTime.now().plusMinutes(300), "Parla", 5),
                 new Plan(usuarios[0], "Teatro y Generica", LocalDateTime.now().plusMinutes(15), "Vallecas", null)
         };

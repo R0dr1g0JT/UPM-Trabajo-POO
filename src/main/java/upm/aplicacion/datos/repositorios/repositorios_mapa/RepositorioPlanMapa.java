@@ -14,10 +14,10 @@ public class RepositorioPlanMapa extends RepositorioGenericoMapa<Plan> implement
     public List<Plan> verPlanesSubscritos(Integer idUsuario) {
         List<Plan> planesSubscritos = new ArrayList<>();
         for (Plan plan : this.verTodo()) {
-            for(Usuario usuario : plan.getParticipantes())
+            for (Usuario usuario : plan.getParticipantes())
                 if (usuario.getId().equals(idUsuario)) {
                     planesSubscritos.add(plan);
-            }
+                }
         }
         return planesSubscritos;
     }

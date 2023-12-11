@@ -31,7 +31,7 @@ public class RepositorioUsuarioMapaTest {
         Usuario usuario = this.repositorioUsuario.leer(2).get();
         assertEquals("juan", usuario.getContrasena());
 
-        Usuario usuarioActualizado = new Usuario(usuario.getNombre(),usuario.getEdad(),usuario.getMovil(),"verde");
+        Usuario usuarioActualizado = new Usuario(usuario.getNombre(), usuario.getEdad(), usuario.getMovil(), "verde");
         usuarioActualizado.setId(usuario.getId());
 
         this.repositorioUsuario.actualizar(usuarioActualizado);

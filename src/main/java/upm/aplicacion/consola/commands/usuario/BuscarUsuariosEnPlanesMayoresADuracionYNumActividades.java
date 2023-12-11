@@ -23,7 +23,7 @@ public class BuscarUsuariosEnPlanesMayoresADuracionYNumActividades implements Co
         if (values.length != 2) {
             throw new RuntimeException("El numero o tipo de parámetros es incorrecto" + this.help());
         }
-        List<Usuario> usuarios = this.servicioUsuario.buscarUsuariosEnPlanesMayoresADuracionYNumActividades(Integer.valueOf(values[0]),Integer.valueOf(values[1]));
+        List<Usuario> usuarios = this.servicioUsuario.buscarUsuariosEnPlanesMayoresADuracionYNumActividades(Integer.valueOf(values[0]), Integer.valueOf(values[1]));
         this.view.show(usuarios.toString());
     }
 

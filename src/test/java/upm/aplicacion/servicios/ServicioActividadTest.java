@@ -21,12 +21,12 @@ public class ServicioActividadTest {
     }
 
     @Test
-    void testBuscarActividadesMayoresQueAforoYCoste(){
-        assertEquals(2,this.servicioActividad.buscarActividadesMayoresQueAforoYCoste(4,13f).size());
+    void testBuscarActividadesMayoresQueAforoYCoste() {
+        assertEquals(2, this.servicioActividad.buscarActividadesMayoresQueAforoYCoste(4, 13f).size());
     }
 
     @Test
-    void testCalcularCosteMedioTodasActividades(){
-        assertEquals(20.65f,this.servicioActividad.calcularCosteMedioTodasActividades());
+    void testCalcularCosteMedioTodasActividades() {
+        assertEquals(20.65f, this.servicioActividad.calcularCosteMedioTodasActividades());
     }
 }

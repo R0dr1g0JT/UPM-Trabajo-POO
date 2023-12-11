@@ -21,7 +21,7 @@ public class ConsultarCostePlan implements Command {
             throw new RuntimeException("El numero o tipo de parámetros es incorrecto" + this.help());
         }
         float coste = this.servicioPlan.consultarCoste(Integer.valueOf(values[1]), Integer.valueOf(values[0]));
-        this.view.show(String.valueOf(coste)+ "€");
+        this.view.show(String.valueOf(coste) + "€");
     }
 
     @Override

@@ -21,7 +21,7 @@ public class CrearUsuario implements Command {
         if (values.length != 4) {
             throw new RuntimeException("El numero o tipo de parámetros es incorrecto" + this.help());
         }
-        Usuario usuario = this.servicioUsuario.crear(new Usuario(values[0], Integer.valueOf(values[1]),Integer.valueOf(values[2]),values[3]));
+        Usuario usuario = this.servicioUsuario.crear(new Usuario(values[0], Integer.valueOf(values[1]), Integer.valueOf(values[2]), values[3]));
         this.view.show(usuario.toString());
     }
 

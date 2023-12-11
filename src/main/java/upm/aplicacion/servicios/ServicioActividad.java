@@ -5,7 +5,6 @@ import upm.aplicacion.datos.repositorios.RepositorioActividad;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 public class ServicioActividad {
     private final RepositorioActividad repositorioActividad;
@@ -18,22 +17,22 @@ public class ServicioActividad {
         return this.repositorioActividad.crear(actividad);
     }
 
-    public List<Actividad> verTodo(){
+    public List<Actividad> verTodo() {
         return this.repositorioActividad.verTodo();
     }
 
-    public List<Actividad> buscarActividadesMayoresQueAforoYCoste(Integer aforoMin, Float costeMin){
+    public List<Actividad> buscarActividadesMayoresQueAforoYCoste(Integer aforoMin, Float costeMin) {
         List<Actividad> actividades = new ArrayList<>();
         for (Actividad actividad : this.repositorioActividad.verTodo())
-            if((actividad.getAforo() == null || actividad.getAforo() > aforoMin) && (actividad.getCoste() > costeMin))
+            if ((actividad.getAforo() == null || actividad.getAforo() > aforoMin) && (actividad.getCoste() > costeMin))
                 actividades.add(actividad);
         return actividades;
     }
 
-    public float calcularCosteMedioTodasActividades(){
+    public float calcularCosteMedioTodasActividades() {
         float total = 0;
         for (Actividad actividad : this.repositorioActividad.verTodo())
             total += actividad.getCoste();
-        return total/this.repositorioActividad.verTodo().size();
+        return total / this.repositorioActividad.verTodo().size();
     }
 }

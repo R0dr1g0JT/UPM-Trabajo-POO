@@ -14,7 +14,7 @@ public class ActualizarUsuario implements Command {
     private final RepositorioUsuario repositorioUsuario;
     private final View view;
 
-    public ActualizarUsuario(ServicioUsuario servicioUsuario,RepositorioUsuario repositorioUsuario, View view) {
+    public ActualizarUsuario(ServicioUsuario servicioUsuario, RepositorioUsuario repositorioUsuario, View view) {
         this.servicioUsuario = servicioUsuario;
         this.repositorioUsuario = repositorioUsuario;
         this.view = view;

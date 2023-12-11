@@ -20,14 +20,14 @@ public abstract class Actividad {
     }
 
     private Float comprobarNumNegativo(Float valor) {
-        if (valor!= null && valor < VAlOR_MIN) {
+        if (valor != null && valor < VAlOR_MIN) {
             throw new RuntimeException("El valor decimal introducido no puede ser negativo" + valor);
         }
         return valor;
     }
 
     private Integer comprobarNumNegativo(Integer valor) {
-        if (valor!= null && valor < VAlOR_MIN) {
+        if (valor != null && valor < VAlOR_MIN) {
             throw new RuntimeException("El valor entero introducido no puede ser negativo" + valor);
         }
         return valor;

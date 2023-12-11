@@ -21,7 +21,7 @@ public class CalcularCosteMedioTodasActividades implements Command {
             throw new RuntimeException("El numero o tipo de parámetros es incorrecto" + this.help());
         }
         float num = this.servicioActividad.calcularCosteMedioTodasActividades();
-        this.view.show(String.valueOf(num)+"€");
+        this.view.show(String.valueOf(num) + "€");
     }
 
     @Override

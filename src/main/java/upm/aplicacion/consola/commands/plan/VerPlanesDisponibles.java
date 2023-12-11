@@ -13,7 +13,7 @@ public class VerPlanesDisponibles implements Command {
     private final ServicioPlan servicioPlan;
     private final View view;
 
-    public VerPlanesDisponibles (ServicioPlan servicioPlan, View view) {
+    public VerPlanesDisponibles(ServicioPlan servicioPlan, View view) {
         this.servicioPlan = servicioPlan;
         this.view = view;
     }

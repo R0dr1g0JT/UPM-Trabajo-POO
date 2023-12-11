@@ -10,7 +10,6 @@ import upm.aplicacion.datos.repositorios.RepositorioUsuario;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 public class ServicioPlan {
     private final RepositorioPlan repositorioPlan;
@@ -65,7 +64,7 @@ public class ServicioPlan {
 
     public Plan actualizar(Integer idPlan, Plan planActualizado, Integer idUsuario) {
         Plan plan = this.repositorioPlan.leer(idPlan).orElseThrow(() -> new IllegalArgumentException("El plan con ese id no existe :" + idPlan));
-        if(!idUsuario.equals(plan.getDueno().getId())){
+        if (!idUsuario.equals(plan.getDueno().getId())) {
             throw new RuntimeException("No se puede actualizar el plan si no eres el propietario");
         }
         planActualizado.setId(plan.getId());
@@ -80,10 +79,10 @@ public class ServicioPlan {
         List<Plan> planesDisponibles = new ArrayList<>();
         List<Plan> copiaRepositorioPlan = this.repositorioPlan.verPlanesDisponibles();
 
-        while(!copiaRepositorioPlan.isEmpty()){
+        while (!copiaRepositorioPlan.isEmpty()) {
             Plan mejor = null;
-            for (Plan plan : copiaRepositorioPlan){
-                if(mejor == null || mejor.getFechaHora().isAfter(plan.getFechaHora()))
+            for (Plan plan : copiaRepositorioPlan) {
+                if (mejor == null || mejor.getFechaHora().isAfter(plan.getFechaHora()))
                     mejor = plan;
             }
             copiaRepositorioPlan.remove(mejor);
@@ -98,7 +97,7 @@ public class ServicioPlan {
         return this.repositorioPlan.verPlanesSubscritos(usuario.getId());
     }
 
-    public Plan anadirActividad(Integer idPlan, Integer idActividad, Integer idUsuario){
+    public Plan anadirActividad(Integer idPlan, Integer idActividad, Integer idUsuario) {
         Plan plan = this.repositorioPlan.leer(idPlan).orElseThrow(()
                 -> new RuntimeException("El plan con ese id no existe :" + idPlan));
         Usuario usuario = this.repositorioUsuario.leer(idUsuario).orElseThrow(()
@@ -106,7 +105,7 @@ public class ServicioPlan {
         Actividad actividad = this.repositorioActividad.leer(idActividad).orElseThrow(()
                 -> new RuntimeException("La actividad con ese id no existe :" + idUsuario));
 
-        if(!usuario.equals(plan.getDueno())){
+        if (!usuario.equals(plan.getDueno())) {
             throw new RuntimeException("El usuario no puede añadir actividades si no es el dueño :" + usuario);
         }
         plan.anadirActividad(actividad);

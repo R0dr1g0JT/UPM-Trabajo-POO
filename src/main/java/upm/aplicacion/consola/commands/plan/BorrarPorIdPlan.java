@@ -10,7 +10,7 @@ public class BorrarPorIdPlan implements Command {
     private final ServicioPlan servicioPlan;
     private final View view;
 
-    public BorrarPorIdPlan (ServicioPlan servicioPlan, View view) {
+    public BorrarPorIdPlan(ServicioPlan servicioPlan, View view) {
         this.servicioPlan = servicioPlan;
         this.view = view;
     }

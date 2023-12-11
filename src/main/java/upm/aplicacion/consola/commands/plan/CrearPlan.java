@@ -6,7 +6,6 @@ import upm.aplicacion.datos.modelos.Plan;
 import upm.aplicacion.datos.modelos.Usuario;
 import upm.aplicacion.datos.repositorios.RepositorioUsuario;
 import upm.aplicacion.servicios.ServicioPlan;
-import upm.aplicacion.servicios.ServicioUsuario;
 
 import java.time.LocalDateTime;
 
@@ -30,7 +29,7 @@ public class CrearPlan implements Command {
             throw new RuntimeException("El numero o tipo de parámetros es incorrecto" + this.help());
         }
         String aforo = null;
-        if(values.length == 5)
+        if (values.length == 5)
             aforo = values[4];
         Usuario usuario = this.repositorioUsuario.leer(Integer.valueOf(values[0])).get();
         Plan plan = this.servicioPlan.crear(new Plan(usuario, values[1], LocalDateTime.parse(values[2] + "T:00:00:00"), values[3], Integer.valueOf(aforo)));

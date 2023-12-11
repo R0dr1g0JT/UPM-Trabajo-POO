@@ -10,7 +10,7 @@ public class AbandonarPlan implements Command {
     private final ServicioPlan servicioPlan;
     private final View view;
 
-    public AbandonarPlan (ServicioPlan servicioPlan, View view) {
+    public AbandonarPlan(ServicioPlan servicioPlan, View view) {
         this.servicioPlan = servicioPlan;
         this.view = view;
     }
