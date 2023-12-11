@@ -97,10 +97,16 @@ public class CommandLineInterface {
         } else {
             if (this.commands.containsKey(commandName)) {
                 String[] values = scanner.next().split(";");
-                String[] scanLogin = new String[values.length + 1];
-                scanLogin[0] = String.valueOf(this.usuario.getId());
-                for (int i = 0; i < values.length; i++)
-                    scanLogin[i + 1] = values[i];
+                String[] scanLogin;
+                if(values.length >= 1) {
+                    scanLogin = new String[values.length + 1];
+                    for (int i = 0; i < values.length; i++)
+                        scanLogin[i + 1] = values[i];
+                }
+                else {
+                    scanLogin = new String[1];
+                    scanLogin[0] = String.valueOf(this.usuario.getId());
+                }
 
                 this.commands.get(commandName).execute(scanLogin);
 

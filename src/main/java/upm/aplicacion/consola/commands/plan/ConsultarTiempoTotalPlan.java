@@ -17,10 +17,10 @@ public class ConsultarTiempoTotalPlan implements Command {
 
     @Override
     public void execute(String[] values) {
-        if (values.length != 1) {
-            throw new RuntimeException("El numero o tipo de parámetros es incorrecto" + this.help());
+        if (values.length != 2) {
+            throw new RuntimeException("El numero o tipo de parámetros es incorrecto " + this.help());
         }
-        int minutos = this.servicioPlan.consultarTiempoTotalEnMinutos(Integer.valueOf(values[0]));
+        int minutos = this.servicioPlan.consultarTiempoTotalEnMinutos(Integer.valueOf(values[1]));
         this.view.show(String.valueOf(minutos) + " minutos");
     }
 

@@ -9,7 +9,7 @@ import java.util.List;
 
 public class BuscarActividadesMayoresQueAforoYCoste implements Command {
     private static final String NAME = "buscar-actividades-mayores-que-aforo-y-coste";
-    private static final String HELP = ":<aforo-minimo>;<coste-minimo> Devuelve una lista de actividades que tengan con mayor valor el aforo y coste elegidos";
+    private static final String HELP = ":<aforo-minimo>;<coste-minimo> Devuelve una lista de actividades que tengan mayor el aforo y coste elegidos";
     private final ServicioActividad servicioActividad;
     private final View view;
 
@@ -20,8 +20,8 @@ public class BuscarActividadesMayoresQueAforoYCoste implements Command {
 
     @Override
     public void execute(String[] values) {
-        if (values.length != 2) {
-            throw new RuntimeException("El numero o tipo parámetros de es incorrecto" + this.help());
+        if (values.length != 3) {
+            throw new RuntimeException("El numero o tipo de parámetros es incorrecto " + this.help());
         }
         List<Actividad> actividades = this.servicioActividad.buscarActividadesMayoresQueAforoYCoste(Integer.valueOf(values[0]), Float.valueOf(values[1]));
         this.view.show(actividades.toString());

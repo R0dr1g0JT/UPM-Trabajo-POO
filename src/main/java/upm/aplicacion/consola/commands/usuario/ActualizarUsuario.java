@@ -23,7 +23,7 @@ public class ActualizarUsuario implements Command {
     @Override
     public void execute(String[] values) {
         if (values.length != 3) {
-            throw new RuntimeException("El numero o tipo de parámetros es incorrecto" + this.help());
+            throw new RuntimeException("El numero o tipo de parámetros es incorrecto " + this.help());
         }
         Usuario login = this.repositorioUsuario.leer(Integer.valueOf(values[0])).get();
         Usuario usuario = this.servicioUsuario.actualizar(new Usuario(login.getNombre(), Integer.valueOf(values[1]), login.getMovil(), values[2]));

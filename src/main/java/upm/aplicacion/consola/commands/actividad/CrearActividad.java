@@ -11,7 +11,7 @@ import upm.aplicacion.servicios.ServicioActividad;
 
 public class CrearActividad implements Command {
     private static final String NAME = "crear-actividad";
-    private static final String HELP = ":<tipo>;<nombre>;<descripcion>;<duracion>;<coste>;<opcional-aforo> Se crea una actividad";
+    private static final String HELP = ":<tipo>;<nombre>;<descripcion>;<duracion>;<coste>;<opcional-aforo> Se crea una actividad, tipo : Teatro,Cine o Generica";
     private static final String TIPO_UNO = "Teatro";
     private static final String TIPO_DOS = "Cine";
     private static final String TIPO_TRES = "Generica";
@@ -26,8 +26,8 @@ public class CrearActividad implements Command {
 
     @Override
     public void execute(String[] values) {
-        if (values.length != 5 && values.length != 6) {
-            throw new RuntimeException("El numero o tipo de parámetros es incorrecto" + this.help());
+        if (values.length < 6 || values.length > 7) {
+            throw new RuntimeException("El numero o tipo de parámetros es incorrecto " + this.help());
         }
         Actividad actividad;
         Integer aforo = null;

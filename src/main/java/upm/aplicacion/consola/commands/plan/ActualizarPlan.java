@@ -25,7 +25,7 @@ public class ActualizarPlan implements Command {
     @Override
     public void execute(String[] values) {
         if (values.length < 5 || values.length > 6) {
-            throw new RuntimeException("El numero o tipo de parámetros es incorrecto" + this.help());
+            throw new RuntimeException("El numero o tipo de parámetros es incorrecto " + this.help());
         }
         Integer aforo = null;
         if (values.length == 6)

@@ -7,7 +7,7 @@ import upm.aplicacion.servicios.ServicioPlan;
 
 public class UnirsePlan implements Command {
     private static final String NAME = "unirse-plan";
-    private static final String HELP = ":<id-plan> Te permite unirte a un plan";
+    private static final String HELP = ":<id-plan> Permite unirse a un plan que no sea del pasado";
     private final ServicioPlan servicioPlan;
     private final View view;
 
@@ -19,7 +19,7 @@ public class UnirsePlan implements Command {
     @Override
     public void execute(String[] values) {
         if (values.length != 2) {
-            throw new RuntimeException("El numero o tipo de parámetros es incorrecto" + this.help());
+            throw new RuntimeException("El numero o tipo de parámetros es incorrecto " + this.help());
         }
         this.servicioPlan.unirsePlan(Integer.valueOf(values[1]), Integer.valueOf(values[0]));
         this.view.show("Has podido unirte al plan");

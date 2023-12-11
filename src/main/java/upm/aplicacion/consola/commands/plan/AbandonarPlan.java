@@ -6,7 +6,7 @@ import upm.aplicacion.servicios.ServicioPlan;
 
 public class AbandonarPlan implements Command {
     private static final String NAME = "abandonar-plan";
-    private static final String HELP = ":<id-plan> Te permite abandonar un plan con un id";
+    private static final String HELP = ":<id-plan> Te permite abandonar un plan que no sea del pasado";
     private final ServicioPlan servicioPlan;
     private final View view;
 
@@ -18,7 +18,7 @@ public class AbandonarPlan implements Command {
     @Override
     public void execute(String[] values) {
         if (values.length != 2) {
-            throw new RuntimeException("El numero o tipo de parámetros es incorrecto" + this.help());
+            throw new RuntimeException("El numero o tipo de parámetros es incorrecto " + this.help());
         }
         this.servicioPlan.abandonarPlan(Integer.valueOf(values[1]), Integer.valueOf(values[0]));
         this.view.show("Has podido abandonar el plan");

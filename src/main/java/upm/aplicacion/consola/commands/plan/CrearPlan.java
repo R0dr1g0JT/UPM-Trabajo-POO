@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 
 public class CrearPlan implements Command {
     private static final String NAME = "crear-plan";
-    private static final String HELP = ":<nombre>;<yyyy-mm-dd>;<lugar>;<opcional-aforo> Se crea un plan";
+    private static final String HELP = ":<nombre>;<yyyy-mm-dd>;<lugar>;<aforo> Se crea un plan, es opcional poner el aforo";
     private final ServicioPlan servicioPlan;
     private final RepositorioUsuario repositorioUsuario;
     private final View view;
@@ -25,8 +25,8 @@ public class CrearPlan implements Command {
 
     @Override
     public void execute(String[] values) {
-        if (values.length != 4 && values.length != 5) {
-            throw new RuntimeException("El numero o tipo de parámetros es incorrecto" + this.help());
+        if (values.length < 4 || values.length > 5) {
+            throw new RuntimeException("El numero o tipo de parámetros es incorrecto " + this.help());
         }
         String aforo = null;
         if (values.length == 5)

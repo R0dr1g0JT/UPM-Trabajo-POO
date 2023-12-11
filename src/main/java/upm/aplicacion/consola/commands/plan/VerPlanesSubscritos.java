@@ -21,7 +21,7 @@ public class VerPlanesSubscritos implements Command {
     @Override
     public void execute(String[] values) {
         if (values.length != 1) {
-            throw new RuntimeException("El numero o tipo de parámetros es incorrecto" + this.help());
+            throw new RuntimeException("El numero o tipo de parámetros es incorrecto " + this.help());
         }
         List<Plan> planes = this.servicioPlan.verPlanesSubscritos(Integer.valueOf(values[0]));
         this.view.show(planes.toString());

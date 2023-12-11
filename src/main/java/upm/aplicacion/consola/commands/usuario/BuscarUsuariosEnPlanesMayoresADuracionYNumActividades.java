@@ -9,7 +9,7 @@ import java.util.List;
 
 public class BuscarUsuariosEnPlanesMayoresADuracionYNumActividades implements Command {
     private static final String NAME = "buscar-usuarios-en-planes-mayores-a-duracion-y-num-actividades";
-    private static final String HELP = ":<duracion>;<numero-Actividades> Ves los usuarios que participan en planes que superen la duracion y el número de actividades elegida";
+    private static final String HELP = ":<duracion>;<numero-Actividades> Ves los usuarios que participan en planes que superen la duración y el número de actividades elegido";
     private final ServicioUsuario servicioUsuario;
     private final View view;
 
@@ -20,10 +20,10 @@ public class BuscarUsuariosEnPlanesMayoresADuracionYNumActividades implements Co
 
     @Override
     public void execute(String[] values) {
-        if (values.length != 2) {
-            throw new RuntimeException("El numero o tipo de parámetros es incorrecto" + this.help());
+        if (values.length != 3) {
+            throw new RuntimeException("El numero o tipo de parámetros es incorrecto " + this.help());
         }
-        List<Usuario> usuarios = this.servicioUsuario.buscarUsuariosEnPlanesMayoresADuracionYNumActividades(Integer.valueOf(values[0]), Integer.valueOf(values[1]));
+        List<Usuario> usuarios = this.servicioUsuario.buscarUsuariosEnPlanesMayoresADuracionYNumActividades(Integer.valueOf(values[1]), Integer.valueOf(values[2]));
         this.view.show(usuarios.toString());
     }
 

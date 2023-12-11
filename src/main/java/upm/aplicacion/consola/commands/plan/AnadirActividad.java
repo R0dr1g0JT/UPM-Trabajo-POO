@@ -18,7 +18,7 @@ public class AnadirActividad implements Command {
     @Override
     public void execute(String[] values) {
         if (values.length != 3) {
-            throw new RuntimeException("El numero o tipo de parámetros es incorrecto" + this.help());
+            throw new RuntimeException("El numero o tipo de parámetros es incorrecto " + this.help());
         }
         this.servicioPlan.anadirActividad(Integer.valueOf(values[1]), Integer.valueOf(values[2]), Integer.valueOf(values[0]));
         this.view.show("Se ha añadido la actividad correctamente");
