@@ -23,8 +23,7 @@ public class ServicioActividadTest {
     public void testCrearYLeer() {
         Actividad actividad = new Cine("caca", "prueba", 10, 7.5f);
         this.servicioActividad.crear(actividad);
-        assertTrue(this.servicioActividad.leer(6).isPresent());
-        assertEquals(10, this.servicioActividad.leer(6).get().getDuracion());
+        assertEquals(10, this.servicioActividad.leer(6).getDuracion());
     }
 
     @Test

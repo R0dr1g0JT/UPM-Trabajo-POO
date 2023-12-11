@@ -63,8 +63,9 @@ public class ServicioPlan {
         this.repositorioPlan.borrarPorId(plan.getId());
     }
 
-    public Optional<Plan> leer(int id) {
-        return this.repositorioPlan.leer(id);
+    public Plan leer(Integer idPlan) {
+        return this.repositorioPlan.leer(idPlan).orElseThrow(()
+                -> new RuntimeException("El plan con ese id no existe" + idPlan));
     }
 
     public List<Plan> verPlanesDisponibles() {

@@ -26,6 +26,11 @@ public class ServicioUsuario {
         return this.repositorioUsuario.crear(usuario);
     }
 
+    public Usuario leer (Integer idUsuario){
+        return this.repositorioUsuario.leer(idUsuario).orElseThrow(()
+                -> new IllegalArgumentException("El usuario con ese id no existe, por tanto no se puede actualizar" + idUsuario));
+    }
+
     public Usuario actualizar(Usuario usuario) {
         Usuario usuarioActualizado = this.repositorioUsuario.leer(usuario.getId()).orElseThrow(()
                 -> new IllegalArgumentException("El usuario con ese id no existe, por tanto no se puede actualizar" + usuario));

@@ -32,14 +32,14 @@ public class ServicioPlanTest {
         Usuario usuario = new Usuario("Pedro", 45, 12341, "pedro");
         Plan plan = new Plan(usuario, "prueba", LocalDateTime.now(), "España");
         this.servicioPlan.crear(plan);
-        assertTrue(this.servicioPlan.leer(6).isPresent());
-        assertEquals(null, this.servicioPlan.leer(6).get().getAforo());
+        assertEquals(null, this.servicioPlan.leer(6).getAforo());
     }
 
     @Test
     public void testBorrarPorId() {
-        this.servicioPlan.borrarPorId(1, this.servicioPlan.leer(1).get().getDueno().getId());
-        assertFalse(this.servicioPlan.leer(1).isPresent());
+        assertEquals(5,this.repositorioPlan.verTodo().size());
+        this.servicioPlan.borrarPorId(1, this.servicioPlan.leer(1).getDueno().getId());
+        assertEquals(4,this.repositorioPlan.verTodo().size());
     }
 
     @Test
@@ -50,10 +50,10 @@ public class ServicioPlanTest {
     @Test
     public void testUnirsePlanYAbandonarPlan() {
         this.servicioPlan.unirsePlan(1, this.repositorioUsuario.buscarPorNombre("Juan").get().getId());
-        assertEquals(1, this.servicioPlan.leer(1).get().getParticipantes().size());
+        assertEquals(1, this.servicioPlan.leer(1).getParticipantes().size());
 
         this.servicioPlan.abandonarPlan(1, this.repositorioUsuario.buscarPorNombre("Juan").get().getId());
-        assertEquals(0, this.servicioPlan.leer(1).get().getParticipantes().size());
+        assertEquals(0, this.servicioPlan.leer(1).getParticipantes().size());
     }
 
     @Test

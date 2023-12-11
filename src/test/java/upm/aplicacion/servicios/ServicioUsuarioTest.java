@@ -11,7 +11,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class ServicioUsuarioTest {
     private ServicioUsuario servicioUsuario;
-    private RepositorioUsuario repositorioUsuario;
     private RepositorioPlan repositorioPlan;
 
     @BeforeEach
@@ -19,23 +18,21 @@ public class ServicioUsuarioTest {
         AplicacionSeeder aplicacionSeeder = new AplicacionSeeder();
         aplicacionSeeder.seed();
         this.repositorioPlan = aplicacionSeeder.getRepositorioPlan();
-        this.repositorioUsuario = aplicacionSeeder.getRepositorioUsuario();
-        this.servicioUsuario = new ServicioUsuario(this.repositorioUsuario,this.repositorioPlan);
+        this.servicioUsuario = new ServicioUsuario(aplicacionSeeder.getRepositorioUsuario(),this.repositorioPlan);
     }
 
     @Test
-    public void testCrear() {
+    public void testCrearYLeer() {
         servicioUsuario.crear(new Usuario("Josefa", 45, 24237645, "asfasfd"));
-        assertTrue(this.repositorioUsuario.leer(6).isPresent());
-        assertEquals("Josefa", this.repositorioUsuario.leer(6).get().getNombre());
+        assertEquals("Josefa", this.servicioUsuario.leer(6).getNombre());
     }
 
     @Test
     public void testActualizar() {
-        Usuario usuario = this.repositorioUsuario.leer(1).get();
+        Usuario usuario = this.servicioUsuario.leer(1);
         usuario.setContrasena("verde");
         this.servicioUsuario.actualizar(usuario);
-        assertEquals("verde", this.repositorioUsuario.leer(1).get().getContrasena());
+        assertEquals("verde", this.servicioUsuario.leer(1).getContrasena());
     }
 
     @Test
