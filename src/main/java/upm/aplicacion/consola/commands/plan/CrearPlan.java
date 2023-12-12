@@ -8,6 +8,7 @@ import upm.aplicacion.datos.repositorios.RepositorioUsuario;
 import upm.aplicacion.servicios.ServicioPlan;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 
 public class CrearPlan implements Command {
@@ -32,7 +33,8 @@ public class CrearPlan implements Command {
         if (values.length == 5)
             aforo = Integer.valueOf(values[4]);
         Usuario usuario = this.repositorioUsuario.leer(Integer.valueOf(values[0])).get();
-        Plan plan = this.servicioPlan.crear(new Plan(usuario, values[1], LocalDateTime.parse(values[2] + "T:00:00:00"), values[3], aforo));
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+        Plan plan = this.servicioPlan.crear(new Plan(usuario, values[1], LocalDateTime.parse(values[2],formatter), values[3], aforo));
         this.view.show(plan.toString());
     }
 
