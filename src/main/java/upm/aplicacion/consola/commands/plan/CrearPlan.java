@@ -28,11 +28,11 @@ public class CrearPlan implements Command {
         if (values.length < 4 || values.length > 5) {
             throw new RuntimeException("El numero o tipo de parámetros es incorrecto " + this.help());
         }
-        String aforo = null;
+        Integer aforo = null;
         if (values.length == 5)
-            aforo = values[4];
+            aforo = Integer.valueOf(values[4]);
         Usuario usuario = this.repositorioUsuario.leer(Integer.valueOf(values[0])).get();
-        Plan plan = this.servicioPlan.crear(new Plan(usuario, values[1], LocalDateTime.parse(values[2] + "T:00:00:00"), values[3], Integer.valueOf(aforo)));
+        Plan plan = this.servicioPlan.crear(new Plan(usuario, values[1], LocalDateTime.parse(values[2] + "T:00:00:00"), values[3], aforo));
         this.view.show(plan.toString());
     }
 

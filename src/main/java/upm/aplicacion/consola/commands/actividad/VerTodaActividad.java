@@ -20,7 +20,7 @@ public class VerTodaActividad implements Command {
 
     @Override
     public void execute(String[] values) {
-        if (values.length != 0) {
+        if (values.length != 2) {
             throw new RuntimeException("El numero o tipo de parámetros es incorrecto " + this.help());
         }
         List<Actividad> actividades = this.servicioActividad.verTodo();
