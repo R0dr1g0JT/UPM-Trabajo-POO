@@ -48,7 +48,7 @@ public class DependencyInjector {
 
         CommandLineInterface commandLineInterface = new CommandLineInterface(this.repositorioUsuario, this.view);
         commandLineInterface.add(new CrearUsuario(this.servicioUsuario, this.view));
-        commandLineInterface.add(new ActualizarUsuario(this.servicioUsuario, this.repositorioUsuario, this.view));
+        commandLineInterface.add(new ActualizarUsuario(this.servicioUsuario, this.view));
         commandLineInterface.add(new BuscarUsuariosEnPlanesMayoresADuracionYNumActividades(this.servicioUsuario, this.view));
 
         commandLineInterface.add(new CrearActividad(this.servicioActividad, this.view));
@@ -56,10 +56,10 @@ public class DependencyInjector {
         commandLineInterface.add(new CalcularCosteMedioTodasActividades(this.servicioActividad, this.view));
         commandLineInterface.add(new BuscarActividadesMayoresQueAforoYCoste(this.servicioActividad, this.view));
 
-        commandLineInterface.add(new CrearPlan(this.servicioPlan, this.repositorioUsuario, this.view));
+        commandLineInterface.add(new CrearPlan(this.servicioPlan, this.view));
         commandLineInterface.add(new UnirsePlan(this.servicioPlan, this.view));
         commandLineInterface.add(new AbandonarPlan(this.servicioPlan, this.view));
-        commandLineInterface.add(new ActualizarPlan(this.servicioPlan, this.repositorioUsuario, this.view));
+        commandLineInterface.add(new ActualizarPlan(this.servicioPlan, this.view));
         commandLineInterface.add(new AnadirActividad(this.servicioPlan, this.view));
         commandLineInterface.add(new BorrarPorIdPlan(this.servicioPlan, this.view));
         commandLineInterface.add(new ConsultarCostePlan(this.servicioPlan, this.view));

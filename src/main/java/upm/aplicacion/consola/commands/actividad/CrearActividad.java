@@ -2,10 +2,7 @@ package upm.aplicacion.consola.commands.actividad;
 
 import upm.aplicacion.consola.Command;
 import upm.aplicacion.consola.View;
-import upm.aplicacion.datos.modelos.Actividad;
-import upm.aplicacion.datos.modelos.Cine;
-import upm.aplicacion.datos.modelos.Generica;
-import upm.aplicacion.datos.modelos.Teatro;
+import upm.aplicacion.datos.modelos.*;
 import upm.aplicacion.servicios.ServicioActividad;
 
 
@@ -25,26 +22,26 @@ public class CrearActividad implements Command {
     }
 
     @Override
-    public void execute(String[] values) {
-        if (values.length < 6 || values.length > 7) {
+    public void execute(Usuario usuarioLogueado, String[] values) {
+        if (values.length < 5 || values.length > 6) {
             throw new RuntimeException("El numero o tipo de parámetros es incorrecto " + this.help());
         }
         Actividad actividad;
         Integer aforo = null;
-        if (values.length == 7) {
-            aforo = Integer.valueOf(values[6]);
+        if (values.length == 6) {
+            aforo = Integer.valueOf(values[5]);
         }
-        switch (values[1]) {
+        switch (values[0]) {
             case TIPO_UNO:
-                actividad = this.servicioActividad.crear(new Teatro(values[2], values[3], Integer.valueOf(values[4]), Float.valueOf(values[5]), aforo));
+                actividad = this.servicioActividad.crear(new Teatro(values[1], values[2], Integer.valueOf(values[3]), Float.valueOf(values[4]), aforo));
                 this.view.show(actividad.toString());
                 break;
             case TIPO_DOS:
-                actividad = this.servicioActividad.crear(new Cine(values[2], values[3], Integer.valueOf(values[4]), Float.valueOf(values[5]), aforo));
+                actividad = this.servicioActividad.crear(new Cine(values[1], values[2], Integer.valueOf(values[3]), Float.valueOf(values[4]), aforo));
                 this.view.show(actividad.toString());
                 break;
             case TIPO_TRES:
-                actividad = this.servicioActividad.crear(new Generica(values[2], values[3], Integer.valueOf(values[4]), Float.valueOf(values[5]), aforo));
+                actividad = this.servicioActividad.crear(new Generica(values[1], values[2], Integer.valueOf(values[3]), Float.valueOf(values[4]), aforo));
                 this.view.show(actividad.toString());
                 break;
             default:

@@ -3,6 +3,7 @@ package upm.aplicacion.consola.commands.plan;
 import upm.aplicacion.consola.Command;
 import upm.aplicacion.consola.View;
 import upm.aplicacion.datos.modelos.Plan;
+import upm.aplicacion.datos.modelos.Usuario;
 import upm.aplicacion.servicios.ServicioPlan;
 
 import java.util.List;
@@ -19,8 +20,8 @@ public class VerPlanesDisponibles implements Command {
     }
 
     @Override
-    public void execute(String[] values) {
-        if (values.length != 2) {
+    public void execute(Usuario usuarioLogueado, String[] values) {
+        if (values.length != 1) {
             throw new RuntimeException("El numero o tipo de parámetros es incorrecto " + this.help());
         }
         List<Plan> planes = this.servicioPlan.verPlanesDisponibles();

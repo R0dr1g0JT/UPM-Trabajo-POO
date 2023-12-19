@@ -17,11 +17,11 @@ public class CrearUsuario implements Command {
     }
 
     @Override
-    public void execute(String[] values) {
-        if (values.length < 4 || values.length > 5) {
+    public void execute(Usuario usuarioLogueado, String[] values) {
+        if (values.length !=4 ) {
             throw new RuntimeException("El numero o tipo de parámetros es incorrecto " + this.help());
         }
-        if (values.length == 5) {
+        if (usuarioLogueado != null) {
             throw new RuntimeException("No puedes crear un usuario una vez iniciada la sesión");
         }
         Usuario usuario = this.servicioUsuario.crear(new Usuario(values[0], Integer.valueOf(values[1]), Integer.valueOf(values[2]), values[3]));

@@ -11,22 +11,19 @@ public class ActualizarUsuario implements Command {
     private static final String NAME = "actualizar-usuario";
     private static final String HELP = ":<edad>;<contraseña> Se actualiza la edad y contraseña del usuario";
     private final ServicioUsuario servicioUsuario;
-    private final RepositorioUsuario repositorioUsuario;
     private final View view;
 
-    public ActualizarUsuario(ServicioUsuario servicioUsuario, RepositorioUsuario repositorioUsuario, View view) {
+    public ActualizarUsuario(ServicioUsuario servicioUsuario, View view) {
         this.servicioUsuario = servicioUsuario;
-        this.repositorioUsuario = repositorioUsuario;
         this.view = view;
     }
 
     @Override
-    public void execute(String[] values) {
-        if (values.length != 3) {
+    public void execute(Usuario usuarioLogueado, String[] values) {
+        if (values.length != 2) {
             throw new RuntimeException("El numero o tipo de parámetros es incorrecto " + this.help());
         }
-        Usuario login = this.repositorioUsuario.leer(Integer.valueOf(values[0])).get();
-        Usuario usuario = this.servicioUsuario.actualizar(new Usuario(login.getNombre(), Integer.valueOf(values[1]), login.getMovil(), values[2]));
+        Usuario usuario = this.servicioUsuario.actualizar(new Usuario(usuarioLogueado.getNombre(), Integer.valueOf(values[0]), usuarioLogueado.getMovil(), values[1]));
         this.view.show(usuario.toString());
     }
 

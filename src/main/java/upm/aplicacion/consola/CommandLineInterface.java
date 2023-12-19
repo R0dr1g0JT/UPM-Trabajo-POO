@@ -19,18 +19,19 @@ public class CommandLineInterface {
     private static final String LOGIN = "login";
     private static final String LOGIN_HELP = ":<nombre>;<contraseña> Te permite iniciar sesion en la aplicacion";
     private static final String LOGOUT = "logout";
+    private static final String LOGOUT_HELP = ": Te permite abandonar sesion";
 
 
     private final Map<String, Command> commands;
     private final View view;
     private final RepositorioUsuario repositorioUsuario;
-    private Usuario usuario;
+    private Usuario usuarioLogueado;
 
     public CommandLineInterface(RepositorioUsuario repositorioUsuario, View view) {
         this.commands = new HashMap<>();
         this.view = view;
         this.repositorioUsuario = repositorioUsuario;
-        this.usuario = null;
+        this.usuarioLogueado = null;
     }
 
     public void add(Command command) {
@@ -41,7 +42,7 @@ public class CommandLineInterface {
         Scanner scanner = new Scanner(System.in).useDelimiter(DELIMITER_COLON_OR_RETURN);
         boolean exit;
         do {
-            if (this.usuario == null)
+            if (this.usuarioLogueado == null)
                 exit = runCommandNotLogin(scanner);
             else
                 exit = runCommandLogin(scanner);
@@ -67,7 +68,7 @@ public class CommandLineInterface {
                 if (login.isEmpty() || !login.get().getContrasena().equals(values[1])) {
                     throw new RuntimeException("Uno de los datos es incorrecto");
                 }
-                this.usuario = login.get();
+                this.usuarioLogueado = login.get();
                 break;
             case EXIT_NAME:
                 exit = true;
@@ -85,7 +86,7 @@ public class CommandLineInterface {
     }
 
     private boolean runCommandLogin(Scanner scanner) {
-        this.view.showCommandLogin(this.usuario.getNombre());
+        this.view.showCommandLogin(this.usuarioLogueado.getNombre());
         String commandName = scanner.next();
         boolean exit = false;
         if (HELP_NAME.equals(commandName)) {
@@ -93,18 +94,11 @@ public class CommandLineInterface {
         } else if (EXIT_NAME.equals(commandName)) {
             exit = true;
         } else if (LOGOUT.equals(commandName)) {
-            this.usuario = null;
+            this.usuarioLogueado = null;
         } else {
             if (this.commands.containsKey(commandName)) {
                 String[] values = scanner.next().split(";");
-                String[] scanLogin = new String[values.length + 1];
-                scanLogin[0] = String.valueOf(this.usuario.getId());
-
-                for (int i = 0; i < values.length; i++)
-                    scanLogin[i + 1] = values[i];
-
-                this.commands.get(commandName).execute(scanLogin);
-
+                this.commands.get(commandName).execute(this.usuarioLogueado, values);
             } else {
                 throw new RuntimeException("Comando '" + commandName + "' no existe.");
             }
@@ -116,6 +110,7 @@ public class CommandLineInterface {
         this.view.show(EXIT_NAME + EXIT_HELP);
         this.view.show(HELP_NAME + HELP_HELP);
         this.view.show(LOGIN + LOGIN_HELP);
+        this.view.show(LOGOUT + LOGOUT_HELP);
         for (Command command : this.commands.values()) {
             this.view.show(command.help());
         }
