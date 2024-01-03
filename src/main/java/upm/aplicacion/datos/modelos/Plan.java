@@ -56,13 +56,19 @@ public class Plan {
     }
 
     public void unirseParticipante(Usuario usuario) {
-        if (this.participantes.size() == this.aforo) {
-            throw new RuntimeException("No te puedes unir, el aforo de participantes está completo" + usuario);
+        if(this.aforo == null){
+            this.participantes.add(usuario);
         }
-        if (this.participantes.contains(usuario)) {
-            throw new RuntimeException("El usuario ya se había unido anteriormente" + usuario);
+        else{
+            if (this.participantes.size() == this.aforo) {
+                throw new RuntimeException("No te puedes unir, el aforo de participantes está completo" + usuario);
+            }
+            if (this.participantes.contains(usuario)) {
+                throw new RuntimeException("El usuario ya se había unido anteriormente" + usuario);
+            }
+            this.participantes.add(usuario);
         }
-        this.participantes.add(usuario);
+
     }
 
     public void abandonarParticipante(Usuario usuario) {

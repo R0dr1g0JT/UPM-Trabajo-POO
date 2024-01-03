@@ -7,7 +7,7 @@ import upm.aplicacion.servicios.ServicioPlan;
 
 public class ConsultarTiempoTotalPlan implements Command {
     private static final String NAME = "consultar-tiempo-total-plan";
-    private static final String HELP = ":<id-plan> Devuelve el tiempo total de un plan en minutos";
+    private static final String HELP = ":<id-plan> Devuelve el tiempo total de un plan disponible en minutos";
     private final ServicioPlan servicioPlan;
     private final View view;
 
@@ -21,7 +21,7 @@ public class ConsultarTiempoTotalPlan implements Command {
         if (values.length != 1) {
             throw new RuntimeException("El numero o tipo de parámetros es incorrecto " + this.help());
         }
-        int minutos = this.servicioPlan.consultarTiempoTotalEnMinutos(usuarioLogueado.getId());
+        int minutos = this.servicioPlan.consultarTiempoTotalEnMinutos(Integer.valueOf(values[0]));
         this.view.show(String.valueOf(minutos) + " minutos");
     }
 
