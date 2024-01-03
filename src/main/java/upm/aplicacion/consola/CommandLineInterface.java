@@ -57,7 +57,7 @@ public class CommandLineInterface {
         boolean exit = false;
         switch (commandName) {
             case CREAR_USUARIO:
-                this.commands.get(CREAR_USUARIO).execute(scanner.next().split(";"));
+                this.commands.get(CREAR_USUARIO).execute(this.usuarioLogueado,scanner.next().split(";"));
                 break;
             case LOGIN:
                 values = scanner.next().split(";");
@@ -109,7 +109,6 @@ public class CommandLineInterface {
     private void help() {
         this.view.show(EXIT_NAME + EXIT_HELP);
         this.view.show(HELP_NAME + HELP_HELP);
-        this.view.show(LOGIN + LOGIN_HELP);
         this.view.show(LOGOUT + LOGOUT_HELP);
         for (Command command : this.commands.values()) {
             this.view.show(command.help());
