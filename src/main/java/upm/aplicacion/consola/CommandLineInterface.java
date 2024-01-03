@@ -15,11 +15,11 @@ public class CommandLineInterface {
     private static final String HELP_NAME = "help";
     private static final String HELP_HELP = ": muestra la ayuda.";
     private static final String CREAR_USUARIO = "crear-usuario";
-    private static final String CREAR_USUARIO_HELP = ":<nombre>;<edad>;<movil>;<contraseña> Se crea un usuario";
+    private static final String CREAR_USUARIO_HELP = ":<nombre>;<edad>;<móvil>;<contraseña> Se crea un usuario";
     private static final String LOGIN = "login";
-    private static final String LOGIN_HELP = ":<nombre>;<contraseña> Te permite iniciar sesion en la aplicacion";
+    private static final String LOGIN_HELP = ":<nombre>;<contraseña> Te permite iniciar sesión en la aplicación";
     private static final String LOGOUT = "logout";
-    private static final String LOGOUT_HELP = ": Te permite abandonar sesion";
+    private static final String LOGOUT_HELP = ": Te permite abandonar la sesión";
 
 
     private final Map<String, Command> commands;
