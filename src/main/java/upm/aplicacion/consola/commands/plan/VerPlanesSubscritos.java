@@ -24,7 +24,7 @@ public class VerPlanesSubscritos implements Command {
         if (values.length != 1) {
             throw new RuntimeException("El numero o tipo de parámetros es incorrecto " + this.help());
         }
-        List<Plan> planes = this.servicioPlan.verPlanesSubscritos(Integer.valueOf(values[0]));
+        List<Plan> planes = this.servicioPlan.verPlanesSubscritos(usuarioLogueado.getId());
         this.view.show(planes.toString());
     }
 
