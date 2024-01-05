@@ -12,7 +12,7 @@ import java.time.format.DateTimeFormatter;
 
 public class CrearPlan implements Command {
     private static final String NAME = "crear-plan";
-    private static final String HELP = ":<nombre>;<yyyy-mm-dd>;<hh-mm-ss>;<lugar>;<aforo> Se crea un plan, es opcional poner el aforo";
+    private static final String HELP = ":<nombre>;<dd/MM/yyyy-HH.mm>;<lugar>;<aforo> Se crea un plan, es opcional poner el aforo";
     private final ServicioPlan servicioPlan;
     private final View view;
 
@@ -23,15 +23,18 @@ public class CrearPlan implements Command {
 
     @Override
     public void execute(Usuario usuarioLogueado, String[] values) {
-        if (values.length < 4 || values.length > 5) {
+        if (values.length < 3 || values.length > 4) {
             throw new RuntimeException("El numero o tipo de parámetros es incorrecto " + this.help());
         }
-        Integer aforo = null;
-        if (values.length == 5)
-            aforo = Integer.valueOf(values[4]);
 
-        LocalDateTime fecha = LocalDateTime.parse(values[1]+ "T" + values[2].replace("-",":"));
-        Plan plan = this.servicioPlan.crear(new Plan(usuarioLogueado, values[0], fecha, values[3], aforo));
+        Integer aforo = null;
+        if (values.length == 4)
+            aforo = Integer.valueOf(values[3]);
+
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy-HH.mm.ss");
+        LocalDateTime fechaHora = LocalDateTime.parse(values[1] + ".00", formatter);
+
+        Plan plan = this.servicioPlan.crear(new Plan(usuarioLogueado, values[0], fechaHora, values[2], aforo));
         this.view.show(plan.toString());
     }
 
