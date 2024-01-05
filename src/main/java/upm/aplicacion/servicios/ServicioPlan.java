@@ -116,6 +116,9 @@ public class ServicioPlan {
         Plan plan = this.comprobarPlanEnPlanesDisponibles(idPlan);
         Usuario usuario = this.repositorioUsuario.leer(idUsuario).orElseThrow(()
                 -> new RuntimeException("El usuario con ese id no existe :" + idUsuario));
+        if(plan.getParticipantes().contains(usuario)){
+            throw new RuntimeException("No te puedes unir 2 veces al mismo plan");
+        }
         this.comprobarSolapamiento(plan, usuario);
         plan.unirseParticipante(usuario);
         this.repositorioPlan.actualizar(plan);
