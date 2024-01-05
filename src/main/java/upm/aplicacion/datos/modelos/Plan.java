@@ -139,16 +139,32 @@ public class Plan {
         this.id = id;
     }
 
+    private List<String> getNombreDeActividades(){
+        List<String> nombresActividades = new ArrayList<>();
+        for(Actividad actividad : this.actividades){
+            nombresActividades.add(actividad.getNombre());
+        }
+        return nombresActividades;
+    }
+
+    private List<String> getNombreDeParticipantes(){
+        List<String> nombresParticipantes = new ArrayList<>();
+        for(Usuario participante : this.participantes){
+            nombresParticipantes.add(participante.getNombre());
+        }
+        return nombresParticipantes;
+    }
+
     public String toString() {
         return "Plan{" +
-                "actividades=" + actividades +
-                ", participantes=" + participantes +
-                ", dueno=" + dueno.toStringSinContrasena() +
+                "dueno=" + dueno.getNombre() +
                 ", nombre='" + nombre + '\'' +
                 ", fechaHora=" + fechaHora +
                 ", lugar='" + lugar + '\'' +
                 ", aforo=" + aforo +
                 ", id=" + id +
+                ", actividades=" + this.getNombreDeActividades() +
+                ", participantes=" + this.getNombreDeParticipantes() +
                 '}';
     }
 }
