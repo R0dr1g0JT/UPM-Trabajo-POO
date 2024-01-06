@@ -4,6 +4,8 @@ import upm.aplicacion.datos.modelos.Plan;
 import upm.aplicacion.datos.modelos.Usuario;
 import upm.aplicacion.datos.repositorios.RepositorioPlan;
 import upm.aplicacion.datos.repositorios.RepositorioUsuario;
+import upm.aplicacion.servicios.excepciones.DuplicateException;
+import upm.aplicacion.servicios.excepciones.NotFoundException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,14 +22,14 @@ public class ServicioUsuario {
 
     public Usuario crear(Usuario usuario) {
         if (this.repositorioUsuario.buscarPorMovil(usuario.getMovil()).isPresent() || this.repositorioUsuario.buscarPorNombre(usuario.getNombre()).isPresent()) {
-            throw new RuntimeException("El nombre o móvil ya existen, son únicos :" + usuario.getNombre() + " " + usuario.getMovil());
+            throw new DuplicateException("El nombre o móvil ya existen, son únicos");
         }
         return this.repositorioUsuario.crear(usuario);
     }
 
     public Usuario actualizar(Usuario usuarioActualizado) {
         Usuario usuario = this.repositorioUsuario.buscarPorNombre(usuarioActualizado.getNombre()).orElseThrow(()
-                -> new IllegalArgumentException("El usuario con ese id no existe, por tanto no se puede actualizar :" + usuarioActualizado.getId()));
+                -> new NotFoundException("El usuario con ese id no existe, por tanto no se puede actualizar"));
         usuarioActualizado.setId(usuario.getId());
         return this.repositorioUsuario.actualizar(usuarioActualizado);
     }
@@ -44,10 +46,8 @@ public class ServicioUsuario {
     }
 
     public Usuario buscarPorNombre (String nombre){
-        Optional<Usuario> usuario = this.repositorioUsuario.buscarPorNombre(nombre);
-        if(usuario.isEmpty()){
-            throw new IllegalArgumentException("El usuario con ese nombre no existe");
-        }
-        return usuario.get();
+        return this.repositorioUsuario.buscarPorNombre(nombre).orElseThrow(()
+                -> new NotFoundException("El usuario con ese nombre no existe"));
+
     }
 }

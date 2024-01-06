@@ -6,6 +6,8 @@ import upm.aplicacion.datos.modelos.Usuario;
 import upm.aplicacion.datos.repositorios.RepositorioActividad;
 import upm.aplicacion.datos.repositorios.RepositorioPlan;
 import upm.aplicacion.datos.repositorios.RepositorioUsuario;
+import upm.aplicacion.servicios.excepciones.NotFoundException;
+import upm.aplicacion.servicios.excepciones.PermissionException;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -23,9 +25,9 @@ public class ServicioPlan {
     }
 
     private Plan comprobarPlanEnPlanesDisponibles(Integer id) {
-        Plan plan = this.repositorioPlan.leer(id).orElseThrow(() -> new IllegalArgumentException("El plan con ese id no existe :" + id));
+        Plan plan = this.repositorioPlan.leer(id).orElseThrow(() -> new NotFoundException("El plan con ese id no existe :"));
         if (!this.verPlanesDisponibles().contains(plan)) {
-            throw new RuntimeException("El plan no está disponible :" + plan);
+            throw new NotFoundException("El plan no está disponible");
         }
         return plan;
     }
@@ -52,20 +54,20 @@ public class ServicioPlan {
     public void borrarPorId(Integer idPlan, Integer idUsuario) {
         Plan plan = this.comprobarPlanEnPlanesDisponibles(idPlan);
         Usuario usuario = this.repositorioUsuario.leer(idUsuario).orElseThrow(()
-                -> new IllegalArgumentException("El usuario con ese id no existe :" + idUsuario));
+                -> new NotFoundException("El usuario con ese id no existe"));
         if (!this.repositorioPlan.verTodo().contains(plan)) {
-            throw new RuntimeException("El plan no existe :" + plan);
+            throw new NotFoundException("El plan no existe");
         }
         if (!plan.getDueno().equals(usuario)) {
-            throw new RuntimeException("El usuario no es el dueño, no se puede borrar :" + usuario);
+            throw new PermissionException("El usuario no es el dueño, no se puede borrar");
         }
         this.repositorioPlan.borrarPorId(plan.getId());
     }
 
     public Plan actualizar(Integer idPlan, Plan planActualizado, Integer idUsuario) {
-        Plan plan = this.repositorioPlan.leer(idPlan).orElseThrow(() -> new IllegalArgumentException("El plan con ese id no existe :" + idPlan));
+        Plan plan = this.repositorioPlan.leer(idPlan).orElseThrow(() -> new NotFoundException("El plan con ese id no existe"));
         if (!idUsuario.equals(plan.getDueno().getId())) {
-            throw new RuntimeException("No se puede actualizar el plan si no eres el propietario");
+            throw new PermissionException("No se puede actualizar el plan si no eres el propietario");
         }
         planActualizado.setId(plan.getId());
         planActualizado.setActividades(plan.getActividades());
@@ -76,37 +78,37 @@ public class ServicioPlan {
     }
 
     public List<Plan> verPlanesDisponibles() {
-        List<Plan> planesDisponibles = new ArrayList<>();
-        List<Plan> copiaRepositorioPlan = this.repositorioPlan.verPlanesDisponibles();
+        List<Plan> planesDisponiblesOrdenados = new ArrayList<>();
+        List<Plan> planesDisponibles = this.repositorioPlan.verPlanesDisponibles();
 
-        while (!copiaRepositorioPlan.isEmpty()) {
+        while (!planesDisponibles.isEmpty()) {
             Plan mejor = null;
-            for (Plan plan : copiaRepositorioPlan) {
+            for (Plan plan : planesDisponibles) {
                 if (mejor == null || mejor.getFechaHora().isAfter(plan.getFechaHora()))
                     mejor = plan;
             }
-            copiaRepositorioPlan.remove(mejor);
-            planesDisponibles.add(mejor);
+            planesDisponibles.remove(mejor);
+            planesDisponiblesOrdenados.add(mejor);
         }
-        return planesDisponibles;
+        return planesDisponiblesOrdenados;
     }
 
     public List<Plan> verPlanesSubscritos(Integer idUsuario) {
         Usuario usuario = this.repositorioUsuario.leer(idUsuario).orElseThrow(()
-                -> new RuntimeException("El usuario con ese id no existe :" + idUsuario));
+                -> new NotFoundException("El usuario con ese id no existe"));
         return this.repositorioPlan.verPlanesSubscritos(usuario.getId());
     }
 
     public Plan anadirActividad(Integer idPlan, Integer idActividad, Integer idUsuario) {
         Plan plan = this.repositorioPlan.leer(idPlan).orElseThrow(()
-                -> new RuntimeException("El plan con ese id no existe :" + idPlan));
+                -> new NotFoundException("El plan con ese id no existe"));
         Usuario usuario = this.repositorioUsuario.leer(idUsuario).orElseThrow(()
-                -> new RuntimeException("El usuario con ese id no existe :" + idUsuario));
+                -> new NotFoundException("El usuario con ese id no existe"));
         Actividad actividad = this.repositorioActividad.leer(idActividad).orElseThrow(()
-                -> new RuntimeException("La actividad con ese id no existe :" + idUsuario));
+                -> new NotFoundException("La actividad con ese id no existe"));
 
         if (!usuario.equals(plan.getDueno())) {
-            throw new RuntimeException("El usuario no puede añadir actividades si no es el dueño :" + usuario);
+            throw new PermissionException("El usuario no puede añadir actividades si no es el dueño :" + usuario);
         }
         plan.anadirActividad(actividad);
         return plan;
@@ -115,7 +117,7 @@ public class ServicioPlan {
     public Plan unirsePlan(Integer idPlan, Integer idUsuario) {
         Plan plan = this.comprobarPlanEnPlanesDisponibles(idPlan);
         Usuario usuario = this.repositorioUsuario.leer(idUsuario).orElseThrow(()
-                -> new RuntimeException("El usuario con ese id no existe :" + idUsuario));
+                -> new NotFoundException("El usuario con ese id no existe"));
         if(plan.getParticipantes().contains(usuario)){
             throw new RuntimeException("No te puedes unir 2 veces al mismo plan");
         }
@@ -128,7 +130,7 @@ public class ServicioPlan {
     public Plan abandonarPlan(Integer idPlan, Integer idUsuario) {
         Plan plan = this.comprobarPlanEnPlanesDisponibles(idPlan);
         Usuario usuario = this.repositorioUsuario.leer(idUsuario).orElseThrow(()
-                -> new RuntimeException("El usuario con ese id no existe :" + idUsuario));
+                -> new NotFoundException("El usuario con ese id no existe"));
         plan.abandonarParticipante(usuario);
         this.repositorioPlan.actualizar(plan);
         return plan;
@@ -136,11 +138,11 @@ public class ServicioPlan {
 
     public float consultarCoste(Integer idPlan, Integer idUsuario) {
         Plan plan = this.repositorioPlan.leer(idPlan).orElseThrow(()
-                -> new RuntimeException("El plan con ese id no existe :" + idPlan));
+                -> new NotFoundException("El plan con ese id no existe"));
         Usuario usuario = this.repositorioUsuario.leer(idUsuario).orElseThrow(()
-                -> new RuntimeException("El usuario con ese id no existe :" + idUsuario));
+                -> new NotFoundException("El usuario con ese id no existe"));
         if (this.verPlanesSubscritos(idUsuario).isEmpty()) {
-            throw new RuntimeException("Solo puedes ver el coste a un plan subscrito :" + plan);
+            throw new RuntimeException("Solo puedes ver el coste a un plan subscrito");
         }
         return plan.calcularCosteTotal(usuario.getEdad());
     }
