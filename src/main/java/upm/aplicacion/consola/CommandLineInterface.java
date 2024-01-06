@@ -2,6 +2,7 @@ package upm.aplicacion.consola;
 
 import upm.aplicacion.datos.modelos.Usuario;
 import upm.aplicacion.datos.repositorios.RepositorioUsuario;
+import upm.aplicacion.servicios.ServicioUsuario;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -24,13 +25,13 @@ public class CommandLineInterface {
 
     private final Map<String, Command> commands;
     private final View view;
-    private final RepositorioUsuario repositorioUsuario;
+    private final ServicioUsuario servicioUsuario;
     private Usuario usuarioLogueado;
 
-    public CommandLineInterface(RepositorioUsuario repositorioUsuario, View view) {
+    public CommandLineInterface(ServicioUsuario servicioUsuario, View view) {
         this.commands = new HashMap<>();
         this.view = view;
-        this.repositorioUsuario = repositorioUsuario;
+        this.servicioUsuario = servicioUsuario;
         this.usuarioLogueado = null;
     }
 
@@ -64,11 +65,11 @@ public class CommandLineInterface {
                 if (values.length != 2) {
                     throw new RuntimeException("El numero o tipo parámetros es incorrecto");
                 }
-                Optional<Usuario> login = this.repositorioUsuario.buscarPorNombre(values[0]);
-                if (login.isEmpty() || !login.get().getContrasena().equals(values[1])) {
+                Usuario login = this.servicioUsuario.buscarPorNombre(values[0]);
+                if (!login.getContrasena().equals(values[1])) {
                     throw new RuntimeException("Uno de los datos es incorrecto");
                 }
-                this.usuarioLogueado = login.get();
+                this.usuarioLogueado = login;
                 break;
             case EXIT_NAME:
                 exit = true;

@@ -7,6 +7,7 @@ import upm.aplicacion.datos.repositorios.RepositorioUsuario;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class ServicioUsuario {
     private final RepositorioUsuario repositorioUsuario;
@@ -40,5 +41,13 @@ public class ServicioUsuario {
                     if (!usuarios.contains(usuario))
                         usuarios.add(usuario);
         return usuarios;
+    }
+
+    public Usuario buscarPorNombre (String nombre){
+        Optional<Usuario> usuario = this.repositorioUsuario.buscarPorNombre(nombre);
+        if(usuario.isEmpty()){
+            throw new IllegalArgumentException("El usuario con ese nombre no existe");
+        }
+        return usuario.get();
     }
 }

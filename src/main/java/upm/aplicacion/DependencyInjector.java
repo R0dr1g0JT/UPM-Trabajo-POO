@@ -46,7 +46,7 @@ public class DependencyInjector {
         this.servicioActividad = new ServicioActividad(this.repositorioActividad);
         this.servicioPlan = new ServicioPlan(this.repositorioPlan, this.repositorioUsuario, this.repositorioActividad);
 
-        CommandLineInterface commandLineInterface = new CommandLineInterface(this.repositorioUsuario, this.view);
+        CommandLineInterface commandLineInterface = new CommandLineInterface(this.servicioUsuario, this.view);
         commandLineInterface.add(new CrearUsuario(this.servicioUsuario, this.view));
         commandLineInterface.add(new ActualizarUsuario(this.servicioUsuario, this.view));
         commandLineInterface.add(new BuscarUsuariosEnPlanesMayoresADuracionYNumActividades(this.servicioUsuario, this.view));
