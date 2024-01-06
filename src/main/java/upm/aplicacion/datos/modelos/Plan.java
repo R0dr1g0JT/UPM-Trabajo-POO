@@ -29,7 +29,7 @@ public class Plan {
 
     private Integer comprobarAforoValido(Integer aforo) {
         if (aforo != null && aforo < AFORO_MIN) {
-            throw new RuntimeException("El aforo es no puede ser negativo" + aforo);
+            throw new InvalidAttributeException("El aforo no puede ser negativo");
         }
         return aforo;
     }
@@ -37,16 +37,16 @@ public class Plan {
     public void anadirActividad(Actividad actividad) {
         if (this.aforo == null) {
             if (this.actividades.contains(actividad)) {
-                throw new RuntimeException("La actividad ya se había añadido anteriormente" + actividad);
+                throw new RuntimeException("La actividad ya se había añadido anteriormente");
             }
             this.aforo = actividad.getAforo();
             this.actividades.add(actividad);
         } else {
             if (actividad.getAforo() != null && this.participantes.size() > actividad.getAforo()) {
-                throw new RuntimeException("El Nº de participantes actuales es mayor al aforo de la actividad" + actividad);
+                throw new RuntimeException("El Nº de participantes actuales es mayor al aforo de la actividad");
             }
             if (this.actividades.contains(actividad)) {
-                throw new RuntimeException("La actividad ya se había añadido anteriormente" + actividad);
+                throw new RuntimeException("La actividad ya se había añadido anteriormente");
             }
             this.actividades.add(actividad);
             if (actividad.getAforo() != null && actividad.getAforo() < this.aforo) {
@@ -61,10 +61,10 @@ public class Plan {
         }
         else{
             if (this.participantes.size() == this.aforo) {
-                throw new RuntimeException("No te puedes unir, el aforo de participantes está completo" + usuario);
+                throw new RuntimeException("No te puedes unir, el aforo de participantes está completo");
             }
             if (this.participantes.contains(usuario)) {
-                throw new RuntimeException("El usuario ya se había unido anteriormente" + usuario);
+                throw new RuntimeException("El usuario ya se había unido anteriormente");
             }
             this.participantes.add(usuario);
         }
@@ -117,7 +117,7 @@ public class Plan {
 
     public void setParticipantes(List<Usuario> participantes) {
         if (participantes.size() > this.aforo) {
-            throw new RuntimeException("El numero de participantes es mas grande que el aforo. " +
+            throw new InvalidAttributeException("El numero de participantes es mas grande que el aforo. " +
                     "Aforo = " + this.aforo + " " + "Participantes = " + participantes.size());
         }
         this.participantes = participantes;
