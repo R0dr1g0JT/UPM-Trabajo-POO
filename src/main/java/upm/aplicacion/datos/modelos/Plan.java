@@ -55,6 +55,10 @@ public class Plan {
         }
     }
 
+    public void eliminarActividad(Actividad actividad){
+        this.actividades.remove(actividad);
+    }
+
     public void unirseParticipante(Usuario usuario) {
         if(this.aforo == null){
             this.participantes.add(usuario);

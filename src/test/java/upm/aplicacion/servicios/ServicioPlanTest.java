@@ -43,10 +43,12 @@ public class ServicioPlanTest {
     }
 
     @Test
-    void testAnadirActividad() {
+    void testAnadirActividadYEliminarActividad() {
         assertEquals(2, this.repositorioPlan.leer(1).get().getActividades().size());
         Plan plan = this.servicioPlan.anadirActividad(1, 3, 1);
         assertEquals(3, plan.getActividades().size());
+        plan = this.servicioPlan.eliminarActividad(1,3,1);
+        assertEquals(2,plan.getActividades().size());
     }
 
     @Test

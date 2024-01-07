@@ -111,6 +111,23 @@ public class ServicioPlan {
             throw new PermissionException("El usuario no puede añadir actividades si no es el dueño :" + usuario);
         }
         plan.anadirActividad(actividad);
+        this.repositorioPlan.actualizar(plan);
+        return plan;
+    }
+
+    public Plan eliminarActividad(Integer idPlan, Integer idActividad, Integer idUsuario){
+        Plan plan = this.repositorioPlan.leer(idPlan).orElseThrow(()
+                -> new NotFoundException("El plan con ese id no existe"));
+        Usuario usuario = this.repositorioUsuario.leer(idUsuario).orElseThrow(()
+                -> new NotFoundException("El usuario con ese id no existe"));
+        Actividad actividad = this.repositorioActividad.leer(idActividad).orElseThrow(()
+                -> new NotFoundException("La actividad con ese id no existe"));
+
+        if (!usuario.equals(plan.getDueno())) {
+            throw new PermissionException("El usuario no puede añadir actividades si no es el dueño :" + usuario);
+        }
+        plan.eliminarActividad(actividad);
+        this.repositorioPlan.actualizar(plan);
         return plan;
     }
 
