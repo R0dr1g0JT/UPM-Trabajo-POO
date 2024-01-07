@@ -4,33 +4,19 @@ public abstract class Actividad {
     private static final int VAlOR_MIN = 0;
     private final String nombre;
     private final String descripcion;
-    private final Integer aforo;
-    private final Integer duracion;
-    private final float coste;
+    private Integer aforo;
+    private Integer duracion;
+    private Float coste;
     private Integer id;
 
 
     public Actividad(String nombre, String descripcion, Integer duracion, Float coste, Integer aforo) {
         this.nombre = nombre;
         this.descripcion = descripcion;
-        this.duracion = this.comprobarNumNegativo(duracion);
-        this.coste = this.comprobarNumNegativo(coste);
-        this.aforo = this.comprobarNumNegativo(aforo);
+        this.setDuracion(duracion);
+        this.setCoste(coste);
+        this.setAforo(aforo);
         this.id = null;
-    }
-
-    private Float comprobarNumNegativo(Float valor) {
-        if (valor != null && valor < VAlOR_MIN) {
-            throw new InvalidAttributeException("El valor decimal introducido no puede ser negativo");
-        }
-        return valor;
-    }
-
-    private Integer comprobarNumNegativo(Integer valor) {
-        if (valor != null && valor < VAlOR_MIN) {
-            throw new InvalidAttributeException("El valor entero introducido no puede ser negativo");
-        }
-        return valor;
     }
 
     protected abstract float calcularPrecioConDescuento(int edad);
@@ -47,12 +33,39 @@ public abstract class Actividad {
         return this.duracion;
     }
 
+    public void setDuracion(Integer duracion) {
+        if(duracion == null){
+            throw new InvalidAttributeException("La duración no puede ser null");
+        }
+        if(duracion < VAlOR_MIN){
+            throw new InvalidAttributeException("La duración no puede ser inferior al valor mínimo = " + VAlOR_MIN);
+        }
+        this.duracion = duracion;
+    }
+
     public Float getCoste() {
         return this.coste;
     }
 
+    public void setCoste(Float coste) {
+        if(coste == null){
+            throw new InvalidAttributeException("El coste no puede ser null");
+        }
+        if(coste < VAlOR_MIN){
+            throw new InvalidAttributeException("El coste no puede ser inferior al valor mínimo = " + VAlOR_MIN);
+        }
+        this.coste = coste;
+    }
+
     public Integer getAforo() {
         return this.aforo;
+    }
+
+    public void setAforo(Integer aforo) {
+        if(aforo != null && aforo < VAlOR_MIN){
+            throw new InvalidAttributeException("El aforo no puede ser inferioir al valor mínimo = " + VAlOR_MIN);
+        }
+        this.aforo = aforo;
     }
 
     public Integer getId() {
