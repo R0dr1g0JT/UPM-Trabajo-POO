@@ -2,6 +2,7 @@ package upm.aplicacion.consola.commands.actividad;
 
 import upm.aplicacion.consola.Command;
 import upm.aplicacion.consola.View;
+import upm.aplicacion.consola.commands.BadCommandException;
 import upm.aplicacion.datos.modelos.Actividad;
 import upm.aplicacion.datos.modelos.Usuario;
 import upm.aplicacion.servicios.ServicioActividad;
@@ -22,7 +23,7 @@ public class BuscarActividadesMayoresQueAforoYCoste implements Command {
     @Override
     public void execute(Usuario usuarioLogueado, String[] values) {
         if (values.length != 2) {
-            throw new RuntimeException("El numero o tipo de parámetros es incorrecto " + this.help());
+            throw new BadCommandException(this.help());
         }
         List<Actividad> actividades = this.servicioActividad.buscarActividadesMayoresQueAforoYCoste(Integer.valueOf(values[0]), Float.valueOf(values[1]));
         this.view.show(actividades.toString());

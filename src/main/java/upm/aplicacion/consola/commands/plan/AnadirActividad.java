@@ -2,6 +2,7 @@ package upm.aplicacion.consola.commands.plan;
 
 import upm.aplicacion.consola.Command;
 import upm.aplicacion.consola.View;
+import upm.aplicacion.consola.commands.BadCommandException;
 import upm.aplicacion.datos.modelos.Usuario;
 import upm.aplicacion.servicios.ServicioPlan;
 
@@ -19,7 +20,7 @@ public class AnadirActividad implements Command {
     @Override
     public void execute(Usuario usuarioLogueado, String[] values) {
         if (values.length != 2) {
-            throw new RuntimeException("El numero o tipo de parámetros es incorrecto " + this.help());
+            throw new BadCommandException(this.help());
         }
         this.servicioPlan.anadirActividad(Integer.valueOf(values[0]), Integer.valueOf(values[1]), usuarioLogueado.getId());
         this.view.show("Se ha añadido la actividad correctamente");

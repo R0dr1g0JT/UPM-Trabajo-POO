@@ -2,6 +2,7 @@ package upm.aplicacion.consola.commands.plan;
 
 import upm.aplicacion.consola.Command;
 import upm.aplicacion.consola.View;
+import upm.aplicacion.consola.commands.BadCommandException;
 import upm.aplicacion.datos.modelos.Usuario;
 import upm.aplicacion.servicios.ServicioPlan;
 
@@ -19,7 +20,7 @@ public class ConsultarCostePlan implements Command {
     @Override
     public void execute(Usuario usuarioLogueado, String[] values) {
         if (values.length != 1) {
-            throw new RuntimeException("El numero o tipo de parámetros es incorrecto " + this.help());
+            throw new BadCommandException(this.help());
         }
         float coste = this.servicioPlan.consultarCoste(Integer.valueOf(values[0]), usuarioLogueado.getId());
         this.view.show(String.valueOf(coste) + "€");

@@ -2,6 +2,7 @@ package upm.aplicacion.consola.commands.actividad;
 
 import upm.aplicacion.consola.Command;
 import upm.aplicacion.consola.View;
+import upm.aplicacion.consola.commands.BadCommandException;
 import upm.aplicacion.datos.modelos.*;
 import upm.aplicacion.servicios.ServicioActividad;
 
@@ -24,7 +25,7 @@ public class CrearActividad implements Command {
     @Override
     public void execute(Usuario usuarioLogueado, String[] values) {
         if (values.length < 5 || values.length > 6) {
-            throw new RuntimeException("El numero o tipo de parámetros es incorrecto " + this.help());
+            throw new BadCommandException(this.help());
         }
         Actividad actividad;
         Integer aforo = null;
@@ -45,7 +46,7 @@ public class CrearActividad implements Command {
                 this.view.show(actividad.toString());
                 break;
             default:
-                throw new RuntimeException("El tipo de actividad es incorrecto");
+                throw new BadCommandException("El tipo de actividad es incorrecto, tiene que ser Teatro,Cine o Generica");
         }
     }
 

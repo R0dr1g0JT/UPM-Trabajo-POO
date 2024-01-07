@@ -1,5 +1,6 @@
 package upm.aplicacion.consola;
 
+import upm.aplicacion.consola.commands.BadCommandException;
 import upm.aplicacion.datos.modelos.Usuario;
 import upm.aplicacion.datos.repositorios.RepositorioUsuario;
 import upm.aplicacion.servicios.ServicioUsuario;
@@ -63,11 +64,11 @@ public class CommandLineInterface {
             case LOGIN:
                 values = scanner.next().split(";");
                 if (values.length != 2) {
-                    throw new RuntimeException("El numero o tipo parámetros es incorrecto");
+                    throw new BadCommandException("El numero o tipo parámetros es incorrecto");
                 }
                 Usuario login = this.servicioUsuario.buscarPorNombre(values[0]);
                 if (!login.getContrasena().equals(values[1])) {
-                    throw new RuntimeException("Uno de los datos es incorrecto");
+                    throw new BadCommandException("Uno de los datos es incorrecto");
                 }
                 this.usuarioLogueado = login;
                 break;
@@ -81,7 +82,7 @@ public class CommandLineInterface {
                 System.out.println(LOGIN + LOGIN_HELP);
                 break;
             default:
-                throw new RuntimeException("El comando escrito no existe");
+                throw new UnsupportedCommandException("El comando escrito no existe");
         }
         return exit;
     }
@@ -101,7 +102,7 @@ public class CommandLineInterface {
                 String[] values = scanner.next().split(";");
                 this.commands.get(commandName).execute(this.usuarioLogueado, values);
             } else {
-                throw new RuntimeException("Comando '" + commandName + "' no existe.");
+                throw new UnsupportedCommandException("Comando '" + commandName + "' no existe.");
             }
         }
         return exit;

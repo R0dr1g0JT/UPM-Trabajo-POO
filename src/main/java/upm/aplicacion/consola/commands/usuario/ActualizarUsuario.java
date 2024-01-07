@@ -2,6 +2,7 @@ package upm.aplicacion.consola.commands.usuario;
 
 import upm.aplicacion.consola.Command;
 import upm.aplicacion.consola.View;
+import upm.aplicacion.consola.commands.BadCommandException;
 import upm.aplicacion.datos.modelos.Usuario;
 import upm.aplicacion.datos.repositorios.RepositorioUsuario;
 import upm.aplicacion.servicios.ServicioUsuario;
@@ -21,7 +22,7 @@ public class ActualizarUsuario implements Command {
     @Override
     public void execute(Usuario usuarioLogueado, String[] values) {
         if (values.length != 2) {
-            throw new RuntimeException("El numero o tipo de parámetros es incorrecto " + this.help());
+            throw new BadCommandException(this.help());
         }
         Usuario usuario = this.servicioUsuario.actualizar(new Usuario(usuarioLogueado.getNombre(), Integer.valueOf(values[0]), usuarioLogueado.getMovil(), values[1]));
         this.view.show(usuario.toString());
