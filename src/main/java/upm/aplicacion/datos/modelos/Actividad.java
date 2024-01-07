@@ -49,7 +49,7 @@ public abstract class Actividad {
 
     public void setCoste(Float coste) {
         if(coste == null){
-            throw new InvalidAttributeException("El coste no puede ser null");
+            throw new InvalidAttributeException("El coste no puede ser null, como mínimo tiene que ser el valor mínimo = " + VAlOR_MIN);
         }
         if(coste < VAlOR_MIN){
             throw new InvalidAttributeException("El coste no puede ser inferior al valor mínimo = " + VAlOR_MIN);
