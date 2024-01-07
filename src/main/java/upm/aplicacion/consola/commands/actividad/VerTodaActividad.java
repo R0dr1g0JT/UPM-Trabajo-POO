@@ -11,7 +11,7 @@ import java.util.List;
 
 public class VerTodaActividad implements Command {
     private static final String NAME = "ver-toda-actividad";
-    private static final String HELP = ": Devuelve todas las actividades de la gestión de planes";
+    private static final String HELP = ": Devuelve todas las actividades de la aplicación";
     private final ServicioActividad servicioActividad;
     private final View view;
 

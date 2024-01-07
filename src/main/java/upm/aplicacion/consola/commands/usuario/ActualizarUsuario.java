@@ -10,7 +10,7 @@ import upm.aplicacion.servicios.ServicioUsuario;
 
 public class ActualizarUsuario implements Command {
     private static final String NAME = "actualizar-usuario";
-    private static final String HELP = ":<edad>;<contraseña> Se actualiza la edad y contraseña del usuario";
+    private static final String HELP = ":<edad>;<contraseña> Se actualiza la edad y contraseña del usuario logueado";
     private final ServicioUsuario servicioUsuario;
     private final View view;
 

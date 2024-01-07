@@ -8,7 +8,7 @@ import upm.aplicacion.servicios.ServicioPlan;
 
 public class ConsultarCostePlan implements Command {
     private static final String NAME = "consultar-coste-plan";
-    private static final String HELP = ":<id-plan> Te permite consultar el coste de un plan subscrito";
+    private static final String HELP = ":<id-plan> Te permite consultar el coste de un plan al que te has unido";
     private final ServicioPlan servicioPlan;
     private final View view;
 

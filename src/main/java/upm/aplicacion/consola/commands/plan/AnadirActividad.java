@@ -7,8 +7,8 @@ import upm.aplicacion.datos.modelos.Usuario;
 import upm.aplicacion.servicios.ServicioPlan;
 
 public class AnadirActividad implements Command {
-    private static final String NAME = "eliminar-actividad";
-    private static final String HELP = ":<id-plan>;<id-actividad> Añade una actividad de un plan donde eres el propietario";
+    private static final String NAME = "anadir-actividad";
+    private static final String HELP = ":<id-plan>;<id-actividad> Añade una actividad a un plan donde eres el propietario";
     private final ServicioPlan servicioPlan;
     private final View view;
 

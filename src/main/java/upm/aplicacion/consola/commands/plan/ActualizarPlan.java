@@ -13,7 +13,7 @@ import java.time.format.DateTimeFormatter;
 public class ActualizarPlan implements Command {
     private static final String NAME = "actualizar-plan";
     private static final String HELP = ":<id-plan>;<nombre>;<dd/MM/yyyy-HH.mm6>;<lugar>;<aforo> " +
-            "Te permite actualizar un plan, es opcional poner el aforo, pero las actividades y participantes seguirán siendo los mismos";
+            "Te permite actualizar un plan, es opcional poner el aforo, pero las actividades y los participantes seguirán siendo los mismos";
     private final ServicioPlan servicioPlan;
     private final View view;
 

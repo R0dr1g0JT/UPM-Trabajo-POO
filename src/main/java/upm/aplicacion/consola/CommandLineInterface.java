@@ -13,14 +13,14 @@ import java.util.Scanner;
 public class CommandLineInterface {
     public static final String DELIMITER_COLON_OR_RETURN = "[:,\\r\\n]";
     private static final String EXIT_NAME = "exit";
-    private static final String EXIT_HELP = ": termina la ejecución.";
+    private static final String EXIT_HELP = ": Termina la ejecución.";
     private static final String HELP_NAME = "help";
-    private static final String HELP_HELP = ": muestra la ayuda.";
+    private static final String HELP_HELP = ": Muestra la ayuda.";
     private static final String CREAR_USUARIO = "crear-usuario";
     private static final String CREAR_USUARIO_HELP = ":<nombre>;<edad>;<móvil>;<contraseña> Se crea un usuario";
-    private static final String LOGIN = "login";
+    private static final String LOGIN_NAME = "login";
     private static final String LOGIN_HELP = ":<nombre>;<contraseña> Te permite iniciar sesión en la aplicación";
-    private static final String LOGOUT = "logout";
+    private static final String LOGOUT_NAME = "logout";
     private static final String LOGOUT_HELP = ": Te permite abandonar la sesión";
 
 
@@ -61,7 +61,7 @@ public class CommandLineInterface {
             case CREAR_USUARIO:
                 this.commands.get(CREAR_USUARIO).execute(this.usuarioLogueado,scanner.next().split(";"));
                 break;
-            case LOGIN:
+            case LOGIN_NAME:
                 values = scanner.next().split(";");
                 if (values.length != 2) {
                     throw new BadCommandException("El numero o tipo parámetros es incorrecto");
@@ -71,6 +71,8 @@ public class CommandLineInterface {
                     throw new BadCommandException("Uno de los datos es incorrecto");
                 }
                 this.usuarioLogueado = login;
+                this.view.show("Para ejecutar los comandos '" + EXIT_NAME + "', '" + HELP_NAME + "' y '" + LOGOUT_NAME +
+                        "' no es necesario escribir a continuación ':', pero para el resto es obligatorio ponerlo para que no salten errores");
                 break;
             case EXIT_NAME:
                 exit = true;
@@ -79,7 +81,7 @@ public class CommandLineInterface {
                 System.out.println(HELP_NAME + HELP_HELP);
                 System.out.println(EXIT_NAME + EXIT_HELP);
                 System.out.println(CREAR_USUARIO + CREAR_USUARIO_HELP);
-                System.out.println(LOGIN + LOGIN_HELP);
+                System.out.println(LOGIN_NAME + LOGIN_HELP);
                 break;
             default:
                 throw new UnsupportedCommandException("El comando escrito no existe");
@@ -95,7 +97,7 @@ public class CommandLineInterface {
             this.help();
         } else if (EXIT_NAME.equals(commandName)) {
             exit = true;
-        } else if (LOGOUT.equals(commandName)) {
+        } else if (LOGOUT_NAME.equals(commandName)) {
             this.usuarioLogueado = null;
         } else {
             if (this.commands.containsKey(commandName)) {
@@ -111,7 +113,7 @@ public class CommandLineInterface {
     private void help() {
         this.view.show(EXIT_NAME + EXIT_HELP);
         this.view.show(HELP_NAME + HELP_HELP);
-        this.view.show(LOGOUT + LOGOUT_HELP);
+        this.view.show(LOGOUT_NAME + LOGOUT_HELP);
         for (Command command : this.commands.values()) {
             this.view.show(command.help());
         }

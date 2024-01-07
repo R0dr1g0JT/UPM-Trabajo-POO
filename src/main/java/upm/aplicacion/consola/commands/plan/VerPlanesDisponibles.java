@@ -11,7 +11,7 @@ import java.util.List;
 
 public class VerPlanesDisponibles implements Command {
     private static final String NAME = "ver-planes-disponibles";
-    private static final String HELP = ": Devuelve todos los planes disponibles que hay desde la hora actual hacia el futuro";
+    private static final String HELP = ": Devuelve los planes disponibles (los que empiezan en el futuro)";
     private final ServicioPlan servicioPlan;
     private final View view;
 

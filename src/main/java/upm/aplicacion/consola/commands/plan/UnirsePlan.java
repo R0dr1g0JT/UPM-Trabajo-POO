@@ -9,7 +9,7 @@ import upm.aplicacion.servicios.ServicioPlan;
 
 public class UnirsePlan implements Command {
     private static final String NAME = "unirse-plan";
-    private static final String HELP = ":<id-plan> Permite unirse a un plan que no sea del pasado";
+    private static final String HELP = ":<id-plan> Permite unirse a un plan del futuro";
     private final ServicioPlan servicioPlan;
     private final View view;
 

@@ -10,7 +10,7 @@ import java.util.List;
 
 public class BuscarUsuariosEnPlanesMayoresADuracionYNumActividades implements Command {
     private static final String NAME = "buscar-usuarios-en-planes-mayores-a-duracion-y-num-actividades";
-    private static final String HELP = ":<duracion>;<numero-Actividades> Ves los usuarios que participan en planes que superen la duración y el número de actividades elegido";
+    private static final String HELP = ":<duracion>;<num-actividades> Ves a los usuarios que participan en planes que superen la duración y el número de actividades elegido";
     private final ServicioUsuario servicioUsuario;
     private final View view;
 

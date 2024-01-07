@@ -11,7 +11,7 @@ import java.util.List;
 
 public class VerPlanesSubscritos implements Command {
     private static final String NAME = "ver-planes-subscritos";
-    private static final String HELP = ": Devuelve todos los planes que el usuario está subscrito";
+    private static final String HELP = ": Devuelve todos los planes donde el usuario se ha unido";
     private final ServicioPlan servicioPlan;
     private final View view;
 

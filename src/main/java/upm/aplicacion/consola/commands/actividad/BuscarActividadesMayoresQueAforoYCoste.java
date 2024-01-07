@@ -11,7 +11,7 @@ import java.util.List;
 
 public class BuscarActividadesMayoresQueAforoYCoste implements Command {
     private static final String NAME = "buscar-actividades-mayores-que-aforo-y-coste";
-    private static final String HELP = ":<aforo-minimo>;<coste-minimo> Devuelve una lista de actividades que tengan mayor el aforo y coste elegidos";
+    private static final String HELP = ":<aforo-minimo>;<coste-minimo> Devuelve las actividades que tengan mayor el aforo y coste elegidos";
     private final ServicioActividad servicioActividad;
     private final View view;
 

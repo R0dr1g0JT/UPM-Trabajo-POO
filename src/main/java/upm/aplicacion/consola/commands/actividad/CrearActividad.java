@@ -9,7 +9,7 @@ import upm.aplicacion.servicios.ServicioActividad;
 
 public class CrearActividad implements Command {
     private static final String NAME = "crear-actividad";
-    private static final String HELP = ":<tipo>;<nombre>;<descripcion>;<duracion>;<coste>;<opcional-aforo> Se crea una actividad, los decimales de coste se ponen con un punto y el tipo = Teatro/Cine/Generica";
+    private static final String HELP = ":<tipo>;<nombre>;<descripcion>;<duracion>;<coste>;<aforo> Se crea una actividad, es opcional poner el aforo, los decimales del coste se ponen con un punto y el tipo = Teatro/Cine/Generica";
     private static final String TIPO_UNO = "Teatro";
     private static final String TIPO_DOS = "Cine";
     private static final String TIPO_TRES = "Generica";

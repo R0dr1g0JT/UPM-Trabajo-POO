@@ -8,7 +8,7 @@ import upm.aplicacion.servicios.ServicioUsuario;
 
 public class CrearUsuario implements Command {
     private static final String NAME = "crear-usuario";
-    private static final String HELP = ":<nombre>;<edad>;<movil>;<contraseña> Se crea un usuario";
+    private static final String HELP = ":<nombre>;<edad>;<movil>;<contraseña> Se crea un usuario cuando no estas logueado";
     private final ServicioUsuario servicioUsuario;
     private final View view;
 
