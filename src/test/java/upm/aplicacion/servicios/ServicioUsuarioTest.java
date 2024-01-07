@@ -13,7 +13,7 @@ public class ServicioUsuarioTest {
 
     @Test
     void testCrear() {
-        this.servicioUsuario.crear(new Usuario("Josefa", 45, 24237645, "asfasfd"));
+        this.servicioUsuario.crear(Usuario.builder().nombre("Josefa").edad(45).movil(24237645).contrasena("asfasfd").build());
         assertEquals("Josefa", this.repositorioUsuario.buscarPorNombre("Josefa").get().getNombre());
     }
 

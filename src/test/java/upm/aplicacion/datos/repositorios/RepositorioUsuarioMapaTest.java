@@ -31,7 +31,8 @@ public class RepositorioUsuarioMapaTest {
         Usuario usuario = this.repositorioUsuario.leer(2).get();
         assertEquals("juan", usuario.getContrasena());
 
-        Usuario usuarioActualizado = new Usuario(usuario.getNombre(), usuario.getEdad(), usuario.getMovil(), "verde");
+        Usuario usuarioActualizado = Usuario.builder().nombre(usuario.getNombre()).edad(usuario.getEdad())
+                                                        .movil(usuario.getMovil()).contrasena("verde").build();
         usuarioActualizado.setId(usuario.getId());
 
         this.repositorioUsuario.actualizar(usuarioActualizado);
@@ -41,7 +42,7 @@ public class RepositorioUsuarioMapaTest {
 
     @Test
     void testBorrarPorId() {
-        Usuario usuario = new Usuario("Manolo", 45, 234242, "pacofiesta");
+        Usuario usuario = Usuario.builder().nombre("Manolo").edad(45).movil(234242).contrasena("pacofiesta").build();
         this.repositorioUsuario.crear(usuario);
         this.repositorioUsuario.borrarPorId(usuario.getId());
         assertFalse(this.repositorioUsuario.leer(usuario.getId()).isPresent());

@@ -10,7 +10,7 @@ public abstract class Actividad {
     private Integer id;
 
 
-    public Actividad(String nombre, String descripcion, Integer duracion, float coste, Integer aforo) {
+    public Actividad(String nombre, String descripcion, Integer duracion, Float coste, Integer aforo) {
         this.nombre = nombre;
         this.descripcion = descripcion;
         this.duracion = this.comprobarNumNegativo(duracion);

@@ -25,7 +25,9 @@ public class CrearUsuario implements Command {
         if (usuarioLogueado != null) {
             throw new RuntimeException("No puedes crear un usuario una vez iniciada la sesión");
         }
-        Usuario usuario = this.servicioUsuario.crear(new Usuario(values[0], Integer.valueOf(values[1]), Integer.valueOf(values[2]), values[3]));
+        Usuario usuario = this.servicioUsuario.crear(
+                Usuario.builder().nombre(values[0]).edad(Integer.valueOf(values[1]))
+                        .movil(Integer.valueOf(values[2])).contrasena(values[3]).build());
         this.view.show(usuario.toString());
     }
 

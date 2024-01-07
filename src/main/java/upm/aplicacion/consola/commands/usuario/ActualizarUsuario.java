@@ -4,7 +4,6 @@ import upm.aplicacion.consola.Command;
 import upm.aplicacion.consola.View;
 import upm.aplicacion.consola.commands.BadCommandException;
 import upm.aplicacion.datos.modelos.Usuario;
-import upm.aplicacion.datos.repositorios.RepositorioUsuario;
 import upm.aplicacion.servicios.ServicioUsuario;
 
 
@@ -24,7 +23,9 @@ public class ActualizarUsuario implements Command {
         if (values.length != 2) {
             throw new BadCommandException(this.help());
         }
-        Usuario usuario = this.servicioUsuario.actualizar(new Usuario(usuarioLogueado.getNombre(), Integer.valueOf(values[0]), usuarioLogueado.getMovil(), values[1]));
+        Usuario usuario = this.servicioUsuario.actualizar(
+                Usuario.builder().nombre(usuarioLogueado.getNombre()).edad(Integer.valueOf(values[0]))
+                        .movil(usuarioLogueado.getMovil()).contrasena(values[1]).build());
         this.view.show(usuario.toString());
     }
 
