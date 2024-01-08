@@ -39,8 +39,8 @@ public class ServicioPlan {
             LocalDateTime inicioSubscrito = subscrito.getFechaHora();
             LocalDateTime finSubscrito = subscrito.getFechaHora().plusMinutes(this.consultarTiempoTotalEnMinutos(plan.getId()));
             if ((inicio.isAfter(inicioSubscrito) && fin.isBefore(finSubscrito))
-                    || (inicio.isBefore(inicioSubscrito) && fin.isBefore(finSubscrito))
-                    || (inicio.isAfter(inicioSubscrito) && fin.isAfter(finSubscrito))
+                    || (inicio.isBefore(inicioSubscrito) && fin.isAfter(inicioSubscrito))
+                    || (inicio.isBefore(finSubscrito) && fin.isAfter(finSubscrito))
                     || (inicio.isBefore(inicioSubscrito) && fin.isAfter(finSubscrito))) {
                 throw new RuntimeException("Hay solapamiento entre planes :" + plan);
             }
