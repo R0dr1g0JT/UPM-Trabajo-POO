@@ -9,7 +9,6 @@ import upm.aplicacion.servicios.excepciones.NotFoundException;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 public class ServicioUsuario {
     private final RepositorioUsuario repositorioUsuario;
@@ -45,7 +44,7 @@ public class ServicioUsuario {
         return usuarios;
     }
 
-    public Usuario buscarPorNombre (String nombre){
+    public Usuario buscarPorNombre(String nombre) {
         return this.repositorioUsuario.buscarPorNombre(nombre).orElseThrow(()
                 -> new NotFoundException("El usuario con ese nombre no existe"));
 

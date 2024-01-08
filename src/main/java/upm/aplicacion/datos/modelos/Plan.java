@@ -42,28 +42,30 @@ public class Plan {
             this.aforo = actividad.getAforo();
             this.actividades.add(actividad);
         } else {
-            if (actividad.getAforo() != null && this.participantes.size() > actividad.getAforo()) {
-                throw new RuntimeException("El Nº de participantes actuales es mayor al aforo de la actividad");
+            if (actividad.getAforo() == null || actividad.getAforo() > this.aforo) {
+                throw new InvalidAttributeException("No se puede añadir una actividad con mayor aforo que el del plan. " +
+                        "AforoActividad = " + actividad.getAforo() + ", AforoPlan = " + this.aforo);
+            }
+            if (this.participantes.size() > actividad.getAforo()) {
+                throw new InvalidAttributeException("El Nº de participantes actuales es mayor al aforo de la actividad. " +
+                        "NumParticipantes = " + this.participantes.size() + "AforoActividad = " + actividad.getAforo());
             }
             if (this.actividades.contains(actividad)) {
                 throw new RuntimeException("La actividad ya se había añadido anteriormente");
             }
             this.actividades.add(actividad);
-            if (actividad.getAforo() != null && actividad.getAforo() < this.aforo) {
-                this.aforo = actividad.getAforo();
-            }
+            this.aforo = actividad.getAforo();
         }
     }
 
-    public void eliminarActividad(Actividad actividad){
+    public void eliminarActividad(Actividad actividad) {
         this.actividades.remove(actividad);
     }
 
     public void unirseParticipante(Usuario usuario) {
-        if(this.aforo == null){
+        if (this.aforo == null) {
             this.participantes.add(usuario);
-        }
-        else{
+        } else {
             if (this.participantes.size() == this.aforo) {
                 throw new RuntimeException("No te puedes unir, el aforo de participantes está completo");
             }
@@ -143,17 +145,17 @@ public class Plan {
         this.id = id;
     }
 
-    private List<String> getNombreDeActividades(){
+    private List<String> getNombreDeActividades() {
         List<String> nombresActividades = new ArrayList<>();
-        for(Actividad actividad : this.actividades){
+        for (Actividad actividad : this.actividades) {
             nombresActividades.add(actividad.getNombre());
         }
         return nombresActividades;
     }
 
-    private List<String> getNombreDeParticipantes(){
+    private List<String> getNombreDeParticipantes() {
         List<String> nombresParticipantes = new ArrayList<>();
-        for(Usuario participante : this.participantes){
+        for (Usuario participante : this.participantes) {
             nombresParticipantes.add(participante.getNombre());
         }
         return nombresParticipantes;

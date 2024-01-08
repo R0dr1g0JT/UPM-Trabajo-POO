@@ -34,10 +34,10 @@ public abstract class Actividad {
     }
 
     public void setDuracion(Integer duracion) {
-        if(duracion == null){
+        if (duracion == null) {
             throw new InvalidAttributeException("La duración no puede ser null");
         }
-        if(duracion < VAlOR_MIN){
+        if (duracion < VAlOR_MIN) {
             throw new InvalidAttributeException("La duración no puede ser inferior al valor mínimo = " + VAlOR_MIN);
         }
         this.duracion = duracion;
@@ -48,10 +48,10 @@ public abstract class Actividad {
     }
 
     public void setCoste(Float coste) {
-        if(coste == null){
+        if (coste == null) {
             throw new InvalidAttributeException("El coste no puede ser null, como mínimo tiene que ser el valor mínimo = " + VAlOR_MIN);
         }
-        if(coste < VAlOR_MIN){
+        if (coste < VAlOR_MIN) {
             throw new InvalidAttributeException("El coste no puede ser inferior al valor mínimo = " + VAlOR_MIN);
         }
         this.coste = coste;
@@ -62,7 +62,7 @@ public abstract class Actividad {
     }
 
     public void setAforo(Integer aforo) {
-        if(aforo != null && aforo < VAlOR_MIN){
+        if (aforo != null && aforo < VAlOR_MIN) {
             throw new InvalidAttributeException("El aforo no puede ser inferioir al valor mínimo = " + VAlOR_MIN);
         }
         this.aforo = aforo;

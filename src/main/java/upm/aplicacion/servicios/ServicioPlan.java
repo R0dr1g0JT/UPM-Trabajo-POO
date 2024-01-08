@@ -115,7 +115,7 @@ public class ServicioPlan {
         return plan;
     }
 
-    public Plan eliminarActividad(Integer idPlan, Integer idActividad, Integer idUsuario){
+    public Plan eliminarActividad(Integer idPlan, Integer idActividad, Integer idUsuario) {
         Plan plan = this.repositorioPlan.leer(idPlan).orElseThrow(()
                 -> new NotFoundException("El plan con ese id no existe"));
         Usuario usuario = this.repositorioUsuario.leer(idUsuario).orElseThrow(()
@@ -135,7 +135,7 @@ public class ServicioPlan {
         Plan plan = this.comprobarPlanEnPlanesDisponibles(idPlan);
         Usuario usuario = this.repositorioUsuario.leer(idUsuario).orElseThrow(()
                 -> new NotFoundException("El usuario con ese id no existe"));
-        if(plan.getParticipantes().contains(usuario)){
+        if (plan.getParticipantes().contains(usuario)) {
             throw new RuntimeException("No te puedes unir 2 veces al mismo plan");
         }
         this.comprobarSolapamiento(plan, usuario);

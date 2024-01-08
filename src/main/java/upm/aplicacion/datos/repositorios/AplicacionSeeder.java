@@ -39,17 +39,18 @@ public class AplicacionSeeder {
                 new Cine("FNAF the film", "Oh, it's the Freddy Fazbear film", 120, 15f, 5),
                 new Teatro("Peppa Pig", "Recomendado para niños < 10", 60, 30f),
                 new Teatro("Blancanieves", "Es blanca como la nieve", 30, 40.25f, 3),
-                new Generica("Ir en canoa", "Alquilar unas canoas", 10, 5.5f)
+                new Generica("Ir en canoa", "Alquilar unas canoas", 10, 5.5f),
+                new Generica("Noche de bicicletas", "Se alquilan en Malaga", 30, 0f, 5)
         };
         for (Actividad actividad : actividades) {
             this.repositorioActividad.crear(actividad);
         }
 
         Plan[] planes = {
-                new Plan(usuarios[0], "Todo Cine", LocalDateTime.now().plusDays(2), "Nassica (Getafe)", 50),
-                new Plan(usuarios[0], "Todo Teatro", LocalDateTime.now(), "Madrid", 4),
+                new Plan(usuarios[0], "Todo Cine", LocalDateTime.now().plusDays(2), "Nassica (Getafe)", null),
+                new Plan(usuarios[0], "Todo Teatro", LocalDateTime.now(), "Madrid", null),
                 new Plan(usuarios[0], "Cine y Teatro", LocalDateTime.now().minusMinutes(30), "XMadrid", null),
-                new Plan(usuarios[0], "Cine y Generica", LocalDateTime.now().plusMinutes(300), "Parla", 5),
+                new Plan(usuarios[0], "Cine y Generica", LocalDateTime.now().plusMinutes(300), "Parla", null),
                 new Plan(usuarios[0], "Teatro y Generica", LocalDateTime.now().plusMinutes(15), "Vallecas", null)
         };
         planes[0].anadirActividad(actividades[0]);
@@ -59,17 +60,17 @@ public class AplicacionSeeder {
         planes[1].anadirActividad(actividades[3]);
 
         planes[2].anadirActividad(actividades[0]);
-        planes[2].anadirActividad(actividades[1]);
         planes[2].anadirActividad(actividades[2]);
+        planes[2].anadirActividad(actividades[1]);
         planes[2].anadirActividad(actividades[3]);
 
         planes[3].anadirActividad(actividades[0]);
-        planes[3].anadirActividad(actividades[1]);
         planes[3].anadirActividad(actividades[4]);
+        planes[3].anadirActividad(actividades[1]);
 
+        planes[4].anadirActividad(actividades[4]);
         planes[4].anadirActividad(actividades[2]);
         planes[4].anadirActividad(actividades[3]);
-        planes[4].anadirActividad(actividades[4]);
 
         planes[1].unirseParticipante(usuarios[0]);
         planes[3].unirseParticipante(usuarios[0]);

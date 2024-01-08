@@ -1,8 +1,6 @@
 package upm.aplicacion.datos.modelos;
 
 
-import java.util.Locale;
-
 public class Usuario {
     private static final int EDAD_MIN = 14;
     private static final int EDAD_MAX = 100;
@@ -26,7 +24,7 @@ public class Usuario {
     }
 
     public void setMovil(Integer movil) {
-        if(movil == null){
+        if (movil == null) {
             throw new InvalidAttributeException("El movil no puede ser null");
         }
         this.movil = movil;
@@ -37,7 +35,7 @@ public class Usuario {
     }
 
     public void setEdad(Integer edad) {
-        if(edad == null){
+        if (edad == null) {
             throw new InvalidAttributeException("La edad no puede ser null");
         }
         if ((edad < EDAD_MIN) || (edad > EDAD_MAX)) {
@@ -51,7 +49,7 @@ public class Usuario {
     }
 
     public void setContrasena(String contrasena) {
-        if(contrasena == null){
+        if (contrasena == null) {
             throw new InvalidAttributeException("La contraseña no puede ser null");
         }
         if (contrasena.length() < CONTRASENA_MIN) {
@@ -81,31 +79,31 @@ public class Usuario {
     public static class Builder {
         private final Usuario usuario;
 
-        public Builder(){
+        public Builder() {
             this.usuario = new Usuario();
         }
 
-        public Builder nombre(String nombre){
+        public Builder nombre(String nombre) {
             this.usuario.nombre = nombre;
             return this;
         }
 
-        public Builder movil(Integer movil){
+        public Builder movil(Integer movil) {
             this.usuario.setMovil(movil);
             return this;
         }
 
-        public Builder edad(Integer edad){
+        public Builder edad(Integer edad) {
             this.usuario.setEdad(edad);
             return this;
         }
 
-        public Builder contrasena(String contrasena){
+        public Builder contrasena(String contrasena) {
             this.usuario.setContrasena(contrasena);
             return this;
         }
 
-        public Usuario build(){
+        public Usuario build() {
             return this.usuario;
         }
 

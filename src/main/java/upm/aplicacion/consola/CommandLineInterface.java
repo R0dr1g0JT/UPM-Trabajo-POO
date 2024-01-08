@@ -2,12 +2,10 @@ package upm.aplicacion.consola;
 
 import upm.aplicacion.consola.commands.BadCommandException;
 import upm.aplicacion.datos.modelos.Usuario;
-import upm.aplicacion.datos.repositorios.RepositorioUsuario;
 import upm.aplicacion.servicios.ServicioUsuario;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Optional;
 import java.util.Scanner;
 
 public class CommandLineInterface {
@@ -59,7 +57,7 @@ public class CommandLineInterface {
         boolean exit = false;
         switch (commandName) {
             case CREAR_USUARIO:
-                this.commands.get(CREAR_USUARIO).execute(this.usuarioLogueado,scanner.next().split(";"));
+                this.commands.get(CREAR_USUARIO).execute(this.usuarioLogueado, scanner.next().split(";"));
                 break;
             case LOGIN_NAME:
                 values = scanner.next().split(";");

@@ -19,7 +19,7 @@ public class CrearUsuario implements Command {
 
     @Override
     public void execute(Usuario usuarioLogueado, String[] values) {
-        if (values.length !=4 ) {
+        if (values.length != 4) {
             throw new BadCommandException(this.help());
         }
         if (usuarioLogueado != null) {

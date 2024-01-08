@@ -16,8 +16,8 @@ public class ServicioActividadTest {
     void testCrearYLeer() {
         Actividad actividad = new Cine("caca", "prueba", 10, 7.5f);
         this.servicioActividad.crear(actividad);
-        assertEquals(10, this.repositorioActividad.leer(6).get().getDuracion());
-        this.repositorioActividad.borrarPorId(6);
+        assertEquals(10, this.repositorioActividad.leer(7).get().getDuracion());
+        this.repositorioActividad.borrarPorId(7);
     }
 
     @Test
@@ -27,6 +27,6 @@ public class ServicioActividadTest {
 
     @Test
     void testCalcularCosteMedioTodasActividades() {
-        assertEquals(20.65f, this.servicioActividad.calcularCosteMedioTodasActividades());
+        assertEquals(17.20f, this.servicioActividad.calcularCosteMedioTodasActividades(), 00.01);
     }
 }

@@ -32,7 +32,7 @@ public class RepositorioUsuarioMapaTest {
         assertEquals("juan", usuario.getContrasena());
 
         Usuario usuarioActualizado = Usuario.builder().nombre(usuario.getNombre()).edad(usuario.getEdad())
-                                                        .movil(usuario.getMovil()).contrasena("verde").build();
+                .movil(usuario.getMovil()).contrasena("verde").build();
         usuarioActualizado.setId(usuario.getId());
 
         this.repositorioUsuario.actualizar(usuarioActualizado);
